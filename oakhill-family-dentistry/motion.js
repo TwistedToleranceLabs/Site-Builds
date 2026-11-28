@@ -19,7 +19,10 @@
           const footerVisible = footer
             ? footer.getBoundingClientRect().top < window.innerHeight - 16
             : false;
-          dock.classList.toggle("is-visible", window.scrollY > 380 && !footerVisible);
+          const visible = window.scrollY > 380 && !footerVisible;
+          dock.classList.toggle("is-visible", visible);
+          dock.inert = !visible;
+          dock.setAttribute("aria-hidden", String(!visible));
         }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
@@ -147,82 +150,87 @@
     const menuBtn = document.querySelector("[data-mobile-open]");
     const mobileNav = document.getElementById("mobile-nav");
     const mobileClose = document.querySelector("[data-mobile-close]");
-    if (menuBtn && mobileNav) {
-      const setMobile = (open) => {
-        mobileNav.classList.toggle("is-open", open);
-        menuBtn.setAttribute("aria-expanded", String(open));
-        document.body.style.overflow = open ? "hidden" : "";
-      };
-      menuBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        setMobile(true);
-      });
-      if (mobileClose) mobileClose.addEventListener("click", () => setMobile(false));
-      mobileNav.addEventListener("click", (e) => {
-        if (e.target === mobileNav || e.target.closest("a")) setMobile(false);
-      });
-    }
-
     const modal = document.getElementById("booking-modal");
     const modalClose = document.getElementById("modal-close");
-    if (modal) {
-      window.openBookingDrawer = (servicePreset, languagePreset) => {
-        if (servicePreset) {
-          const targetRadio = modal.querySelector(`input[name="visitType"][value="${servicePreset}"]`);
-          if (targetRadio) targetRadio.checked = true;
-        }
-        if (languagePreset) {
-          const langSelect = modal.querySelector('select[name="language"]');
-          if (langSelect) langSelect.value = languagePreset;
-        }
-        modal.classList.add("is-open");
-        document.body.style.overflow = "hidden";
-        const firstInput = modal.querySelector('input[type="text"], input[name="fullName"]');
-        if (firstInput) setTimeout(() => firstInput.focus(), 60);
-      };
-
-      const closeModal = () => {
-        modal.classList.remove("is-open");
-        document.body.style.overflow = "";
-      };
-
-      document.querySelectorAll("[data-open-booking]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          window.openBookingDrawer(
-            btn.getAttribute("data-service") || "",
-            btn.getAttribute("data-lang") || ""
-          );
-        });
+    let modalOpener = null, menuOpener = null;
+    const isOpen = (root) => root && root.classList.contains("is-open");
+    const setOpen = (root, open) => {
+      if (!root) return;
+      root.classList.toggle("is-open", open);
+      root.inert = !open;
+      root.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = isOpen(modal) || isOpen(mobileNav) ? "hidden" : "";
+    };
+    const focusables = root => [...root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => !el.closest("[inert]") && el.getClientRects().length);
+    const restore = (element, fallback) => {
+      const target = element?.isConnected && !element.closest("[inert]") && element.getClientRects().length ? element : fallback;
+      target?.focus({preventScroll:true});
+    };
+    const closeMenu = (restoreFocus=true) => {
+      if (!mobileNav || !isOpen(mobileNav)) return;
+      setOpen(mobileNav,false);
+      menuBtn?.setAttribute("aria-expanded","false");
+      if (restoreFocus) restore(menuOpener,menuBtn);
+    };
+    if (menuBtn && mobileNav) {
+      setOpen(mobileNav,false);
+      menuBtn.addEventListener("click", e => {
+        e.preventDefault(); menuOpener=document.activeElement; setOpen(mobileNav,true);
+        menuBtn.setAttribute("aria-expanded","true"); (mobileClose || focusables(mobileNav)[0])?.focus();
       });
-
-      if (modalClose) modalClose.addEventListener("click", closeModal);
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closeModal();
-          if (mobileNav && mobileNav.classList.contains("is-open")) {
-            mobileNav.classList.remove("is-open");
-            if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-            document.body.style.overflow = "";
-          }
-        }
-      });
+      mobileClose?.addEventListener("click",()=>closeMenu());
+      mobileNav.addEventListener("click",e=>{if(e.target===mobileNav || e.target.closest("a")) closeMenu(false);});
     }
+    if (modal) {
+      setOpen(modal,false);
+      window.openBookingDrawer = (servicePreset,languagePreset) => {
+        modalOpener=document.activeElement;
+        closeMenu(false);
+        const radios=[...modal.querySelectorAll('input[name="visitType"]')];
+        const requested=radios.find(r=>r.value===servicePreset) || radios[0];
+        if(requested) requested.checked=true;
+        const lang=modal.querySelector('select[name="language"]'); if(lang && languagePreset) lang.value=languagePreset;
+        setOpen(modal,true);
+        (modal.querySelector('[data-demo-fill]') || focusables(modal)[0])?.focus();
+      };
+      function closeModal() {
+        if(!isOpen(modal)) return;
+        setOpen(modal,false);
+        restore(modalOpener,document.querySelector('[data-open-booking]'));
+      }
+      document.querySelectorAll("[data-open-booking]").forEach(btn=>btn.addEventListener("click",e=>{
+        e.preventDefault();
+        window.openBookingDrawer(btn.getAttribute("data-service") || "",btn.getAttribute("data-lang") || "");
+      }));
+      modalClose?.addEventListener("click",closeModal);
+      modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+      document.addEventListener("keydown",e=>{
+        if(e.key==="Escape" && isOpen(modal)){e.preventDefault();closeModal();}
+        else if(e.key==="Escape" && isOpen(mobileNav)){e.preventDefault();closeMenu();}
+      });
+    } else {
+      document.addEventListener("keydown",e=>{if(e.key==="Escape" && isOpen(mobileNav)){e.preventDefault();closeMenu();}});
+    }
+    document.addEventListener("keydown",e=>{
+      if(e.key!=="Tab")return;
+      const root=isOpen(modal)?modal:isOpen(mobileNav)?mobileNav:null;
+      if(!root)return;
+      const f=focusables(root); if(!f.length)return;
+      const first=f[0],last=f[f.length-1];
+      if(e.shiftKey && (document.activeElement===first || !root.contains(document.activeElement))){e.preventDefault();last.focus();}
+      else if(!e.shiftKey && (document.activeElement===last || !root.contains(document.activeElement))){e.preventDefault();first.focus();}
+    });
   }
 
   /* ------------------------------------------------------------------------
      4. Kid-Captivating "Shine the 5 Little Smiles" Interactive Storybook
      ------------------------------------------------------------------------ */
-  const BOOKING_API_URL = "https://g3rxwuwlkzxxknvkm77t3wsqb40xnhyv.lambda-url.us-east-2.on.aws/";
 
   const KID_MILESTONES = [
     {
       title: "1. Front Giggle — Living-Room Welcome",
       story:
-        "Kids start in our cozy sage living room with pink children's chairs, wooden toys, and soft natural light — zero harsh hospital buzzers."
+        "Before an appointment, you might spend a little time in the waiting area. Talk to your grown-up about anything you are curious or worried about."
     },
     {
       title: "2. Sparkle Canine — Tell, Show & Do",
@@ -230,24 +238,24 @@
         "We let curious little hands touch the tiny tooth mirror and 'Mr. Thirsty' straw first, explaining every step in cheerful, gentle words."
     },
     {
-      title: "3. Crunchy Molar — Parents Always Welcome",
+      title: "3. Crunchy Molar — Family Support",
       story:
-        "Moms and dads are welcome right beside the chair so children feel safe, heard, and proud of their brave checkup."
+        "Your grown-up can ask our team how they can support you during your visit."
     },
     {
       title: "4. Sunny Smile — Calm Laughing Air",
       story:
-        "If a child feels extra nervous, gentle nitrous oxide helps them relax while watching their visit fly by without discomfort."
+        "If a child feels nervous, tell the team. For eligible patients, the dentist can explain comfort options, including nitrous oxide."
     },
     {
       title: "5. Super Star — Protective Cavity Shields",
       story:
-        "Quick, painless dental sealants and gentle fluoride keep growing back teeth cavity-free — plus our $299/yr Child Plan covers 2 cleanings!"
+        "The dentist may discuss sealants and fluoride to help protect teeth against cavities. Ask which preventive care is right for you."
     }
   ];
 
   function drawBraveCertificate(childName) {
-    const name = (childName || "").trim() || "Brave Explorer";
+    const name = (childName || "").trim().slice(0, 32) || "Brave Explorer";
     const c = document.createElement("canvas");
     c.width = 1200;
     c.height = 850;
@@ -296,7 +304,7 @@
     // Child's name
     ctx.fillStyle = "#8A6E4B";
     ctx.font = 'italic 600 76px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText(name, 600, 474);
+    ctx.fillText(name, 600, 474, 900);
 
     // Underline rule
     ctx.strokeStyle = "#D4C4A8";
@@ -309,11 +317,11 @@
     ctx.fillStyle = "#263B3D";
     ctx.font = '400 24px "Jost", sans-serif';
     ctx.fillText(
-      "For shining all five smiles and showing courage, curiosity, and bright teeth",
+      "For completing five smile challenges with courage and curiosity",
       600,
       560
     );
-    ctx.fillText("ahead of your calm visit with Dr. Mike Jin, DMD & our Newnan team.", 600, 598);
+    ctx.fillText("with Dr. Mike Jin, DMD and the Oak Hill team.", 600, 598);
 
     // Five golden stars
     ctx.fillStyle = "#D4C4A8";
@@ -352,7 +360,7 @@
         storyTitle.textContent = item.title;
         storyText.textContent = item.story;
       }
-      if (countBadge) countBadge.textContent = `${shined.size} of 5 smiles shined`;
+      if (countBadge) countBadge.textContent = `${shined.size} of 5 challenges completed`;
       const unlocked = shined.size === 5;
       if (celebration) celebration.classList.toggle("is-visible", unlocked);
       if (certBox && unlocked) certBox.classList.add("is-visible");
@@ -493,9 +501,9 @@
   const CARE_PILLARS = {
     family: {
       eyebrow: "Family & Preventive Care",
-      title: "Unhurried cleanings & gentle care for every age.",
+      title: "Preventive care for every age.",
       summary:
-        "From a child's first gentle exam to lifelong preventive cleanings, Dr. Jin explains every X-ray clearly with zero rushed recommendations.",
+        "From a child's first checkup to ongoing preventive care, we explain findings and discuss the care that is right for you.",
       items: [
         "Dental Exams & Cleanings",
         "Family Dentistry",
@@ -508,9 +516,9 @@
     },
     emergency: {
       eyebrow: "Emergency & Comfort Care",
-      title: "Same-week relief for toothaches, chips & anxiety.",
+      title: "Prompt attention for dental pain or injury.",
       summary:
-        "Sudden pain or a broken tooth shouldn't wait weeks. We reserve focused time Monday through Thursday and offer nitrous oxide & oral conscious sedation.",
+        "If you have dental pain or a broken tooth, call 770-251-8767 during office hours to discuss availability. Comfort options are evaluated individually.",
       items: [
         "Emergency Dental Care",
         "Root Canal Therapy (Front, Premolar & Molar)",
@@ -522,9 +530,9 @@
     },
     restorative: {
       eyebrow: "Restorative Craft",
-      title: "Conservative restorations built like architecture.",
+      title: "Thoughtful repair for damaged teeth.",
       summary:
-        "Drawing on his background in architecture, Dr. Jin repairs worn, fractured, or decayed teeth conservatively so natural tooth structure stays strong.",
+        "Dr. Jin considers your tooth structure, function and comfort when recommending restorative care.",
       items: [
         "Tooth-Colored Fillings",
         "Porcelain Dental Crowns",
@@ -535,9 +543,9 @@
     },
     implants: {
       eyebrow: "Implants & Missing Teeth",
-      title: "3D-guided implant precision with transparent start pricing.",
+      title: "Explore your tooth replacement options.",
       summary:
-        "Evaluate bone volume and exact tooth replacement options with our $49 3D CBCT Implant Consultation before committing to treatment.",
+        "The $49 implant consultation includes an evaluation and 3D imaging. Your treatment options and candidacy depend on individual findings.",
       items: [
         "Single Dental Implants ($49 3D Consult)",
         "Implant-Supported Dentures",
@@ -549,9 +557,9 @@
     },
     cosmetic: {
       eyebrow: "Cosmetic Dentistry",
-      title: "Natural-looking brightness & porcelain harmony.",
+      title: "Explore a smile that feels like you.",
       summary:
-        "Subtle enhancements tailored to your facial proportions — including single-visit $449 GLO whitening and custom porcelain veneers.",
+        "Discuss in-office whitening, bonding or veneers. Dr. Jin can help you understand which options may suit your smile, and what results to expect.",
       items: [
         "GLO In-Office Teeth Whitening ($449)",
         "Custom Porcelain Veneers",
@@ -561,9 +569,9 @@
     },
     aligners: {
       eyebrow: "Clear Aligners & Braces",
-      title: "Digital 3D intraoral scanning — zero goopy putty impressions.",
+      title: "Digital scanning for orthodontic planning.",
       summary:
-        "Straighten crowding or orthodontic relapse discreetly with SureSmile and OrthoFX clear aligners or braces.",
+        "Explore clear aligners and other orthodontic options. Treatment duration and suitability vary.",
       items: [
         "SureSmile Clear Aligners",
         "OrthoFX Clear Aligners",
@@ -613,7 +621,7 @@
 
     const state = { adult: 2, child: 2, perio: 0 };
     const PRICES = { adult: 399, child: 299, perio: 299 };
-    const EST_RETAIL = { adult: 620, child: 495, perio: 640 };
+
 
     const totalEl = calc.querySelector("[data-calc-total]");
     const savingsEl = calc.querySelector("[data-calc-savings]");
@@ -621,8 +629,8 @@
 
     function update() {
       const total = state.adult * PRICES.adult + state.child * PRICES.child + state.perio * PRICES.perio;
-      const retail = state.adult * EST_RETAIL.adult + state.child * EST_RETAIL.child + state.perio * EST_RETAIL.perio;
-      const savings = Math.max(0, retail - total);
+
+
       const monthly = Math.round(total / 12);
 
       Object.keys(state).forEach((k) => {
@@ -631,7 +639,7 @@
       });
 
       if (totalEl) totalEl.textContent = `$${total.toLocaleString()}/yr`;
-      if (savingsEl) savingsEl.textContent = `~$${savings.toLocaleString()}/yr`;
+      if (savingsEl) savingsEl.textContent = "Confirm plan benefits";
       if (monthlyEl) monthlyEl.textContent = `Approx. $${monthly}/month equivalent`;
     }
 
@@ -706,7 +714,7 @@
 
       if (!matches.length) {
         list.innerHTML =
-          '<span class="insurer-chip">No exact name match — call 770-251-8767 and our Newnan desk will verify your PPO benefits for free.</span>';
+          '<span class="insurer-chip">No exact directory match. Call 770-251-8767 to ask our team about your specific plan.</span>';
       } else {
         list.innerHTML = matches
           .map((m) => `<span class="insurer-chip ${m.priority || q ? "is-highlight" : ""}">${m.name}</span>`)
@@ -715,8 +723,8 @@
 
       if (status) {
         status.textContent = q
-          ? `Showing ${matches.length} verified match${matches.length === 1 ? "" : "es"} for "${query.trim()}".`
-          : `Showing ${ACCEPTED_INSURERS.length} listed networks & benefit administrators (plus most PPO plans).`;
+          ? `Showing ${matches.length} listed match${matches.length === 1 ? "" : "es"} for "${query.trim()}".`
+          : `Showing ${ACCEPTED_INSURERS.length} listed networks and benefit administrators. Listing does not confirm individual coverage.`;
       }
     }
 
@@ -739,109 +747,6 @@
     });
   }
 
-  function escapeHtml(str) {
-    return str
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#39;");
-  }
-
-  function initBookingForms() {
-    document.querySelectorAll("[data-booking-form]").forEach((form) => {
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
-        const fd = new FormData(form);
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const origLabel = submitBtn ? submitBtn.textContent : "Submit Request";
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Submitting Request...";
-        }
-
-        const payload = {
-          fullName: String(fd.get("fullName") || "Patient").trim(),
-          phone: String(fd.get("phone") || "").trim(),
-          email: String(fd.get("email") || "").trim(),
-          visitType: String(fd.get("visitType") || "Family Cleaning & Exam"),
-          preferredDay: String(fd.get("preferredDay") || "Monday (9 AM – 6 PM)"),
-          language: String(fd.get("language") || "English"),
-          notes: String(fd.get("notes") || "").trim(),
-          pageSource: window.location.pathname || "/index.html"
-        };
-
-        const confirmBox = form.parentElement.querySelector("[data-form-confirm]");
-        let receipt = null;
-
-        try {
-          const res = await fetch(BOOKING_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (res.ok) {
-            receipt = await res.json();
-          }
-        } catch {
-          receipt = null;
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = origLabel;
-          }
-        }
-
-        const summaryText = `Reference: ${receipt?.ref || "LOCAL-SUMMARY"}\nOak Hill Family Dentistry\nName: ${payload.fullName}\nPhone: ${payload.phone}\nEmail: ${payload.email || "Not provided"}\nVisit: ${payload.visitType}\nPreferred Window: ${payload.preferredDay}\nLanguage: ${payload.language}\nNotes: ${payload.notes}`;
-
-        if (confirmBox) {
-          if (receipt && receipt.ok) {
-            confirmBox.innerHTML = `
-              <strong>Request Received — Reference #${escapeHtml(receipt.ref)}</strong>
-              <p style="margin:0;font-size:0.92rem;">
-                ${escapeHtml(payload.fullName)} &middot; ${escapeHtml(payload.visitType)} &middot; ${escapeHtml(payload.preferredDay)} (${escapeHtml(payload.language)})
-              </p>
-              <p style="margin:0;font-size:0.84rem;color:var(--muted);">
-                Saved securely for test review (${escapeHtml(receipt.testInbox || "test-desk")}). Our Newnan team confirms Mon–Thu requests at 770-251-8767.
-              </p>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-                <button class="btn btn--champagne btn--sm" type="button" data-copy-summary>Copy Receipt</button>
-                <a class="btn btn--ghost btn--sm" href="tel:7702518767">Call 770-251-8767</a>
-              </div>
-            `;
-          } else {
-            const mailHref = `mailto:oakhillfamilydentistryfd@gmail.com?subject=${encodeURIComponent(
-              `Appointment Request — ${payload.visitType}`
-            )}&body=${encodeURIComponent(summaryText)}`;
-            confirmBox.innerHTML = `
-              <strong>Visit summary prepared for ${escapeHtml(payload.fullName)}</strong>
-              <p style="margin:0;font-size:0.9rem;">${escapeHtml(payload.visitType)} &middot; ${escapeHtml(payload.preferredDay)}</p>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-                <a class="btn btn--primary btn--sm" href="${mailHref}">Email Front Desk</a>
-                <button class="btn btn--champagne btn--sm" type="button" data-copy-summary>Copy Summary</button>
-                <a class="btn btn--ghost btn--sm" href="tel:7702518767">Call 770-251-8767</a>
-              </div>
-            `;
-          }
-
-          const copyBtn = confirmBox.querySelector("[data-copy-summary]");
-          if (copyBtn && navigator.clipboard) {
-            copyBtn.addEventListener("click", () => {
-              navigator.clipboard.writeText(summaryText).then(() => {
-                copyBtn.textContent = "Copied!";
-              });
-            });
-          }
-          confirmBox.classList.add("is-visible");
-        }
-      });
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     initScrollAndMotion();
     initCurtainNavigation();
@@ -852,6 +757,5 @@
     initMembershipCalculator();
     initInsuranceSearch();
     initFaqAccordion();
-    initBookingForms();
   });
 })();

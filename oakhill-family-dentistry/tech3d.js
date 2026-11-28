@@ -10,22 +10,22 @@ const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TECH_MODES = {
   cbct: {
     badge: "3D CBCT Diagnostics",
-    title: "360° Cone-Beam Bone & Nerve Mapping ($49 Implant Consult)",
+    title: "3D imaging for treatment planning ($49 implant consultation)",
     color: 0xd4c4a8
   },
   scanner: {
     badge: "Optical 3D Scanner",
-    title: "Putty-Free Digital Smile Modeling — Scrub Month 1 → Month 6 Below",
+    title: "Digital impressions — explore the illustrative alignment stages below",
     color: 0x8da399
   },
   glo: {
     badge: "GLO Light Whitening",
-    title: "Sensitivity-Friendly Enamel Brightening in One Visit ($449)",
+    title: "In-office whitening ($449); results and sensitivity vary",
     color: 0xf4e3be
   },
   sedation: {
     badge: "Gentle Comfort Care",
-    title: "Guided Calm with Nitrous Oxide & Oral Conscious Sedation",
+    title: "Comfort options for eligible patients",
     color: 0xc2d1ca
   }
 };
@@ -44,6 +44,17 @@ function initTech3D() {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   } catch {
+    canvas.hidden = true;
+    const fallback = document.createElement("div");
+    fallback.className = "tech-fallback";
+    fallback.textContent = "3D rendering is unavailable on this device. You can still explore the technology descriptions.";
+    canvas.parentElement.prepend(fallback);
+    if (alignerSlider) alignerSlider.disabled = true;
+    modeButtons.forEach(btn=>btn.addEventListener("click",()=>{
+      const cfg=TECH_MODES[btn.getAttribute("data-tech-mode")]; if(!cfg)return;
+      if(hudBadge)hudBadge.textContent=cfg.badge;if(hudTitle)hudTitle.textContent=cfg.title;
+      modeButtons.forEach(b=>{b.classList.toggle("is-active",b===btn);b.setAttribute("aria-pressed",String(b===btn));});
+    }));
     return;
   }
 
@@ -199,15 +210,17 @@ function initTech3D() {
       const month = Math.round(1 + p * 5);
       const stateText =
         month === 1
-          ? "Gentle Initial Crowding"
+          ? "Illustrative initial crowding"
           : month < 4
-          ? "Gradual Arch Alignment"
+          ? "Illustrative arch alignment"
           : month < 6
-          ? "Fine Bite Refinement"
-          : "Balanced Smile Arch";
-      alignerLabel.textContent = `Month ${month} · ${stateText}`;
+          ? "Illustrative refinement"
+          : "Illustrative alignment";
+      alignerLabel.textContent = `Example stage ${month} · ${stateText}`;
     }
   }
+
+  function redraw() { renderer.render(scene,camera); }
 
   function setMode(mode) {
     if (!TECH_MODES[mode]) return;
@@ -233,6 +246,7 @@ function initTech3D() {
       alignProgress = 0.35;
       applyAlignment(alignProgress);
     }
+    if (reduced) redraw();
   }
 
   modeButtons.forEach((btn) => {
@@ -244,6 +258,7 @@ function initTech3D() {
       alignProgress = Math.min(1, Math.max(0, Number(e.target.value) / 100));
       applyAlignment(alignProgress);
       if (currentMode !== "scanner") setMode("scanner");
+      if (reduced) redraw();
     });
   }
 
@@ -261,6 +276,7 @@ function initTech3D() {
       const dx = e.clientX - prevX;
       prevX = e.clientX;
       targetRotY += dx * 0.008;
+      if (reduced) { rotY=targetRotY;stageGroup.rotation.y=rotY;redraw(); }
     },
     { passive: true }
   );
@@ -271,6 +287,7 @@ function initTech3D() {
     camera.aspect = rect.width / rect.height;
     camera.updateProjectionMatrix();
     renderer.setSize(rect.width, rect.height, false);
+    if (reduced) redraw();
   }
 
   resize();
@@ -278,8 +295,9 @@ function initTech3D() {
   applyAlignment(alignProgress);
   setMode("cbct");
 
-  let t = 0;
+  let t = 0, frame = 0, visible = true;
   function animate() {
+    frame=0;
     t += 0.016;
     if (!isDragging && !reduced) {
       targetRotY += 0.0032;
@@ -298,10 +316,15 @@ function initTech3D() {
     }
 
     renderer.render(scene, camera);
-    if (!reduced) requestAnimationFrame(animate);
+    if (!reduced && visible && !document.hidden) frame=requestAnimationFrame(animate);
   }
 
   animate();
+  if (!reduced) {
+    const update=()=>{if(visible&&!document.hidden&&!frame)frame=requestAnimationFrame(animate);else if((!visible||document.hidden)&&frame){cancelAnimationFrame(frame);frame=0;}};
+    if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();}).observe(canvas);
+    document.addEventListener("visibilitychange",update);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", initTech3D);

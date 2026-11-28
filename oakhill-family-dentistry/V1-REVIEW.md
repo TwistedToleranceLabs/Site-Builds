@@ -1,0 +1,22 @@
+# V1 — Crystal Palace release review
+
+Scope: V1 patient experience and public frontend only; V2/V3 and the shared API are unchanged. Review date: 2026-11-28. Baseline: 12ccd7eda43143a7cf451f1ee859f6e109696ee1.
+
+| Lens | Findings and disposition |
+|---|---|
+| Brand and editorial | Rewrote five pages for natural, reassuring language. Retained the existing design vocabulary. Removed exaggerated outcomes, guaranteed timelines and invented individual staff portrayals. |
+| Patient journey | Clear entry points for new and returning patients; consistent seven appointment categories; first-visit guide; urgent call-first guidance. |
+| UX and inclusion | Keyboard focus restoration and trapping, inert closed panels, consistent mobile navigation, responsive controls and reduced-motion support. |
+| Clinical trust | Case and technology experiences are educational, not guarantees; insurance directory is not verification, pricing and membership estimates are qualified. |
+| Data safety | Fixed synthetic samples only, no remote submission, no free-text intake, local demo receipt; concierge does not echo raw user input or use microphone capture. Shared Lambda is explicitly out of scope. |
+| Engineering | Common booking module, resilient 3D fallback, HTML metadata and noindex preserved, candidate isolated handler with validation and test coverage. |
+| Regression | Five pages across 1440, 900, 375 and 320 px; 20/20 final local layout checks, 9/9 interactive scenarios, 6/6 candidate backend tests passed. Final local regression passed; deployed smoke tests are required. |
+| Release | Publish allowlisted frontend to V1 only; existing preview lifecycle retained, Git baseline is rollback source. |
+
+## Production approval gates (not a production sign-off)
+
+- Practice owner to confirm factual copy, contact/office details, membership terms and age eligibility, insurance, review counts, photographs, patient-case use and clinical descriptions.
+- Native Korean speaker to review translations.
+- Practice to select and approve secure scheduling integration, receipt/notification workflows, privacy and security handling.
+- Obtain accessibility review with assistive technology and broader device coverage; automated browser checks are not proof of complete conformance.
+- Keep the concept preview non-indexed. Existing object expiration can remove original assets; production needs a separate release and retention plan.

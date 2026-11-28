@@ -2349,3 +2349,48 @@ h3 {
     display: none !important;
   }
 }
+
+/* Palace & Facet V1 patient-experience refinement; preserve the existing palette. */
+.preview-note{margin-top:76px;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px clamp(16px,3vw,48px);background:var(--ivory);border-bottom:1px solid var(--line);font-size:.83rem;line-height:1.45;color:var(--slate);}
+.preview-note-label{font-size:.7rem;letter-spacing:.08em;font-weight:700;text-transform:uppercase;flex:none;}
+.preview-note a,.preview-privacy a{font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.hero-kulik{min-height:min(77svh,720px);padding-top:64px;padding-bottom:65px;}
+.hero-kulik--compact{min-height:auto;padding-top:66px;padding-bottom:52px;}
+.hero-bg-wrap{top:0;width:55%;}
+.hero-bg-wrap img{transform:none;object-position:center 19%;}
+.hero-content{max-width:610px;}
+.hero-frosted-pair{bottom:24px;}
+.patient-paths{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.patient-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:24px;}
+.patient-path-grid a{display:flex;flex-direction:column;gap:5px;padding:16px 24px;color:var(--slate);border-right:1px solid var(--line);}
+.patient-path-grid a:first-child{padding-left:0;}.patient-path-grid a:last-child{border:0;}
+.patient-path-grid small{text-transform:uppercase;letter-spacing:.07em;font-weight:600;font-size:.7rem;color:var(--muted);}
+.patient-path-grid strong{font-family:var(--font-display);font-size:1.35rem;line-height:1.18;font-weight:600;}
+.patient-path-grid a span{font-size:.85rem;text-decoration:underline;text-underline-offset:4px;}
+.patient-path-grid a:hover strong{color:#795d3f;}
+.first-visit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:32px;}
+.first-visit-grid article{border-top:2px solid var(--champagne);padding:16px 4px;}
+.first-visit-grid article>span{font-family:var(--font-display);font-size:2.3rem;color:#795d3f;}
+.first-visit-grid h3{font-family:var(--font-display);font-size:1.4rem;margin:10px 0;}
+.first-visit-grid p{line-height:1.65;font-size:.98rem;}
+.demo-guidance{border-left:3px solid #8a6e4b;background:var(--ivory);padding:12px 14px;display:grid;gap:7px;margin-bottom:4px;}
+.demo-guidance p{font-size:.86rem;color:var(--slate);line-height:1.5;margin:0;}
+.demo-guidance .btn{width:fit-content;min-height:40px;}
+.field-label{font-size:.88rem;font-weight:600;color:var(--slate);margin-bottom:5px;display:block;}
+input[data-demo-contact][readonly]{background:#f6f3ee;color:var(--slate);cursor:default;}
+.form-chip input:focus-visible+span{outline:2px solid #8a6e4b;outline-offset:3px;}
+.form-chip span{min-height:44px;}
+.form-confirm p{margin:0;line-height:1.55;overflow-wrap:anywhere;}
+.preview-privacy{border-top:1px solid rgba(255,255,255,.2);margin-top:24px;padding-top:16px;color:var(--muted-on-slate);font-size:.83rem;line-height:1.65;}
+.directory-note,.illustrative-note{display:block;font-size:.85rem;line-height:1.5;color:var(--slate);margin:8px 0;}
+.tech-fallback{position:relative;display:grid;min-height:220px;place-items:center;padding:24px;text-align:center;color:var(--white);background:var(--slate);}
+.kulik-hairline-card .btn{margin-top:auto;}
+.kulik-hairline-card .service-explainer{font-size:1rem;line-height:1.6;color:var(--white);}
+#care-team .team-card{min-height:190px;box-shadow:none;border-top:3px solid var(--champagne);}
+#care-team .team-body{padding:24px;}
+#care-team .team-body h3{line-height:1.2;}
+nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;}
+.quick-dock[inert],.concierge-fab[inert]{pointer-events:none;}
+@media(max-width:1024px){.first-visit-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.hero-kulik{padding-top:56px;}.hero-kulik--compact{padding-top:54px;}.patient-path-grid a{padding:14px;}.hero-frosted-pair{bottom:16px;}}
+@media(max-width:680px){.preview-note{margin-top:64px;align-items:flex-start;flex-direction:column;gap:3px;padding:8px 18px;font-size:.78rem;}.hero-kulik{padding-top:30px;min-height:auto;}.hero-kulik--compact{padding-top:30px;padding-bottom:40px;}.patient-path-grid{grid-template-columns:1fr;padding-block:6px;}.patient-path-grid a,.patient-path-grid a:first-child{padding:16px 0;border-right:0;border-bottom:1px solid var(--line);}.patient-path-grid a:last-child{border-bottom:0;}.first-visit-grid{grid-template-columns:1fr;gap:10px;}.demo-guidance{padding:10px;}.modal-panel{max-height:calc(100dvh - 24px);}.concierge-panel{max-height:calc(100dvh - 100px);}}
+@media(prefers-reduced-motion:reduce){.kulik-hairline-card:hover,#care-team .team-card:hover{transform:none;}}

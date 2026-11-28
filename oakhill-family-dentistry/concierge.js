@@ -1,256 +1,97 @@
-/* ==========================================================================
-   Oak Hill Family Dentistry — Grounded Bilingual Voice & Chat Concierge
-   EN + 한국어 | Web Speech Recognition (optional) + Grounded Office Knowledge
-   ========================================================================== */
-
+/* Oak Hill V1 bilingual practice-information concierge; local rule-based, not clinical advice. */
 (() => {
-  const KNOWLEDGE = {
+  "use strict";
+  const copy = {
     en: {
-      greeting:
-        "Hello! I'm the Oak Hill Virtual Concierge. Ask about hours, insurance (PPO, Medicare Advantage, VA), kids' comfort, $49 implant consults, or Korean-speaking care — or tap the mic to ask by voice.",
-      fallback:
-        "For specific clinical questions, call our Newnan desk at 770-251-8767 (Mon–Thu) or tap Request Visit below. You can also ask me about hours, insurance, kids' comfort, memberships, or pricing!",
-      rules: [
-        {
-          test: /hour|open|close|when|time|monday|tuesday|wednesday|thursday|friday|weekend|holiday|dec/i,
-          reply:
-            "We're open Monday 9:00 AM – 6:00 PM (late hours), Tuesday & Wednesday 8:00 AM – 5:00 PM, and Thursday 7:00 AM – 3:00 PM (early morning). Closed Friday–Sunday. Note: seasonal closure Dec 24 – Jan 4."
-        },
-        {
-          test: /insur|medicare|va|vaccn|veteran|aetna|cigna|anthem|bcbs|delta|metlife|uhc|guardian|humana|financing|carecredit|cherry|sunbit/i,
-          reply:
-            "We file most PPO & indemnity plans (Aetna, Anthem BCBS, Cigna, Delta/DenteMax, MetLife, UHC, Guardian, Humana & more), many Medicare Advantage plans, and the VA Community Care Network (VACCN). We also accept CareCredit, Cherry, and Sunbit."
-        },
-        {
-          test: /member|uninsured|no insurance|oak hill smiles|299|399|plan|discount/i,
-          reply:
-            "Our Oak Hill Smiles annual membership has zero waiting periods: $399/yr for Adults (18+) and $299/yr for Children (<17) or Periodontal care — covering 2 cleanings, exams, X-rays, fluoride, 15% off restorative, and $500 off implants or clear aligners."
-        },
-        {
-          test: /kid|child|pediatric|nervous|anxiety|fear|scared|sedation|nitrous|laughing/i,
-          reply:
-            "Kids love our cozy sage living-room nook with pink children's chairs, and parents stay right beside them. We use gentle Tell-Show-Do steps and offer nitrous oxide & oral conscious sedation for nervous children and adults."
-        },
-        {
-          test: /implant|49|3d|cbct|glo|449|whiten|aligner|suresmile|orthofx|brace/i,
-          reply:
-            "We offer a $49 3D CBCT Implant Consultation (exam + 3D scan), $449 one-visit GLO Teeth Whitening, and putty-free 3D intraoral scanning for SureSmile & OrthoFX clear aligners."
-        },
-        {
-          test: /korea|korean|한국|한인|jin|doctor|dr\.|where|address|park|location|newnan/i,
-          reply:
-            "Dr. Mike Jin, DMD is fluent in English and Korean (한국어 진료 및 신규 환자 양식 제공). Our office is at 65 Oak Hill Blvd, Newnan, GA 30265 near Hwy 34 and SummerGrove with easy front-door parking."
-        },
-        {
-          test: /book|appoint|emergency|pain|toothache|schedul/i,
-          reply:
-            "You can submit a live visit request right on this page without any portal login, or call 770-251-8767 for same-week emergency toothache relief.",
-          cta: true
-        }
-      ]
+      greeting:"Welcome to Oak Hill Family Dentistry. Ask about our hours, appointment options, forms, insurance or services. Please do not enter personal or medical details.",
+      fallback:"I can help with office information, but I cannot assess dental symptoms or confirm insurance benefits. Please call 770-251-8767 for individual guidance.",
+      urgent:"For urgent dental concerns, call 770-251-8767 during office hours to ask about prompt availability. Do not wait for a website demonstration response. If you believe you are experiencing a medical emergency, call 911.",
+      hours:"Our published hours are Monday 9 AM–6 PM, Tuesday and Wednesday 8 AM–5 PM, and Thursday 7 AM–3 PM. We are normally closed Friday through Sunday. Holiday hours can vary; call before visiting.",
+      insurance:"Oak Hill works with many PPO and Medicare Advantage dental plans and the VA Community Care Network. A directory listing does not verify your individual coverage; call our team to confirm your plan.",
+      membership:"Oak Hill Smiles is an annual dental savings membership, not insurance. The published plans are $399 for adults and $299 for child or periodontal plans. Ask the office to confirm eligibility, included services and current terms.",
+      comfort:"We welcome families and patients who feel nervous about dental care. The dentist can discuss comfort measures and whether nitrous oxide or oral conscious sedation is appropriate for an eligible patient.",
+      services:"Oak Hill offers preventive, restorative, cosmetic, implant, orthodontic and emergency dental services. The published offers include a $49 implant evaluation and $449 in-office GLO whitening. Suitability, results and treatment costs vary.",
+      location:"Find us at 65 Oak Hill Blvd, Newnan, GA 30265. Dr. Mike Jin welcomes Korean-speaking patients; English and Korean new patient forms are available.",
+      booking:"This is a website concept. You can try the sample appointment experience without sending data, or use Oak Hill's official website or 770-251-8767 to request an actual appointment.",
+      payment:"Oak Hill's published financing options include CareCredit, Cherry and Sunbit, subject to provider eligibility and terms. Ask the office for information before treatment.",
+      action:"Try the sample appointment form",
+      call:"Call the office",
+      clear:"Conversation cleared."
     },
     ko: {
-      greeting:
-        "안녕하세요! 뉴난 오크힐 패밀리 치과 안내 도우미입니다. 진료 시간, 한국어 신규 환자 양식, 보험(PPO · 메디케어 어드밴티지 · VA), 임플란트 $49 상담 또는 예약 문의를 도와드립니다.",
-      fallback:
-        "자세한 상담은 770-251-8767로 전화 주시거나 아래 '방문 예약 요청' 버튼을 눌러주세요. 진료 시간, 위치, 보험, 어린이 진료도 물어보실 수 있습니다.",
-      rules: [
-        {
-          test: /시간|언제|요일|월|화|수|목|금|휴무|hour|open/i,
-          reply:
-            "진료 시간은 월요일 9:00 AM – 6:00 PM, 화·수요일 8:00 AM – 5:00 PM, 목요일 7:00 AM – 3:00 PM입니다 (금–일 휴무). 12월 24일–1월 4일 연말 휴진 안내도 확인해 주세요."
-        },
-        {
-          test: /보험|메디케어|va|할인|멤버십|회원|가격|비용|49|449|299|399/i,
-          reply:
-            "대부분의 PPO 보험, 다수의 Medicare Advantage 플랜, 재향군인회 VA Community Care(VACCN)를 지원합니다. 보험이 없으신 분은 연 $299(소아/잇몸)–$399(성인) Oak Hill Smiles 멤버십을 이용하실 수 있습니다."
-        },
-        {
-          test: /아이|어린이|무서|마취|웃음가스|sedation|kid/i,
-          reply:
-            "아이들을 위한 아늑한 대기 공간과 부모님 동반 진료, 친절한 설명(Tell-Show-Do), 웃음가스(아산화질소) 및 수면 진정 요법으로 편안하게 진료합니다."
-        },
-        {
-          test: /위치|주소|주차|어디|닥터|원장|한국|양식|폼/i,
-          reply:
-            "Dr. Mike Jin (김진 원장님)이 한국어와 영어로 직접 상담해 드립니다. 주소는 65 Oak Hill Blvd, Newnan, GA 30265(Hwy 34 · SummerGrove 인근)이며 건물 앞 편리한 주차장이 있습니다."
-        },
-        {
-          test: /예약|통증|응급|아파|book|appoint/i,
-          reply:
-            "별도 로그인 없이 바로 한국어 예약 요청을 남기시거나 770-251-8767로 연락하시면 빠르게 안내해 드립니다.",
-          cta: true
-        }
-      ]
+      greeting:"안녕하세요. 오크힐 패밀리 치과입니다. 진료 시간, 예약 안내, 신규 환자 양식, 보험 및 진료 서비스에 대해 문의하실 수 있습니다. 개인 정보나 의료 정보를 입력하지 마세요.",
+      fallback:"이 안내 도우미는 일반적인 병원 정보만 제공하며 증상을 평가하거나 보험 혜택을 확인할 수 없습니다. 개별 문의는 770-251-8767로 연락해 주세요.",
+      urgent:"치과 응급 상황이나 심한 통증이 있는 경우 진료 시간 중 770-251-8767로 전화하여 가능한 진료 시간을 문의해 주세요. 웹사이트 시연 응답을 기다리지 마세요. 의학적 응급 상황이라고 판단되면 911에 연락하세요.",
+      hours:"진료 시간은 월요일 오전 9시–오후 6시, 화·수요일 오전 8시–오후 5시, 목요일 오전 7시–오후 3시입니다. 금요일부터 일요일까지는 휴진이며 공휴일 시간은 달라질 수 있습니다.",
+      insurance:"여러 PPO 및 Medicare Advantage 치과 보험과 VA Community Care Network를 이용할 수 있습니다. 개인별 보장 범위는 반드시 병원에 확인해 주세요.",
+      membership:"Oak Hill Smiles는 보험이 아닌 연간 치과 할인 멤버십입니다. 공개된 요금은 성인 399달러, 어린이 또는 잇몸 치료 플랜 299달러입니다. 가입 조건과 혜택은 병원에 확인해 주세요.",
+      comfort:"어린이와 치과 방문이 긴장되는 환자 모두 환영합니다. 치과의사가 개인별 상태를 평가한 뒤 적절한 편안함 지원 및 진정 옵션을 안내합니다.",
+      services:"예방, 보존, 심미, 임플란트, 교정 및 응급 치과 진료를 제공합니다. 공개된 임플란트 상담은 49달러, GLO 미백은 449달러입니다. 적합성과 결과는 개인마다 다릅니다.",
+      location:"주소는 65 Oak Hill Blvd, Newnan, GA 30265입니다. Mike Jin 원장은 한국어 상담을 제공하며 영어와 한국어 신규 환자 양식이 있습니다.",
+      booking:"이 사이트는 웹사이트 시연입니다. 예시 예약 양식을 사용할 수 있으며 병원으로 정보가 전송되지 않습니다. 실제 예약은 공식 웹사이트 또는 770-251-8767로 문의해 주세요.",
+      payment:"CareCredit, Cherry, Sunbit 등의 결제 옵션은 제공 업체의 자격 심사와 조건에 따라 이용할 수 있습니다. 자세한 내용은 병원에 문의해 주세요.",
+      action:"예시 예약 양식 열기",call:"병원에 전화",clear:"대화가 지워졌습니다."
     }
   };
-
-  function initConcierge() {
-    const fab = document.getElementById("concierge-fab");
-    const panel = document.getElementById("concierge-panel");
-    const closeBtn = document.getElementById("concierge-close");
-    const log = document.getElementById("concierge-log");
-    const form = document.getElementById("concierge-form");
-    const input = document.getElementById("concierge-input");
-    const micBtn = document.getElementById("concierge-mic");
-    const voiceToggle = document.getElementById("concierge-speak");
-    const langBtns = document.querySelectorAll("[data-concierge-lang]");
-    const quickChips = document.querySelectorAll("[data-concierge-q]");
-    const footer = document.querySelector(".site-footer");
-
-    if (!fab || !panel || !log) return;
-
-    let lang = "en";
-    let speakEnabled = false;
-    let recognition = null;
-
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec && micBtn) {
-      micBtn.disabled = true;
-      micBtn.title = "Voice microphone requires a browser supporting Web Speech API";
-    }
-
-    function updateFabVisibility() {
-      const footerVisible = footer
-        ? footer.getBoundingClientRect().top < window.innerHeight - 16
-        : false;
-      fab.classList.toggle("is-hidden", window.scrollY <= 380 || footerVisible);
-    }
-    window.addEventListener("scroll", updateFabVisibility, { passive: true });
-    updateFabVisibility();
-
-    function appendMsg(role, text, showCta = false) {
-      const bubble = document.createElement("div");
-      bubble.className = `concierge-msg concierge-msg--${role}`;
-      const p = document.createElement("p");
-      p.textContent = text;
-      bubble.appendChild(p);
-
-      if (showCta) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn btn--champagne btn--sm";
-        btn.textContent = lang === "ko" ? "방문 예약 열기" : "Open Visit Request";
-        btn.addEventListener("click", () => {
-          panel.classList.remove("is-open");
-          fab.setAttribute("aria-expanded", "false");
-          if (window.openBookingDrawer) {
-            window.openBookingDrawer("", lang === "ko" ? "Korean (한국어)" : "English");
-          }
-        });
-        bubble.appendChild(btn);
-      }
-
-      log.appendChild(bubble);
-      log.scrollTop = log.scrollHeight;
-
-      if (role === "bot" && speakEnabled && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = lang === "ko" ? "ko-KR" : "en-US";
-        window.speechSynthesis.speak(utter);
-      }
-    }
-
-    function answer(rawQuery) {
-      const q = (rawQuery || "").trim();
-      if (!q) return;
-      appendMsg("user", q);
-
-      const useKo = lang === "ko" || /[가-힣]/.test(q);
-      const bank = KNOWLEDGE[useKo ? "ko" : "en"];
-      const hit = bank.rules.find((r) => r.test.test(q));
-      if (hit) {
-        appendMsg("bot", hit.reply, Boolean(hit.cta));
-      } else {
-        appendMsg("bot", bank.fallback, true);
-      }
-    }
-
-    function togglePanel(open) {
-      const next = typeof open === "boolean" ? open : !panel.classList.contains("is-open");
-      panel.classList.toggle("is-open", next);
-      fab.setAttribute("aria-expanded", String(next));
-      if (next && !log.children.length) {
-        appendMsg("bot", KNOWLEDGE[lang].greeting);
-      }
-      if (next && input) {
-        setTimeout(() => input.focus(), 60);
-      }
-    }
-
-    fab.addEventListener("click", () => togglePanel());
-    document.querySelectorAll("[data-open-concierge]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        togglePanel(true);
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener("click", () => togglePanel(false));
-
-    langBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        lang = b.getAttribute("data-concierge-lang") === "ko" ? "ko" : "en";
-        langBtns.forEach((btn) =>
-          btn.classList.toggle("is-active", btn.getAttribute("data-concierge-lang") === lang)
-        );
-        appendMsg("bot", KNOWLEDGE[lang].greeting);
-      });
-    });
-
-    quickChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        answer(chip.getAttribute("data-concierge-q"));
-      });
-    });
-
-    if (voiceToggle) {
-      voiceToggle.addEventListener("click", () => {
-        speakEnabled = !speakEnabled;
-        voiceToggle.setAttribute("aria-pressed", String(speakEnabled));
-        voiceToggle.textContent = speakEnabled ? "Voice On" : "Voice Off";
-        if (!speakEnabled && "speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
-      });
-    }
-
-    if (micBtn && SpeechRec) {
-      micBtn.addEventListener("click", () => {
-        if (recognition) {
-          recognition.stop();
-          return;
-        }
-        recognition = new SpeechRec();
-        recognition.lang = lang === "ko" ? "ko-KR" : "en-US";
-        recognition.interimResults = false;
-        micBtn.classList.add("is-listening");
-        recognition.onresult = (e) => {
-          const transcript = e.results?.[0]?.[0]?.transcript || "";
-          if (transcript) answer(transcript);
-        };
-        recognition.onerror = () => {
-          micBtn.classList.remove("is-listening");
-          recognition = null;
-        };
-        recognition.onend = () => {
-          micBtn.classList.remove("is-listening");
-          recognition = null;
-        };
-        recognition.start();
-      });
-    }
-
-    if (form && input) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const val = input.value;
-        input.value = "";
-        answer(val);
-      });
-    }
+  function match(q) {
+    if(/emergenc|urgent|severe pain|toothache|tooth pain|swelling|bleeding|broken tooth|knocked.out|severe dental|응급|통증|아파|붓|출혈/i.test(q))return "urgent";
+    if(/appointment|book|schedul|예약/i.test(q))return "booking";
+    if(/financ|carecredit|cherry|sunbit|payment|결제|할부/i.test(q))return "payment";
+    if(/member|uninsured|no insurance|oak hill smiles|\b299\b|\b399\b|멤버십|회원/i.test(q))return "membership";
+    if(/insurance|medicare|\bva\b|vaccn|veteran|aetna|cigna|anthem|bcbs|delta|metlife|uhc|guardian|humana|보험|메디케어/i.test(q))return "insurance";
+    if(/hour|open|close|when|weekday|시간|언제|휴무/i.test(q))return "hours";
+    if(/kid|child|pediatric|nervous|anxiety|fear|scared|sedation|nitrous|아이|어린이|무서|진정/i.test(q))return "comfort";
+    if(/implant|\b49\b|3d|cbct|glo|whiten|aligner|braces|service|임플란트|미백|교정|진료/i.test(q))return "services";
+    if(/korean|korea|jin|doctor|address|location|where|parking|form|한국|위치|주소|주차|원장|양식/i.test(q))return "location";
+    return "fallback";
   }
-
-  document.addEventListener("DOMContentLoaded", initConcierge);
+  function init() {
+    const fab=document.getElementById("concierge-fab"),panel=document.getElementById("concierge-panel"),log=document.getElementById("concierge-log");
+    if(!fab||!panel||!log)return;
+    const close=document.getElementById("concierge-close"),form=document.getElementById("concierge-form"),input=document.getElementById("concierge-input"),mic=document.getElementById("concierge-mic"),voice=document.getElementById("concierge-speak");
+    const langBtns=[...document.querySelectorAll("[data-concierge-lang]")],footer=document.querySelector(".site-footer");
+    let lang="en",speak=false,opener=null;
+    // Preview privacy: disable browser microphone recognition, which can transmit speech to a provider.
+    if(mic){mic.disabled=true;mic.setAttribute("aria-label","Microphone unavailable in this privacy-safe preview");mic.title="Voice input is disabled in this preview; typed questions stay on this page.";}
+    if(input){input.maxLength=200;input.autocomplete="off";}
+    function visibility(){
+      const show=window.scrollY>380&&!(footer&&footer.getBoundingClientRect().top<window.innerHeight-16);
+      fab.classList.toggle("is-hidden",!show);fab.inert=!show;fab.setAttribute("aria-hidden",String(!show));
+    }
+    function add(role,text,kind="",language=lang){
+      const bubble=document.createElement("div");bubble.className="concierge-msg concierge-msg--"+role;
+      const p=document.createElement("p");p.textContent=text;bubble.append(p);
+      if(role==="bot"&&(kind==="urgent"||kind==="fallback")){
+        const a=document.createElement("a");a.href="tel:7702518767";a.className="btn btn--champagne btn--sm";a.textContent=copy[language].call;bubble.append(a);
+      }
+      if(role==="bot"&&kind==="booking"){
+        const b=document.createElement("button");b.type="button";b.className="btn btn--champagne btn--sm";b.textContent=copy[language].action;
+        b.addEventListener("click",()=>{toggle(false,false);window.openBookingDrawer?.("",language==="ko"?"Korean (한국어)":"English");});bubble.append(b);
+      }
+      log.append(bubble);log.scrollTop=log.scrollHeight;
+      if(role==="bot"&&speak&&"speechSynthesis" in window){
+        speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text);utter.lang=language==="ko"?"ko-KR":"en-US";speechSynthesis.speak(utter);
+      }
+    }
+    function answer(raw){
+      const q=String(raw||"").trim().slice(0,200);if(!q)return;
+      const use=/[가-힣]/.test(q)?"ko":lang;
+      // Do not retain the user's text in the chat transcript; only show the selected public information topic.
+      const kind=match(q);add("bot",copy[use][kind],kind,use);
+    }
+    function toggle(open,restore=true){
+      if(open){opener=document.activeElement;panel.inert=false;panel.classList.add("is-open");panel.setAttribute("aria-hidden","false");fab.setAttribute("aria-expanded","true");if(!log.children.length)add("bot",copy[lang].greeting);input?.focus();}
+      else{panel.classList.remove("is-open");panel.inert=true;panel.setAttribute("aria-hidden","true");fab.setAttribute("aria-expanded","false");if("speechSynthesis" in window)speechSynthesis.cancel();if(restore&&opener?.isConnected&&!opener.closest("[inert]"))opener.focus();}
+    }
+    toggle(false,false);visibility();window.addEventListener("scroll",visibility,{passive:true});
+    fab.addEventListener("click",()=>toggle(!panel.classList.contains("is-open")));
+    close?.addEventListener("click",()=>toggle(false));
+    document.querySelectorAll("[data-open-concierge]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();toggle(true);}));
+    langBtns.forEach(b=>b.addEventListener("click",()=>{lang=b.getAttribute("data-concierge-lang")==="ko"?"ko":"en";langBtns.forEach(x=>{const active=x.getAttribute("data-concierge-lang")===lang;x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",String(active));});log.replaceChildren();add("bot",copy[lang].greeting);}));
+    document.querySelectorAll("[data-concierge-q]").forEach(b=>b.addEventListener("click",()=>answer(b.getAttribute("data-concierge-q"))));
+    voice?.addEventListener("click",()=>{speak=!speak;voice.setAttribute("aria-pressed",String(speak));voice.textContent=speak?"Voice On":"Voice Off";if(!speak&&"speechSynthesis" in window)speechSynthesis.cancel();});
+    form?.addEventListener("submit",e=>{e.preventDefault();const q=input?.value;if(input)input.value="";answer(q);});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("is-open")){e.preventDefault();toggle(false);}});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
