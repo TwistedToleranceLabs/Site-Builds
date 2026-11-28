@@ -372,3 +372,39 @@ footer a { text-decoration: none; }
   html { scroll-behavior: auto; }
   .mono { transition: none; }
 }
+
+/* True Condition — interactive attic inspection */
+.band-journey .gl-pin { height: 430vh; }
+.gl-stage--journey.is-attic { cursor: crosshair; }
+.gl-stage--journey.is-attic .gl-hint { opacity: 0; }
+.gl-stage--journey:focus-visible { outline: 2px solid #cdb78e; outline-offset: -6px; }
+.attic-hud[hidden] { display: none !important; }
+.attic-hud {
+  position: absolute; z-index: 3; left: 6vw; bottom: max(4vh, 28px);
+  width: min(420px, 84vw); padding: 18px 20px;
+  color: #f5f1e9; background: rgba(14,13,11,.78);
+  border: 1px solid rgba(230,209,168,.23);
+  border-radius: 6px; backdrop-filter: blur(12px); cursor: default;
+  box-shadow: 0 12px 36px rgba(0,0,0,.26);
+}
+.attic-hud__label {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #ded4be;
+}
+.attic-hud__dot { width: 7px; height: 7px; background: #e3c38a; border-radius: 50%; box-shadow: 0 0 10px #e3c38a; }
+.attic-hud__demo { margin-left: auto; color: #a8a095; font-size: 8px; letter-spacing: .10em; }
+.attic-hud__title { margin-top: 10px; font-size: clamp(21px,2.8vw,29px); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; }
+.attic-hud__copy { margin: 9px 0 15px; color: #d5d1c8; font-size: 13px; line-height: 1.5; max-width: 36ch; }
+.attic-hud__tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.attic-hud__control { color: #b8b0a1; font-size: 10px; }
+.attic-hud__toggle { cursor: pointer; border: 1px solid #a69369; background: transparent; padding: 7px 11px; color: #f6efdc; font: inherit; font-size: 10px; letter-spacing: .08em; border-radius: 3px; }
+.attic-hud__toggle:hover,.attic-hud__toggle:focus-visible { background: #e3c38a; color: #14110c; }
+.attic-hud--found { border-color: rgba(222,190,126,.58); }
+.attic-hud--found .attic-hud__dot { background: #cfc295; }
+@media (max-width: 900px) {
+  .band-journey .gl-pin { height: 370vh; }
+  .attic-hud { left: 5vw; bottom: max(140px, 17vh); width: 90vw; padding: 14px 16px; }
+  .attic-hud__title { font-size: 21px; }
+  .attic-hud__copy { margin: 7px 0 10px; font-size: 12px; }
+  .attic-hud__demo { font-size: 7px; }
+}

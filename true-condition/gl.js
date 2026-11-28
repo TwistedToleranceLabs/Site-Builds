@@ -94,12 +94,10 @@ function shingleRoof(shingleMat, cols, rows) {
 }
 
 function inspectScene(scene, camera, renderer) {
-  camera.fov = 38;
-  camera.near = 0.08;
-  camera.far = 40;
-  camera.updateProjectionMatrix();
-  scene.fog = null;
-
+  // Keep the original scroll-scrubbed roof fly-through; replace only its attic destination.
+  const hint = document.getElementById("inspectHint");
+  const stage = hint.closest(".gl-stage");
+  const pin = stage.closest(".gl-pin");
   const video = document.createElement("video");
   video.src = "media/fly-through.mp4";
   video.muted = true;
@@ -107,211 +105,232 @@ function inspectScene(scene, camera, renderer) {
   video.preload = "auto";
   video.setAttribute("playsinline", "");
   video.setAttribute("muted", "");
-  video.crossOrigin = "anonymous";
   video.load();
   video.play().then(() => video.pause()).catch(() => {});
-
   const vtex = new THREE.VideoTexture(video);
   vtex.colorSpace = THREE.SRGBColorSpace;
   vtex.minFilter = THREE.LinearFilter;
   vtex.magFilter = THREE.LinearFilter;
   vtex.generateMipmaps = false;
 
-  function noiseTex(paint) {
-    const c = document.createElement("canvas");
-    c.width = 256;
-    c.height = 256;
-    paint(c.getContext("2d"));
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    return tex;
+  // A high-resolution, neutrally lit photographic plate retains real material
+  // texture. The fragment shader supplies the live, physically inspired beam.
+  let ready = false, holeReady = false, failed = false;
+  const photo = new THREE.TextureLoader().load(
+    "media/attic-inspection-v1.webp",
+    () => { ready = true; },
+    undefined,
+    () => { failed = true; }
+  );
+  photo.colorSpace = THREE.NoColorSpace;
+  photo.minFilter = THREE.LinearFilter;
+  photo.magFilter = THREE.LinearFilter;
+  const aperture = new THREE.TextureLoader().load("media/aperture-inspection-v1.webp", () => { holeReady = true; }, undefined, () => { failed = true; });
+  aperture.colorSpace = THREE.SRGBColorSpace;
+  aperture.minFilter = THREE.LinearFilter;
+  aperture.magFilter = THREE.LinearFilter;
+  const target = new THREE.Vector2(0.50, 0.50);
+  const beam = target.clone();
+  const stain = new THREE.Vector2(0.65, 0.605);
+  const stainScreen = new THREE.Vector2();
+  let active = false, found = false, fullLight = false;
+  let dwell = 0, lastT = 0, peek = 0, full = 0;
+  const smooth = (a,b,x) => { const u = THREE.MathUtils.clamp((x-a)/(b-a),0,1); return u*u*(3-2*u); };
+  const hud = document.createElement("div");
+  hud.className = "attic-hud";
+  hud.hidden = true;
+  hud.innerHTML = '<div class="attic-hud__label"><span class="attic-hud__dot"></span> Inside the attic <span class="attic-hud__demo">Illustrative inspection</span></div>' +
+    '<div class="attic-hud__title">Look closer.</div>' +
+    '<p class="attic-hud__copy" role="status" aria-live="polite">Sweep your flashlight across the rafters and insulation. Can you find the moisture stain?</p>' +
+    '<div class="attic-hud__tools"><span class="attic-hud__control">Move cursor / tap / arrow keys</span><button class="attic-hud__toggle" type="button" aria-pressed="false">Show all</button></div>';
+  stage.append(hud);
+  const label = hud.querySelector(".attic-hud__label");
+  const title = hud.querySelector(".attic-hud__title");
+  const copy = hud.querySelector(".attic-hud__copy");
+  const toggle = hud.querySelector(".attic-hud__toggle");
+  stage.setAttribute("role", "region");
+  stage.setAttribute("aria-label", "Interactive roof-to-attic inspection");
+  stage.tabIndex = -1;
+
+  function setFound(value) {
+    if (found === value) return;
+    found = value;
+    hud.classList.toggle("attic-hud--found", value);
+    title.textContent = value ? "Moisture trace located." : "Look closer.";
+    copy.textContent = value
+      ? "A small opening can let water reach roof decking and insulation. A closer inspection documents what is visible."
+      : "Sweep your flashlight across the rafters and insulation. Can you find the moisture stain?";
   }
-  const woodMap = noiseTex((ctx) => {
-    ctx.fillStyle = "#6a513c";
-    ctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 40; i++) {
-      ctx.fillStyle = `rgba(40,28,16,${0.08 + Math.random() * 0.12})`;
-      ctx.fillRect(0, i * 6.4, 256, 2 + Math.random() * 3);
-    }
+  function setFullLight(value) {
+    fullLight = value;
+    toggle.textContent = value ? "Flashlight mode" : "Show all";
+    toggle.setAttribute("aria-pressed", String(value));
+    if (value) setFound(true);
+  }
+  toggle.addEventListener("click", () => setFullLight(!fullLight));
+  function aim(e) {
+    if (e.target.closest?.(".attic-hud")) return;
+    const r = stage.getBoundingClientRect();
+    target.set(
+      THREE.MathUtils.clamp((e.clientX-r.left)/Math.max(1,r.width),0,1),
+      1-THREE.MathUtils.clamp((e.clientY-r.top)/Math.max(1,r.height),0,1)
+    );
+  }
+  stage.addEventListener("pointermove", aim);
+  stage.addEventListener("pointerdown", aim, {passive:true});
+  stage.addEventListener("keydown", e => {
+    if (!active || e.target !== stage) return;
+    const step = e.shiftKey ? 0.09 : 0.035;
+    if (e.key === "ArrowLeft") target.x -= step;
+    else if (e.key === "ArrowRight") target.x += step;
+    else if (e.key === "ArrowUp") target.y += step;
+    else if (e.key === "ArrowDown") target.y -= step;
+    else if (e.key === "Escape") { stage.blur(); return; }
+    else return;
+    e.preventDefault();
+    target.x = THREE.MathUtils.clamp(target.x,0,1);
+    target.y = THREE.MathUtils.clamp(target.y,0,1);
   });
-  const fluffMap = noiseTex((ctx) => {
-    ctx.fillStyle = "#efe0b8";
-    ctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 1800; i++) {
-      ctx.fillStyle = `rgba(${210 + Math.random() * 40},${180 + Math.random() * 40},${120 + Math.random() * 40},0.4)`;
-      ctx.beginPath();
-      ctx.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  });
 
-  const wood = mat(0x6b5340, { roughness: 0.84, metalness: 0.02 });
-  wood.map = woodMap;
-  const fluff = mat(0xf2e2b6, { roughness: 1, metalness: 0 });
-  fluff.map = fluffMap;
-
-  const attic = new THREE.Group();
-  scene.add(attic);
-
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(10, 0.08, 12), wood);
-  floor.position.set(0, -0.2, -3);
-  attic.add(floor);
-
-  for (let i = -6; i <= 6; i++) {
-    const rafter = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.32, 9), wood);
-    rafter.position.set(i * 0.46, 1.05, -2.4);
-    attic.add(rafter);
-    const joist = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 9), wood);
-    joist.position.set(i * 0.46, 0.02, -2.4);
-    attic.add(joist);
-  }
-  const ridge = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.16, 0.14), wood);
-  ridge.position.set(0, 1.28, -2.4);
-  attic.add(ridge);
-
-  for (let i = 0; i < 90; i++) {
-    const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22 + Math.random() * 0.28, 1), fluff);
-    blob.position.set((Math.random() - 0.5) * 7.2, 0.18 + Math.random() * 0.32, -0.4 - Math.random() * 6.5);
-    blob.scale.set(1.5 + Math.random() * 0.6, 0.5 + Math.random() * 0.35, 1.3 + Math.random() * 0.5);
-    blob.rotation.set(Math.random(), Math.random(), Math.random());
-    attic.add(blob);
-  }
-
-  camera.position.set(0, 1.35, 1.55);
-  camera.lookAt(0, 0.35, -1.6);
-  scene.add(camera);
-
-  const flashTarget = new THREE.Object3D();
-  flashTarget.position.set(0, 0.35, -1.4);
-  scene.add(flashTarget);
-  const flash = new THREE.SpotLight(0xffe4b0, 0, 14, 0.36, 0.55, 1.4);
-  flash.position.copy(camera.position);
-  scene.add(flash);
-  flash.target = flashTarget;
-  const fill = new THREE.AmbientLight(0x120e0a, 0.08);
-  scene.add(fill);
-
-  const dustCount = 160;
-  const dustGeo = new THREE.BufferGeometry();
-  dustGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(dustCount * 3), 3));
-  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-    color: 0xf0e0b8, size: 0.02, transparent: true, opacity: 0.28, depthWrite: false
-  }));
-  attic.add(dust);
-
-  const rt = new THREE.WebGLRenderTarget(8, 8, { depthBuffer: true });
-  const compUni = {
-    tVideo: { value: vtex },
-    tAttic: { value: rt.texture },
-    uMouse: { value: new THREE.Vector2(0.5, 0.5) },
-    uAspect: { value: 1.5 },
-    uVidAspect: { value: 1.5 },
-    uPeek: { value: 0 }
+  const uniforms = {
+    tVideo: {value:vtex}, tPhoto: {value:photo}, tAperture: {value:aperture},
+    uMouse: {value:beam}, uAspect: {value:1.5}, uVidAspect: {value:1.5},
+    uPhotoAspect: {value:1.5}, uCenterX: {value:0.5},
+    uPeek: {value:0}, uFull: {value:0}, uAll: {value:0}, uAperture: {value:0}, uHoleZoom: {value:1.6}
   };
   const compMat = new THREE.ShaderMaterial({
-    uniforms: compUni,
-    depthTest: false,
-    depthWrite: false,
+    uniforms, depthTest:false, depthWrite:false,
     vertexShader: `
       varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = vec4(position.xy, 0.0, 1.0);
-      }
+      void main() { vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }
     `,
     fragmentShader: `
       uniform sampler2D tVideo;
-      uniform sampler2D tAttic;
+      uniform sampler2D tPhoto;
+      uniform sampler2D tAperture;
       uniform vec2 uMouse;
-      uniform float uAspect;
-      uniform float uVidAspect;
-      uniform float uPeek;
+      uniform float uAspect,uVidAspect,uPhotoAspect,uCenterX,uPeek,uFull,uAll,uAperture,uHoleZoom;
       varying vec2 vUv;
       void main() {
-        vec2 uv = vUv;
-        if (uAspect > uVidAspect) {
-          float s = uVidAspect / uAspect;
-          uv.x = (vUv.x - 0.5) / s + 0.5;
-        } else {
-          float s = uAspect / uVidAspect;
-          uv.y = (vUv.y - 0.5) / s + 0.5;
-        }
-        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-          gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
-          return;
-        }
-        vec3 vid = texture2D(tVideo, uv).rgb;
-        vec3 attic = texture2D(tAttic, vUv).rgb;
-        float luma = dot(vid, vec3(0.299, 0.587, 0.114));
-        float hole = smoothstep(0.14, 0.035, luma) * uPeek;
-        gl_FragColor = vec4(mix(vid, attic, hole), 1.0);
+        // Retain the previous video framing and its unmodified photographic colors.
+        vec2 vu=vUv;
+        if(uAspect>uVidAspect) vu.x=(vUv.x-.5)/(uVidAspect/uAspect)+.5;
+        else vu.y=(vUv.y-.5)/(uAspect/uVidAspect)+.5;
+        bool inVideo=vu.x>=0.0 && vu.x<=1.0 && vu.y>=0.0 && vu.y<=1.0;
+        vec3 vid=inVideo?texture2D(tVideo,vu).rgb:vec3(0.0);
+        // Use a clean, genuinely photographic macro at the pause. Aspect-correct
+        // cover coordinates and centered scaling avoid the old edge stretching.
+        vec2 hu=vUv-.5;
+        if(uAspect>1.5) hu.y*=1.5/uAspect;
+        else hu.x*=uAspect/1.5;
+        hu=hu/uHoleZoom+vec2(.47,.465);
+        vec3 clay=texture2D(tAperture,hu).rgb;
+        vec3 exterior=mix(vid,clay,uAperture);
+        float clayLuma=dot(clay,vec3(.299,.587,.114));
+        // Light passes through the black fracture only, never across the clay rim.
+        float apertureMask=(1.0-smoothstep(.012,.048,clayLuma))*uPeek*uAperture;
+        float reveal=max(apertureMask,uFull);
+        if(reveal<.001) { gl_FragColor=vec4(exterior,1.0); return; }
+
+        // Cover the screen with the photo without stretching its geometry.
+        vec2 auv=vUv;
+        if(uAspect>uPhotoAspect) auv.y=(vUv.y-.5)*(uPhotoAspect/uAspect)+.5;
+        else auv.x=(vUv.x-.5)*(uAspect/uPhotoAspect)+uCenterX;
+        vec3 tex=texture2D(tPhoto,auv).rgb;
+        vec3 linear=pow(max(tex,vec3(0.0)),vec3(2.2));
+        // Screen-aspect-correct, near-instant cursor tracking: round flashlight,
+        // bright center, smooth penumbra and a very low ambient exposure.
+        vec2 delta=(vUv-uMouse)*vec2(uAspect,1.0);
+        float dist=length(delta);
+        float core=exp(-dist*dist*16.5);
+        float edge=1.0-smoothstep(.12,.315,dist);
+        float cone=core*edge;
+        vec3 ambient=vec3(.007,.010,.013);
+        vec3 incident=ambient+cone*vec3(1.17,1.08,.94);
+        incident=mix(incident,vec3(.87,.91,.94),uAll);
+        vec3 lit=pow(clamp(linear*incident,0.0,1.0),vec3(1.0/2.2));
+        gl_FragColor=vec4(mix(exterior,lit,reveal),1.0);
       }
     `
   });
   const compScene = new THREE.Scene();
-  const compCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  compScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat));
+  const compCam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  compScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),compMat));
 
-  const hint = document.getElementById("inspectHint");
-  const ndc = new THREE.Vector3();
-  let peek = 0;
-  let mouseUv = new THREE.Vector2(0.5, 0.5);
+  function inspectionProgress(raw) {
+    // The longer pin creates an inspection dwell without slowing the original
+    // roof push-in: progress stays based on its previous 220/160vh travel.
+    if(reduced)return 1;
+    const mobile=window.matchMedia("(max-width: 900px)").matches;
+    const travel=Math.max(1,pin.offsetHeight-window.innerHeight);
+    const base=window.innerHeight*(mobile?1.6:2.2);
+    const hold=window.innerHeight*(mobile?.45:.55);
+    const scroll=raw*travel;
+    const stop=base*.72;
+    if(scroll<stop)return scroll/base;
+    if(scroll<stop+hold)return .72;
+    return THREE.MathUtils.clamp((scroll-hold)/base,0,1);
+  }
 
   return {
-    ownLights: true,
-    update(t, state) {
-      const p = reduced ? 1 : state.progress;
-      mouseUv.set(state.mx * 0.5 + 0.5, 0.5 - state.my * 0.5);
-
-      if (video.readyState >= 2 && video.duration) {
-        const want = Math.min(video.duration * 0.985, Math.max(0, p) * video.duration);
-        if (Math.abs(video.currentTime - want) > 0.03) {
-          try { video.currentTime = want; } catch (err) {}
+    ownLights:true,
+    update(t,state) {
+      const p=inspectionProgress(state.progress);
+      const dt=Math.min(.10,Math.max(0,t-lastT)); lastT=t;
+      if(video.readyState>=2 && Number.isFinite(video.duration) && video.duration>0) {
+        const want=Math.min(video.duration*.985,p*video.duration);
+        if(Math.abs(video.currentTime-want)>.035 && !video.seeking) {
+          try { video.currentTime=want; } catch(e) {}
         }
-        vtex.needsUpdate = true;
+        uniforms.uVidAspect.value=video.videoWidth&&video.videoHeight?video.videoWidth/video.videoHeight:1.5;
       }
+      beam.lerp(target, reduced?1:1-Math.exp(-Math.max(dt,.016)*28));
+      const hasAssets=ready&&holeReady;
+      const apertureAmount=hasAssets?smooth(.665,.72,p):0;
+      peek=hasAssets?smooth(.68,.72,p):0;
+      full=hasAssets?smooth(.845,.91,p):0;
+      uniforms.uAperture.value=apertureAmount;
+      uniforms.uHoleZoom.value=1.12+.48*smooth(.665,.72,p)+5.8*smooth(.72,.875,p);
+      uniforms.uPeek.value=peek;
+      uniforms.uFull.value=full;
+      uniforms.uAll.value=THREE.MathUtils.lerp(uniforms.uAll.value,fullLight?1:0,reduced?1:.18);
 
-      peek += ((p > 0.72 || reduced ? 1 : 0) - peek) * 0.12;
-      flash.intensity = 11 * peek;
-      flash.position.copy(camera.position);
-      ndc.set(state.mx, -state.my, 0.65);
-      ndc.unproject(camera);
-      const dir = ndc.sub(camera.position).normalize();
-      flashTarget.position.copy(camera.position).addScaledVector(dir, 6.5);
-
-      const arr = dust.geometry.attributes.position.array;
-      for (let i = 0; i < dustCount; i++) {
-        const along = (i / dustCount) * 7;
-        const spin = t * 0.45 + i;
-        arr[i * 3] = camera.position.x + dir.x * along + Math.sin(spin) * 0.14 * (along * 0.12);
-        arr[i * 3 + 1] = camera.position.y + dir.y * along + Math.cos(spin * 1.1) * 0.09 * (along * 0.12);
-        arr[i * 3 + 2] = camera.position.z + dir.z * along + Math.sin(spin * 0.7) * 0.14 * (along * 0.12);
+      const nextActive=hasAssets && (peek>.85 || reduced);
+      if(nextActive!==active) {
+        active=nextActive; hud.hidden=!active;
+        stage.classList.toggle("is-attic",active);
+        stage.tabIndex=active?0:-1;
+        if(!active && stage===document.activeElement) stage.blur();
       }
-      dust.geometry.attributes.position.needsUpdate = true;
-      dust.material.opacity = 0.08 + peek * 0.28;
-
-      if (hint) {
-        if (p < 0.7) hint.textContent = "Scroll — push in on the hail strike";
-        else hint.textContent = "Peek through the hole · move the flashlight";
+      const phase=full>.70?"Inside the attic":"Peek through the opening";
+      if(active && label.dataset.phase!==phase) {
+        label.dataset.phase=phase;
+        label.innerHTML='<span class="attic-hud__dot"></span> '+phase+' <span class="attic-hud__demo">Illustrative inspection</span>';
+      }
+      if(p<.65) { dwell=0; if(found)setFound(false); if(fullLight)setFullLight(false); }
+      if(active && !found) {
+        const aspect=uniforms.uAspect.value, photoAspect=uniforms.uPhotoAspect.value;
+        stainScreen.copy(stain);
+        if(aspect>photoAspect) stainScreen.y=(stain.y-.5)/(photoAspect/aspect)+.5;
+        else stainScreen.x=(stain.x-uniforms.uCenterX.value)/(aspect/photoAspect)+.5;
+        const d=Math.hypot((beam.x-stainScreen.x)*aspect,beam.y-stainScreen.y);
+        dwell=d<.16 ? dwell+dt : Math.max(0,dwell-dt*2);
+        if(dwell>.28) setFound(true);
+      }
+      if(hint) {
+        const txt=failed&&p>.7?"Attic preview unavailable":p<.68?"Scroll — push in on the hail strike":active?phase:"Through the opening";
+        if(hint.textContent!==txt)hint.textContent=txt;
       }
     },
     compose(renderer) {
-      const w = Math.max(1, renderer.domElement.width);
-      const h = Math.max(1, renderer.domElement.height);
-      if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
-      compUni.uAspect.value = w / h;
-      compUni.uMouse.value.copy(mouseUv);
-      compUni.uPeek.value = peek;
-
-      attic.visible = true;
-      renderer.setRenderTarget(rt);
-      renderer.setClearColor(0x000000, 1);
-      renderer.clear();
-      renderer.render(scene, camera);
+      const a=Math.max(1,renderer.domElement.width)/Math.max(1,renderer.domElement.height);
+      uniforms.uAspect.value=a;
+      // Keep the stain safely inside narrow mobile portrait framing.
+      const half=Math.min(.5,a/(2*uniforms.uPhotoAspect.value));
+      uniforms.uCenterX.value=THREE.MathUtils.clamp(a<.9?.57:.5,half,1-half);
       renderer.setRenderTarget(null);
-      renderer.setClearColor(0x000000, 1);
-      renderer.render(compScene, compCam);
+      renderer.setClearColor(0x000000,1);
+      renderer.render(compScene,compCam);
     }
   };
 }
