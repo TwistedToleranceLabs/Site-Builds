@@ -109,6 +109,7 @@
         <a href="#korean-care">한국어 안내 (Korean Care) <span>→</span></a>
         <a href="book.html">Hours &amp; Booking <span>→</span></a>
       </div>
+      <button class="btn btn--ghost" type="button" data-open-concierge>Ask Concierge · EN / 한국어</button>
       <a class="btn btn--primary" href="tel:7702518767">Call 770-251-8767</a>
       <p style="font-size:0.85rem;color:var(--muted);margin:6px 0 0;">65 Oak Hill Blvd, Newnan, GA 30265<br>Mon 9 AM – 6 PM · Tue–Wed 8 AM – 5 PM · Thu 7 AM – 3 PM</p>
     </div>
@@ -134,6 +135,7 @@
             <button class="btn btn--primary" type="button" data-open-booking>Request Appointment</button>
             <a class="btn btn--ghost" href="tel:7702518767">Call 770-251-8767</a>
           </div>
+          <p style="margin:0;font-size:0.84rem;color:var(--muted);">No portal login required · Live request confirmation in seconds · Mon–Thu hours</p>
 
           <div class="hero-quiet-links">
             <a class="quiet-link" href="team.html">Meet Our Team &amp; Tour the Office →</a>
@@ -275,13 +277,22 @@
         </div>
 
         <div class="tech3d-grid">
-          <div class="tech3d-canvas-wrap">
-            <canvas id="tech-3d-canvas" aria-label="Interactive 3D dental imaging and aligner showcase"></canvas>
-            <div class="tech3d-hud">
-              <div>
-                <span id="tech-hud-badge">3D CBCT Diagnostics</span>
-                <strong id="tech-hud-title">360° Cone-Beam Bone &amp; Nerve Mapping ($49 Implant Consult)</strong>
+          <div>
+            <div class="tech3d-canvas-wrap">
+              <canvas id="tech-3d-canvas" aria-label="Interactive 3D dental imaging and aligner showcase"></canvas>
+              <div class="tech3d-hud">
+                <div>
+                  <span id="tech-hud-badge">3D CBCT Diagnostics</span>
+                  <strong id="tech-hud-title">360° Cone-Beam Bone &amp; Nerve Mapping ($49 Implant Consult)</strong>
+                </div>
               </div>
+            </div>
+            <div class="aligner-scrub-box">
+              <div class="aligner-scrub-head">
+                <label for="aligner-progress"><strong>SureSmile Aligner Progression</strong></label>
+                <span id="aligner-month-label">Month 6 · Balanced Smile Arch</span>
+              </div>
+              <input class="aligner-range" id="aligner-progress" type="range" min="0" max="100" value="100">
             </div>
           </div>
 
@@ -402,13 +413,16 @@
           </div>
 
           <div class="kids-story-card" aria-live="polite">
-            <div style="max-width:680px;">
+            <div style="max-width:620px;">
               <h3 data-kid-story-title style="color:var(--slate);">1. Front Giggle — Living-Room Welcome</h3>
               <p data-kid-story-text style="margin:6px 0 0;color:var(--muted);">
                 Kids start in our cozy sage living room with pink children's chairs, wooden toys, and soft natural light — zero harsh hospital buzzers.
               </p>
             </div>
-            <button class="btn btn--primary btn--sm" type="button" data-open-booking data-service="Family Cleaning & Exam">Book a Child's Visit</button>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn--ghost btn--sm" type="button" data-cert-toggle>Brave Certificate</button>
+              <button class="btn btn--primary btn--sm" type="button" data-open-booking data-service="Family Cleaning & Exam">Book a Child's Visit</button>
+            </div>
           </div>
 
           <div class="kids-badge-celebration" data-kid-celebration aria-live="polite">
@@ -417,6 +431,63 @@
               <strong style="font-family:var(--font-display);font-size:1.35rem;">Brave Smile Explorer Unlocked — Ready for a gentle Newnan checkup!</strong>
             </div>
             <button class="btn btn--champagne btn--sm" type="button" data-kid-reset>Play Again</button>
+          </div>
+
+          <div class="cert-box" data-cert-box>
+            <div>
+              <span class="eyebrow">Printable Keepsake</span>
+              <h3 style="margin-top:4px;">Create a Brave Smile Explorer Certificate</h3>
+              <p style="margin:4px 0 0;font-size:0.9rem;color:var(--muted);">Enter your child's first name to preview and download a custom PNG keepsake to bring to Dr. Jin's office.</p>
+            </div>
+            <div class="cert-controls">
+              <label class="sr-only" for="kid-cert-name">Child's first name</label>
+              <input id="kid-cert-name" type="text" placeholder="Child's first name (e.g., Maya)">
+              <button class="btn btn--primary btn--sm" type="button" data-kid-cert-btn>Download Certificate (PNG)</button>
+            </div>
+            <img class="cert-preview" data-cert-preview src="favicon.svg" alt="Preview of child's personalized Brave Smile Explorer Certificate">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 06B: Clinical Results Before & After Drag-Compare Smile Gallery -->
+    <section class="band band-ivory" id="smile-gallery">
+      <div class="container" data-ba-gallery>
+        <div class="section-head-split">
+          <div>
+            <span class="eyebrow">Documented Clinical Results</span>
+            <h2>Real Newnan smiles, <span class="accent-tone">conservatively restored.</span></h2>
+            <p class="lede">Drag the champagne handle left or right to compare Dr. Mike Jin's real before-and-after cases side by side.</p>
+          </div>
+          <a class="btn btn--ghost" href="services.html#smile-gallery">Explore Care Gallery</a>
+        </div>
+
+        <div class="ba-case-tabs" role="group" aria-label="Select before and after clinical case">
+          <button class="ba-case-btn is-active" type="button" data-ba-case="case1">Case 01 · Crowns &amp; Veneers (#7–#10)</button>
+          <button class="ba-case-btn" type="button" data-ba-case="case2">Case 02 · Youth 3D Maryland Bridge</button>
+        </div>
+
+        <div class="ba-layout">
+          <div>
+            <div class="ba-stage" data-ba-stage>
+              <img class="ba-img ba-img--after" data-ba-after-img src="media/case1-after.jpg" alt="After conservative dental restoration by Dr. Mike Jin">
+              <img class="ba-img ba-img--before" data-ba-before-img src="media/case1-before.jpg" alt="Before conservative dental restoration by Dr. Mike Jin">
+              <div class="ba-divider"><div class="ba-handle" aria-hidden="true">↔</div></div>
+              <span class="ba-label ba-label--before">Before</span>
+              <span class="ba-label ba-label--after">After</span>
+              <input class="ba-range" data-ba-range type="range" min="5" max="95" value="50" aria-label="Drag to compare before and after clinical photograph">
+            </div>
+          </div>
+
+          <div class="special-box">
+            <span class="eyebrow">Conservative Craft</span>
+            <h3 data-ba-title>Conservative Front-Tooth Restoration (Crowns &amp; Veneers)</h3>
+            <p data-ba-caption style="margin:0;color:var(--muted);"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+              <button class="btn btn--ghost btn--sm" type="button" data-ba-bridge-btn style="display:none;">Inspect 3D-Printed Bridge</button>
+              <button class="btn btn--primary btn--sm" type="button" data-open-booking data-service="Restorative / Crown / Filling">Schedule Smile Evaluation</button>
+            </div>
+            <img data-ba-bridge-img src="media/case2-bridge.jpg" alt="Custom 3D-printed Maryland bridge fabricated at Oak Hill Family Dentistry" style="display:none;border-radius:var(--radius-btn);margin-top:8px;max-height:200px;object-fit:cover;">
           </div>
         </div>
       </div>
@@ -689,6 +760,7 @@
                 <div class="field"><label for="home-name">Full Name *</label><input id="home-name" name="fullName" type="text" required placeholder="First &amp; Last Name"></div>
                 <div class="field"><label for="home-phone">Phone *</label><input id="home-phone" name="phone" type="tel" required placeholder="(770) 000-0000"></div>
               </div>
+              <div class="field"><label for="home-email">Email (Optional — for receipt copy)</label><input id="home-email" name="email" type="email" placeholder="name@example.com"></div>
 
               <div class="form-row-2">
                 <div class="field">
@@ -710,8 +782,8 @@
               </div>
 
               <div class="field"><label for="home-notes">Questions or Comfort Notes</label><textarea id="home-notes" name="notes" placeholder="Kids' ages, anxiety comfort requests, or insurance carrier..."></textarea></div>
-              <button class="btn btn--primary" type="submit">Prepare Visit Summary</button>
-              <p style="margin:0;font-size:0.82rem;color:var(--muted);">No portal login needed — generates a ready-to-email or copy summary for our Newnan front desk.</p>
+              <button class="btn btn--primary" type="submit">Submit Visit Request</button>
+              <p style="margin:0;font-size:0.82rem;color:var(--muted);">No portal login needed — receive an instant confirmation reference right away.</p>
             </form>
             <div class="form-confirm" data-form-confirm aria-live="polite"></div>
           </div>
@@ -760,17 +832,53 @@
           <div class="field"><label for="m-name">Full Name *</label><input id="m-name" name="fullName" type="text" required></div>
           <div class="field"><label for="m-phone">Phone *</label><input id="m-phone" name="phone" type="tel" required></div>
         </div>
+        <div class="field"><label for="m-email">Email (Optional)</label><input id="m-email" name="email" type="email" placeholder="name@example.com"></div>
         <div class="form-row-2">
           <div class="field"><label for="m-day">Preferred Day</label><select id="m-day" name="preferredDay"><option value="Monday (9 AM – 6 PM)">Monday (9 AM – 6 PM)</option><option value="Tuesday (8 AM – 5 PM)">Tuesday (8 AM – 5 PM)</option><option value="Wednesday (8 AM – 5 PM)">Wednesday (8 AM – 5 PM)</option><option value="Thursday (7 AM – 3 PM)">Thursday (7 AM – 3 PM)</option></select></div>
           <div class="field"><label for="m-lang">Language / 언어</label><select id="m-lang" name="language"><option value="English">English</option><option value="Korean (한국어)">Korean (한국어)</option></select></div>
         </div>
         <div class="field"><label for="m-notes">Notes (Optional)</label><textarea id="m-notes" name="notes"></textarea></div>
-        <button class="btn btn--primary" type="submit">Prepare Visit Summary</button>
-        <p style="margin:0;font-size:0.82rem;color:var(--muted);">No portal login needed — generates a ready-to-email or copy summary for our Newnan front desk (Mon–Thu).</p>
+        <button class="btn btn--primary" type="submit">Submit Visit Request</button>
+        <p style="margin:0;font-size:0.82rem;color:var(--muted);">No portal login needed — receive an instant confirmation reference right away.</p>
       </form>
       <div class="form-confirm" data-form-confirm aria-live="polite"></div>
     </div>
   </div>
+
+  <!-- Bilingual Voice & Chat Practice Concierge -->
+  <button class="concierge-fab" id="concierge-fab" type="button" aria-expanded="false" aria-controls="concierge-panel">
+    <span>Ask Oak Hill · EN / 한국어</span>
+  </button>
+
+  <section class="concierge-panel" id="concierge-panel" role="dialog" aria-label="Oak Hill Virtual Concierge">
+    <div class="concierge-head">
+      <div>
+        <strong style="font-family:var(--font-display);font-size:1.15rem;">Oak Hill Virtual Concierge</strong>
+        <div style="font-size:0.74rem;color:var(--champagne);">Office &amp; care info only (not medical advice)</div>
+      </div>
+      <button class="icon-close" id="concierge-close" type="button" aria-label="Close concierge" style="width:36px;height:36px;color:var(--slate);">×</button>
+    </div>
+    <div class="concierge-tools">
+      <div style="display:flex;gap:6px;">
+        <button class="concierge-lang-btn is-active" type="button" data-concierge-lang="en">English</button>
+        <button class="concierge-lang-btn" type="button" data-concierge-lang="ko">한국어</button>
+      </div>
+      <button class="concierge-lang-btn" id="concierge-speak" type="button" aria-pressed="false">Voice Off</button>
+    </div>
+    <div class="concierge-log" id="concierge-log" aria-live="polite"></div>
+    <div class="concierge-chips">
+      <button class="concierge-chip" type="button" data-concierge-q="Do you take Medicare Advantage & VA?">Medicare &amp; VA?</button>
+      <button class="concierge-chip" type="button" data-concierge-q="How do you help nervous kids?">Kids comfort?</button>
+      <button class="concierge-chip" type="button" data-concierge-q="Tell me about the $49 Implant Consult">$49 Implant?</button>
+      <button class="concierge-chip" type="button" data-concierge-q="한국어 진료 안내">한국어 안내</button>
+    </div>
+    <form class="concierge-form" id="concierge-form">
+      <label class="sr-only" for="concierge-input">Ask a question about Oak Hill Family Dentistry</label>
+      <input id="concierge-input" type="text" placeholder="Ask hours, insurance, kids...">
+      <button class="concierge-lang-btn concierge-mic" id="concierge-mic" type="button" aria-label="Ask by voice">Mic</button>
+      <button class="btn btn--primary btn--sm" type="submit">Ask</button>
+    </form>
+  </section>
 
   <footer class="site-footer">
     <div class="container">
@@ -826,6 +934,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script type="module" src="tech3d.js"></script>
+  <script src="concierge.js" defer></script>
   <script src="motion.js" defer></script>
 </body>
 </html>

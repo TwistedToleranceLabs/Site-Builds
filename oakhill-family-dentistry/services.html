@@ -164,13 +164,22 @@
           <a class="btn btn--primary" href="team.html#office-tour">See Our 3D Suites</a>
         </div>
         <div class="tech3d-grid">
-          <div class="tech3d-canvas-wrap">
-            <canvas id="tech-3d-canvas" aria-label="Interactive 3D dental technology showcase"></canvas>
-            <div class="tech3d-hud">
-              <div>
-                <span id="tech-hud-badge">3D CBCT Diagnostics</span>
-                <strong id="tech-hud-title">360° Cone-Beam Bone &amp; Nerve Mapping ($49 Implant Consult)</strong>
+          <div>
+            <div class="tech3d-canvas-wrap">
+              <canvas id="tech-3d-canvas" aria-label="Interactive 3D dental technology showcase"></canvas>
+              <div class="tech3d-hud">
+                <div>
+                  <span id="tech-hud-badge">3D CBCT Diagnostics</span>
+                  <strong id="tech-hud-title">360° Cone-Beam Bone &amp; Nerve Mapping ($49 Implant Consult)</strong>
+                </div>
               </div>
+            </div>
+            <div class="aligner-scrub-box">
+              <div class="aligner-scrub-head">
+                <label for="aligner-progress"><strong>SureSmile Aligner Progression</strong></label>
+                <span id="aligner-month-label">Month 6 · Balanced Smile Arch</span>
+              </div>
+              <input class="aligner-range" id="aligner-progress" type="range" min="0" max="100" value="100">
             </div>
           </div>
           <div class="tech-modes">
@@ -190,6 +199,42 @@
               <strong>Nitrous &amp; Oral Sedation</strong>
               <span>Gentle comfort care tailored for nervous children and adults.</span>
             </button>
+          </div>
+        </div>
+      </div>
+    <section class="band" id="smile-gallery">
+      <div class="container" data-ba-gallery>
+        <div class="section-head-split">
+          <div>
+            <span class="eyebrow">Documented Clinical Results</span>
+            <h2>Real Newnan smiles, <span class="accent-tone">conservatively restored.</span></h2>
+            <p class="lede">Drag the handle to compare Dr. Mike Jin's real before-and-after cases.</p>
+          </div>
+        </div>
+        <div class="ba-case-tabs" role="group" aria-label="Select before and after clinical case">
+          <button class="ba-case-btn is-active" type="button" data-ba-case="case1">Case 01 · Crowns &amp; Veneers (#7–#10)</button>
+          <button class="ba-case-btn" type="button" data-ba-case="case2">Case 02 · Youth 3D Maryland Bridge</button>
+        </div>
+        <div class="ba-layout">
+          <div>
+            <div class="ba-stage" data-ba-stage>
+              <img class="ba-img ba-img--after" data-ba-after-img src="media/case1-after.jpg" alt="After conservative dental restoration by Dr. Mike Jin">
+              <img class="ba-img ba-img--before" data-ba-before-img src="media/case1-before.jpg" alt="Before conservative dental restoration by Dr. Mike Jin">
+              <div class="ba-divider"><div class="ba-handle" aria-hidden="true">↔</div></div>
+              <span class="ba-label ba-label--before">Before</span>
+              <span class="ba-label ba-label--after">After</span>
+              <input class="ba-range" data-ba-range type="range" min="5" max="95" value="50" aria-label="Drag to compare before and after clinical photograph">
+            </div>
+          </div>
+          <div class="special-box">
+            <span class="eyebrow">Conservative Craft</span>
+            <h3 data-ba-title>Conservative Front-Tooth Restoration (Crowns &amp; Veneers)</h3>
+            <p data-ba-caption style="margin:0;color:var(--muted);"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+              <button class="btn btn--ghost btn--sm" type="button" data-ba-bridge-btn style="display:none;">Inspect 3D-Printed Bridge</button>
+              <button class="btn btn--primary btn--sm" type="button" data-open-booking data-service="Restorative / Crown / Filling">Schedule Smile Evaluation</button>
+            </div>
+            <img data-ba-bridge-img src="media/case2-bridge.jpg" alt="Custom 3D-printed Maryland bridge fabricated at Oak Hill Family Dentistry" style="display:none;border-radius:var(--radius-btn);margin-top:8px;max-height:200px;object-fit:cover;">
           </div>
         </div>
       </div>
@@ -235,12 +280,13 @@
           <div class="field"><label for="s-name">Full Name *</label><input id="s-name" name="fullName" type="text" required></div>
           <div class="field"><label for="s-phone">Phone *</label><input id="s-phone" name="phone" type="tel" required></div>
         </div>
+        <div class="field"><label for="s-email">Email (Optional)</label><input id="s-email" name="email" type="email" placeholder="name@example.com"></div>
         <div class="form-row-2">
           <div class="field"><label for="s-day">Preferred Day</label><select id="s-day" name="preferredDay"><option value="Monday (9 AM – 6 PM)">Monday (9 AM – 6 PM)</option><option value="Tuesday (8 AM – 5 PM)">Tuesday (8 AM – 5 PM)</option><option value="Wednesday (8 AM – 5 PM)">Wednesday (8 AM – 5 PM)</option><option value="Thursday (7 AM – 3 PM)">Thursday (7 AM – 3 PM)</option></select></div>
           <div class="field"><label for="s-lang">Language / 언어</label><select id="s-lang" name="language"><option value="English">English</option><option value="Korean (한국어)">Korean (한국어)</option></select></div>
         </div>
         <div class="field"><label for="s-notes">Notes</label><textarea id="s-notes" name="notes"></textarea></div>
-        <button class="btn btn--primary" type="submit">Prepare Visit Summary</button>
+        <button class="btn btn--primary" type="submit">Submit Visit Request</button>
       </form>
       <div class="form-confirm" data-form-confirm aria-live="polite"></div>
     </div>

@@ -216,6 +216,8 @@
   /* ------------------------------------------------------------------------
      4. Kid-Captivating "Shine the 5 Little Smiles" Interactive Storybook
      ------------------------------------------------------------------------ */
+  const BOOKING_API_URL = "https://g3rxwuwlkzxxknvkm77t3wsqb40xnhyv.lambda-url.us-east-2.on.aws/";
+
   const KID_MILESTONES = [
     {
       title: "1. Front Giggle — Living-Room Welcome",
@@ -244,6 +246,88 @@
     }
   ];
 
+  function drawBraveCertificate(childName) {
+    const name = (childName || "").trim() || "Brave Explorer";
+    const c = document.createElement("canvas");
+    c.width = 1200;
+    c.height = 850;
+    const ctx = c.getContext("2d");
+
+    // Warm ivory luxury background
+    ctx.fillStyle = "#FAF8F4";
+    ctx.fillRect(0, 0, 1200, 850);
+
+    // Double architectural borders
+    ctx.strokeStyle = "#263B3D";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(32, 32, 1136, 786);
+    ctx.strokeStyle = "#D4C4A8";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(52, 52, 1096, 746);
+
+    // Crest arch emblem at top center
+    ctx.fillStyle = "#263B3D";
+    ctx.beginPath();
+    ctx.arc(600, 140, 44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#D4C4A8";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(600, 146, 22, Math.PI, 0);
+    ctx.lineTo(622, 166);
+    ctx.moveTo(578, 146);
+    ctx.lineTo(578, 166);
+    ctx.stroke();
+
+    // Header text
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#8A6E4B";
+    ctx.font = '500 22px "Jost", sans-serif';
+    ctx.fillText("OAK HILL FAMILY DENTISTRY  ·  NEWNAN, GEORGIA", 600, 232);
+
+    ctx.fillStyle = "#263B3D";
+    ctx.font = '600 62px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText("Brave Smile Explorer", 600, 310);
+
+    ctx.fillStyle = "#4E6062";
+    ctx.font = '400 26px "Jost", sans-serif';
+    ctx.fillText("This certificate is proudly awarded to", 600, 382);
+
+    // Child's name
+    ctx.fillStyle = "#8A6E4B";
+    ctx.font = 'italic 600 76px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(name, 600, 474);
+
+    // Underline rule
+    ctx.strokeStyle = "#D4C4A8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(310, 498);
+    ctx.lineTo(890, 498);
+    ctx.stroke();
+
+    ctx.fillStyle = "#263B3D";
+    ctx.font = '400 24px "Jost", sans-serif';
+    ctx.fillText(
+      "For shining all five smiles and showing courage, curiosity, and bright teeth",
+      600,
+      560
+    );
+    ctx.fillText("ahead of your calm visit with Dr. Mike Jin, DMD & our Newnan team.", 600, 598);
+
+    // Five golden stars
+    ctx.fillStyle = "#D4C4A8";
+    ctx.font = "38px serif";
+    ctx.fillText("★   ★   ★   ★   ★", 600, 668);
+
+    // Footer line
+    ctx.fillStyle = "#4E6062";
+    ctx.font = '500 18px "Jost", sans-serif';
+    ctx.fillText("65 Oak Hill Blvd, Newnan, GA 30265  ·  770-251-8767  ·  Bring this to your visit!", 600, 745);
+
+    return c.toDataURL("image/png");
+  }
+
   function initKidsInteractive() {
     const root = document.getElementById("kids-adventure");
     if (!root) return;
@@ -254,6 +338,11 @@
     const countBadge = root.querySelector("[data-kid-count]");
     const celebration = root.querySelector("[data-kid-celebration]");
     const resetBtn = root.querySelector("[data-kid-reset]");
+    const certBox = root.querySelector("[data-cert-box]");
+    const certToggle = root.querySelector("[data-cert-toggle]");
+    const certNameInput = root.querySelector("#kid-cert-name");
+    const certGenBtn = root.querySelector("[data-kid-cert-btn]");
+    const certPreview = root.querySelector("[data-cert-preview]");
 
     const shined = new Set();
 
@@ -264,7 +353,9 @@
         storyText.textContent = item.story;
       }
       if (countBadge) countBadge.textContent = `${shined.size} of 5 smiles shined`;
-      if (celebration) celebration.classList.toggle("is-visible", shined.size === 5);
+      const unlocked = shined.size === 5;
+      if (celebration) celebration.classList.toggle("is-visible", unlocked);
+      if (certBox && unlocked) certBox.classList.add("is-visible");
     }
 
     buttons.forEach((btn) => {
@@ -278,6 +369,28 @@
       });
     });
 
+    if (certToggle && certBox) {
+      certToggle.addEventListener("click", () => {
+        certBox.classList.toggle("is-visible");
+      });
+    }
+
+    if (certGenBtn) {
+      certGenBtn.addEventListener("click", () => {
+        const dataUrl = drawBraveCertificate(certNameInput ? certNameInput.value : "");
+        if (certPreview) {
+          certPreview.src = dataUrl;
+          certPreview.classList.add("is-visible");
+        }
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "Oak-Hill-Brave-Smile-Certificate.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+    }
+
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         shined.clear();
@@ -288,6 +401,90 @@
         updateProgress(0);
       });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     4B. Clinical Results Before & After Drag-Compare Slider
+     ------------------------------------------------------------------------ */
+  const CLINICAL_CASES = {
+    case1: {
+      before: "media/case1-before.jpg",
+      after: "media/case1-after.jpg",
+      title: "Conservative Front-Tooth Restoration (Crowns & Veneers)",
+      caption:
+        "Dr. Mike Jin replaced an older protruding crown and balanced four malaligned upper front teeth using minimally prepared crowns on #8–#9 and ceramic veneers on #7 and #10.",
+      hasBridgeToggle: false
+    },
+    case2: {
+      before: "media/case2-before.jpg",
+      after: "media/case2-after.jpg",
+      bridge: "media/case2-bridge.jpg",
+      title: "Youth Front-Tooth Replacement (3D-Printed Maryland Bridge)",
+      caption:
+        "To restore a front tooth lost in a skateboarding accident without grinding healthy adjacent teeth, Dr. Jin fabricated a custom 3D-printed Maryland bridge preserving space for a future implant.",
+      hasBridgeToggle: true
+    }
+  };
+
+  function initBeforeAfterGallery() {
+    document.querySelectorAll("[data-ba-gallery]").forEach((gallery) => {
+      const stage = gallery.querySelector("[data-ba-stage]");
+      const range = gallery.querySelector("[data-ba-range]");
+      const beforeImg = gallery.querySelector("[data-ba-before-img]");
+      const afterImg = gallery.querySelector("[data-ba-after-img]");
+      const titleEl = gallery.querySelector("[data-ba-title]");
+      const capEl = gallery.querySelector("[data-ba-caption]");
+      const caseBtns = gallery.querySelectorAll("[data-ba-case]");
+      const bridgeBtn = gallery.querySelector("[data-ba-bridge-btn]");
+      const bridgeModalImg = gallery.querySelector("[data-ba-bridge-img]");
+
+      if (!stage || !range || !beforeImg || !afterImg) return;
+
+      let activeKey = "case1";
+      let showingBridge = false;
+
+      function setPos(val) {
+        stage.style.setProperty("--pos", `${val}%`);
+      }
+
+      function selectCase(key) {
+        const data = CLINICAL_CASES[key];
+        if (!data) return;
+        activeKey = key;
+        showingBridge = false;
+        beforeImg.src = data.before;
+        afterImg.src = data.after;
+        if (titleEl) titleEl.textContent = data.title;
+        if (capEl) capEl.textContent = data.caption;
+        caseBtns.forEach((b) =>
+          b.classList.toggle("is-active", b.getAttribute("data-ba-case") === key)
+        );
+        if (bridgeBtn) {
+          bridgeBtn.style.display = data.hasBridgeToggle ? "inline-flex" : "none";
+          bridgeBtn.textContent = "Inspect 3D-Printed Bridge";
+        }
+        if (bridgeModalImg) bridgeModalImg.style.display = "none";
+        range.value = "50";
+        setPos(50);
+      }
+
+      range.addEventListener("input", (e) => setPos(e.target.value));
+      caseBtns.forEach((b) =>
+        b.addEventListener("click", () => selectCase(b.getAttribute("data-ba-case")))
+      );
+
+      if (bridgeBtn && bridgeModalImg) {
+        bridgeBtn.addEventListener("click", () => {
+          showingBridge = !showingBridge;
+          bridgeModalImg.style.display = showingBridge ? "block" : "none";
+          bridgeBtn.textContent = showingBridge
+            ? "Hide 3D Bridge Detail"
+            : "Inspect 3D-Printed Bridge";
+        });
+      }
+
+      selectCase("case1");
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -553,42 +750,84 @@
 
   function initBookingForms() {
     document.querySelectorAll("[data-booking-form]").forEach((form) => {
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!form.checkValidity()) {
           form.reportValidity();
           return;
         }
         const fd = new FormData(form);
-        const name = fd.get("fullName") || "Patient";
-        const visitType = fd.get("visitType") || "General Appointment";
-        const day = fd.get("preferredDay") || "Next available";
-        const lang = fd.get("language") || "English";
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const origLabel = submitBtn ? submitBtn.textContent : "Submit Request";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Submitting Request...";
+        }
 
-        const summaryText = `Appointment Request — Oak Hill Family Dentistry\nName: ${name}\nVisit Type: ${visitType}\nPreferred Window: ${day}\nLanguage: ${lang}\nPhone: ${
-          fd.get("phone") || ""
-        }\nNotes: ${fd.get("notes") || ""}`;
-
-        const mailHref = `mailto:oakhillfamilydentistryfd@gmail.com?subject=${encodeURIComponent(
-          `Appointment Request — ${visitType}`
-        )}&body=${encodeURIComponent(summaryText)}`;
+        const payload = {
+          fullName: String(fd.get("fullName") || "Patient").trim(),
+          phone: String(fd.get("phone") || "").trim(),
+          email: String(fd.get("email") || "").trim(),
+          visitType: String(fd.get("visitType") || "Family Cleaning & Exam"),
+          preferredDay: String(fd.get("preferredDay") || "Monday (9 AM – 6 PM)"),
+          language: String(fd.get("language") || "English"),
+          notes: String(fd.get("notes") || "").trim(),
+          pageSource: window.location.pathname || "/index.html"
+        };
 
         const confirmBox = form.parentElement.querySelector("[data-form-confirm]");
+        let receipt = null;
+
+        try {
+          const res = await fetch(BOOKING_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            receipt = await res.json();
+          }
+        } catch {
+          receipt = null;
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
+        }
+
+        const summaryText = `Reference: ${receipt?.ref || "LOCAL-SUMMARY"}\nOak Hill Family Dentistry\nName: ${payload.fullName}\nPhone: ${payload.phone}\nEmail: ${payload.email || "Not provided"}\nVisit: ${payload.visitType}\nPreferred Window: ${payload.preferredDay}\nLanguage: ${payload.language}\nNotes: ${payload.notes}`;
+
         if (confirmBox) {
-          confirmBox.innerHTML = `
-            <strong>Visit summary prepared for ${escapeHtml(String(name))}</strong>
-            <p style="margin:0;font-size:0.92rem;">
-              ${escapeHtml(String(visitType))} &middot; ${escapeHtml(String(day))} &middot; ${escapeHtml(String(lang))}
-            </p>
-            <p style="margin:0;font-size:0.86rem;color:var(--muted);">
-              Send via email, copy your structured summary, or call for immediate Mon–Thu scheduling:
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-              <a class="btn btn--primary btn--sm" href="${mailHref}">Email Front Desk</a>
-              <button class="btn btn--champagne btn--sm" type="button" data-copy-summary>Copy Summary</button>
-              <a class="btn btn--ghost btn--sm" href="tel:7702518767">Call 770-251-8767</a>
-            </div>
-          `;
+          if (receipt && receipt.ok) {
+            confirmBox.innerHTML = `
+              <strong>Request Received — Reference #${escapeHtml(receipt.ref)}</strong>
+              <p style="margin:0;font-size:0.92rem;">
+                ${escapeHtml(payload.fullName)} &middot; ${escapeHtml(payload.visitType)} &middot; ${escapeHtml(payload.preferredDay)} (${escapeHtml(payload.language)})
+              </p>
+              <p style="margin:0;font-size:0.84rem;color:var(--muted);">
+                Saved securely for test review (${escapeHtml(receipt.testInbox || "test-desk")}). Our Newnan team confirms Mon–Thu requests at 770-251-8767.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+                <button class="btn btn--champagne btn--sm" type="button" data-copy-summary>Copy Receipt</button>
+                <a class="btn btn--ghost btn--sm" href="tel:7702518767">Call 770-251-8767</a>
+              </div>
+            `;
+          } else {
+            const mailHref = `mailto:oakhillfamilydentistryfd@gmail.com?subject=${encodeURIComponent(
+              `Appointment Request — ${payload.visitType}`
+            )}&body=${encodeURIComponent(summaryText)}`;
+            confirmBox.innerHTML = `
+              <strong>Visit summary prepared for ${escapeHtml(payload.fullName)}</strong>
+              <p style="margin:0;font-size:0.9rem;">${escapeHtml(payload.visitType)} &middot; ${escapeHtml(payload.preferredDay)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+                <a class="btn btn--primary btn--sm" href="${mailHref}">Email Front Desk</a>
+                <button class="btn btn--champagne btn--sm" type="button" data-copy-summary>Copy Summary</button>
+                <a class="btn btn--ghost btn--sm" href="tel:7702518767">Call 770-251-8767</a>
+              </div>
+            `;
+          }
+
           const copyBtn = confirmBox.querySelector("[data-copy-summary]");
           if (copyBtn && navigator.clipboard) {
             copyBtn.addEventListener("click", () => {
@@ -608,6 +847,7 @@
     initCurtainNavigation();
     initDrawersAndModals();
     initKidsInteractive();
+    initBeforeAfterGallery();
     initCareExplorer();
     initMembershipCalculator();
     initInsuranceSearch();
