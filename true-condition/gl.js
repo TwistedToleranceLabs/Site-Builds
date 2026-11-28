@@ -129,6 +129,15 @@ function inspectScene(scene, camera, renderer) {
   aperture.colorSpace = THREE.SRGBColorSpace;
   aperture.minFilter = THREE.LinearFilter;
   aperture.magFilter = THREE.LinearFilter;
+  // A matched close photograph and a feathered local opening plate keep the
+  // surrounding clay fixed while the chipped crater opens into a real void.
+  let crackReady=false,openingReady=false;
+  const crackPlate=new THREE.TextureLoader().load("media/tile-crack-closed-v2.webp",()=>{crackReady=true;});
+  const openingPlate=new THREE.TextureLoader().load("media/tile-crack-opening-v2.webp",()=>{openingReady=true;});
+  for(const tex of [crackPlate,openingPlate]){
+    tex.colorSpace=THREE.NoColorSpace;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
+    tex.generateMipmaps=false;
+  }
   const target = new THREE.Vector2(0.50, 0.50);
   const beam = target.clone();
   const stain = new THREE.Vector2(0.65, 0.605);
@@ -194,6 +203,9 @@ function inspectScene(scene, camera, renderer) {
 
   const uniforms = {
     tVideo: {value:vtex}, tPhoto: {value:photo}, tAperture: {value:aperture},
+    tCrack: {value:crackPlate}, tOpening: {value:openingPlate},
+    uCrackMix:{value:0}, uOpen:{value:0}, uMacroMix:{value:0}, uCrackFraming:{value:0},
+    uCrackZoom:{value:1}, uCrackCenter:{value:new THREE.Vector2(.529054,.439790)},
     uMouse: {value:beam}, uAspect: {value:1.5}, uVidAspect: {value:1.5},
     uPhotoAspect: {value:1.5}, uCenterX: {value:0.5},
     uPeek: {value:0}, uFull: {value:0}, uAll: {value:0}, uAperture: {value:0}, uHoleZoom: {value:1.6}
@@ -208,6 +220,10 @@ function inspectScene(scene, camera, renderer) {
       uniform sampler2D tVideo;
       uniform sampler2D tPhoto;
       uniform sampler2D tAperture;
+      uniform sampler2D tCrack;
+      uniform sampler2D tOpening;
+      uniform float uCrackMix,uOpen,uMacroMix,uCrackFraming,uCrackZoom;
+      uniform vec2 uCrackCenter;
       uniform vec2 uMouse;
       uniform float uAspect,uVidAspect,uPhotoAspect,uCenterX,uPeek,uFull,uAll,uAperture,uHoleZoom;
       varying vec2 vUv;
@@ -220,15 +236,48 @@ function inspectScene(scene, camera, renderer) {
         vec3 vid=inVideo?texture2D(tVideo,vu).rgb:vec3(0.0);
         // Use a clean, genuinely photographic macro at the pause. Aspect-correct
         // cover coordinates and centered scaling avoid the old edge stretching.
-        vec2 hu=vUv-.5;
-        if(uAspect>1.5) hu.y*=1.5/uAspect;
-        else hu.x*=uAspect/1.5;
-        hu=hu/uHoleZoom+vec2(.47,.465);
+        vec2 coverOffset=vUv-.5;
+        if(uAspect>1.5) coverOffset.y*=1.5/uAspect;
+        else coverOffset.x*=uAspect/1.5;
+        vec2 apertureCenter=vec2(.47,.465);
+        vec2 hu=coverOffset/uHoleZoom+apertureCenter;
         vec3 clay=texture2D(tAperture,hu).rgb;
         vec3 exterior=mix(vid,clay,uAperture);
+        float visibleAperture=uAperture;
+        if(uCrackMix>.0001){
+          // Register the new photograph with the last video frame, then
+          // advance a continuous camera instead of seeking new video frames.
+          vec2 chipOffset=mix(vu-.5,coverOffset,uCrackFraming);
+          vec2 cu=uCrackCenter+chipOffset/uCrackZoom;
+          vec2 holeCenter=vec2(910./1536.,1.-685./1024.);
+          float valid=step(0.,cu.x)*step(cu.x,1.)*step(0.,cu.y)*step(cu.y,1.);
+          vec3 chip=texture2D(tCrack,clamp(cu,0.,1.)).rgb*valid;
+          // Enlarge the actual jagged, photographic opening from inside the
+          // existing chipped crater. The original exterior grain stays fixed.
+          float growth=mix(.28,1.,uOpen);
+          vec2 ou=holeCenter+(cu-holeCenter)/growth;
+          vec2 patchUV=(ou-vec2(625./1536.,1.-930./1024.))/vec2(570./1536.,490./1024.);
+          if(patchUV.x>=0.&&patchUV.x<=1.&&patchUV.y>=0.&&patchUV.y<=1.){
+            vec4 opening=texture2D(tOpening,patchUV);
+            chip=mix(chip,opening.rgb,opening.a*smoothstep(.015,.23,uOpen));
+          }
+          // Register the existing full-resolution aperture with the same
+          // opening. The soft edge disappears as the camera fills the frame.
+          const float apertureScale=.28;
+          vec2 macroUV=apertureCenter+(cu-holeCenter)/apertureScale;
+          float border=min(min(macroUV.x,macroUV.y),min(1.-macroUV.x,1.-macroUV.y));
+          float macroWeight=uMacroMix*smoothstep(0.,.085,border);
+          vec3 macroClay=texture2D(tAperture,clamp(macroUV,0.,1.)).rgb;
+          // Ease exposure toward the shadowed macro only after the opening is established.
+          chip=mix(chip,pow(max(chip,vec3(0.0)),vec3(2.2)),uMacroMix);
+          vec3 macroScene=mix(chip,macroClay,macroWeight);
+          exterior=mix(vid,macroScene,uCrackMix);
+          clay=macroClay;
+          visibleAperture=macroWeight*uCrackMix;
+        }
         float clayLuma=dot(clay,vec3(.299,.587,.114));
         // Light passes through the black fracture only, never across the clay rim.
-        float apertureMask=(1.0-smoothstep(.012,.048,clayLuma))*uPeek*uAperture;
+        float apertureMask=(1.0-smoothstep(.012,.048,clayLuma))*uPeek*visibleAperture;
         float reveal=max(apertureMask,uFull);
         if(reveal<.001) { gl_FragColor=vec4(exterior,1.0); return; }
 
@@ -266,10 +315,54 @@ function inspectScene(scene, camera, renderer) {
     const base=window.innerHeight*(mobile?1.6:2.2);
     const hold=window.innerHeight*(mobile?.45:.55);
     const scroll=raw*travel;
-    const stop=base*.72;
-    if(scroll<stop)return scroll/base;
+    // Give the opening its own scroll travel without changing the earlier
+    // roof shot, peek dwell or subsequent attic flight.
+    const start=base*.575;
+    const extra=window.innerHeight*(mobile?.28:.35);
+    const stop=base*.72+extra;
+    if(scroll<start)return scroll/base;
+    if(scroll<stop)return .575+(scroll-start)/Math.max(1,stop-start)*(.72-.575);
     if(scroll<stop+hold)return .72;
-    return THREE.MathUtils.clamp((scroll-hold)/base,0,1);
+    return THREE.MathUtils.clamp((scroll-extra-hold)/base,0,1);
+  }
+
+  // These registered coordinates reproduce the previous video's camera on
+  // its exact close-up photograph; only the final approach is newly animated.
+  const crackCamera=[
+    [.570,1.172388,.522108,.450254],
+    [.575,1.207483,.525638,.445076],
+    [.580,1.244127,.529054,.439790],
+    [.585,1.282380,.532359,.434437],
+    [.590,1.322308,.535552,.429057],
+    [.595,1.363976,.538636,.423688],
+    [.600,1.407455,.541611,.418365],
+    [.610,1.500138,.547242,.407992],
+    [.620,1.600967,.552462,.398189],
+    [.630,1.710599,.557290,.389168],
+    [.640,1.829738,.561745,.381102],
+    [.650,1.959136,.565849,.374124]
+  ];
+  const hermite=(a,b,da,db,x,span)=>{
+    const x2=x*x,x3=x2*x;
+    return (2*x3-3*x2+1)*a+(x3-2*x2+x)*da*span+(-2*x3+3*x2)*b+(x3-x2)*db*span;
+  };
+  function setCrackCamera(p){
+    let z,cx,cy;
+    if(p<=.65){
+      let i=0;
+      while(i<crackCamera.length-2&&p>crackCamera[i+1][0])i++;
+      const a=crackCamera[i],b=crackCamera[i+1];
+      const q=THREE.MathUtils.clamp((p-a[0])/(b[0]-a[0]),0,1);
+      z=Math.exp(THREE.MathUtils.lerp(Math.log(a[1]),Math.log(b[1]),q));
+      cx=THREE.MathUtils.lerp(a[2],b[2],q);cy=THREE.MathUtils.lerp(a[3],b[3],q);
+    }else{
+      const q=THREE.MathUtils.clamp((p-.65)/.07,0,1);
+      z=Math.exp(hermite(Math.log(1.959136),Math.log(1.6/.28),6.83,0,q,.07));
+      cx=hermite(.565849,910/1536,.4104,0,q,.07);
+      cy=hermite(.374124,1-685/1024,-.6978,0,q,.07);
+    }
+    uniforms.uCrackZoom.value=z;
+    uniforms.uCrackCenter.value.set(cx,cy);
   }
 
   return {
@@ -286,7 +379,16 @@ function inspectScene(scene, camera, renderer) {
       }
       beam.lerp(target, reduced?1:1-Math.exp(-Math.max(dt,.016)*28));
       const hasAssets=ready&&holeReady;
-      const apertureAmount=hasAssets?smooth(.665,.72,p):0;
+      const bridgeReady=hasAssets&&crackReady&&openingReady;
+      const crackMix=bridgeReady&&p<.72?smooth(.575,.600,p):0;
+      uniforms.uCrackMix.value=crackMix;
+      uniforms.uOpen.value=bridgeReady?smooth(.598,.642,p):0;
+      uniforms.uMacroMix.value=bridgeReady?smooth(.650,.705,p):0;
+      uniforms.uCrackFraming.value=bridgeReady?smooth(.600,.673,p):0;
+      if(crackMix>0)setCrackCamera(p);
+      stage.dataset.inspectProgress=p.toFixed(5);
+      stage.dataset.crackOpening=uniforms.uOpen.value.toFixed(5);
+      const apertureAmount=hasAssets?(bridgeReady?(p>=.72?1:0):smooth(.665,.72,p)):0;
       peek=hasAssets?smooth(.68,.72,p):0;
       full=hasAssets?smooth(.845,.91,p):0;
       uniforms.uAperture.value=apertureAmount;
@@ -334,6 +436,8 @@ function inspectScene(scene, camera, renderer) {
     }
   };
 }
+
+
 
 function tarpScene(scene, camera, renderer) {
   const stage=renderer.domElement.closest('[data-gl="tarp"]');
