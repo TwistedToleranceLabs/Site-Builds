@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>True Condition | Built on trust. Driven by integrity.</title>
+  <meta name="description" content="Independent roof and attic inspections and emergency tarping in Coweta, Fayette, and Troup. $300 residential inspection. Same-day report. 30 miles of Newnan. 678-633-0554.">
+  <link rel="canonical" href="https://truecondition.net/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top"><img src="logo-lockup-white.png" alt="True Condition"></a>
+    <nav>
+      <a href="#problems">Problems</a>
+      <a href="#work">Services</a>
+      <a href="#tarps">Tarps</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="phone" href="tel:6786330554">678-633-0554</a>
+    <a class="cta" href="#book">Book</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div>
+        <a href="#problems">Problems</a>
+        <a href="#work">Services</a>
+        <a href="#tarps">Tarps</a>
+        <a href="#faq">FAQ</a>
+        <a href="faq.html">All questions</a>
+        <a href="https://www.facebook.com/TrueCondition">Facebook</a>
+        <a href="tel:6786330554">Call</a>
+        <a href="#book">Book</a>
+      </div>
+    </details>
+  </header>
+
+  <div class="side" aria-label="Quick contact">
+    <a href="tel:6786330554" title="Call">Call</a>
+    <a href="https://www.facebook.com/TrueCondition" title="Facebook">Fb</a>
+    <a href="#book" title="Book">Book</a>
+  </div>
+  <button class="fab" id="fab" aria-label="Open booking">+</button>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet">
+      <header>
+        <h2 id="sheet-title">Book the visit</h2>
+        <button class="close" id="close" aria-label="Close">×</button>
+      </header>
+      <p class="lede">Call, send photos, or request a time. We confirm at 678-633-0554.</p>
+      <p class="row">
+        <a class="btn" href="tel:6786330554">Call now</a>
+        <a class="btn ghost" href="https://www.facebook.com/TrueCondition">Facebook</a>
+      </p>
+      <form id="mini">
+        <div class="chips">
+          <label><input type="radio" name="service" value="inspection" checked> Inspection — $300</label>
+          <label><input type="radio" name="service" value="tarp"> Emergency tarp</label>
+        </div>
+        <label for="m-name">Name</label>
+        <input id="m-name" name="name" required>
+        <label for="m-phone">Phone</label>
+        <input id="m-phone" name="phone" type="tel" required>
+        <label for="m-addr">Address</label>
+        <input id="m-addr" name="addr" required>
+        <label for="m-notes">Notes</label>
+        <textarea id="m-notes" name="notes" rows="3" placeholder="Two roofers already came."></textarea>
+        <p class="row"><button class="btn" type="submit">Request the visit</button></p>
+        <p class="ok" id="mini-ok">Got it.</p>
+      </form>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shift" id="heroShift" tabindex="0" aria-label="Field stills">
+        <article class="slide">
+          <img class="mono" src="media/hero-inspector.jpg" alt="True Condition inspector photographing a roof vent boot">
+        </article>
+        <article class="slide">
+          <img class="mono" src="media/tarp-wide.jpg" alt="Residential roof with a properly installed emergency tarp">
+        </article>
+        <article class="slide">
+          <img class="mono" src="media/hail.jpg" alt="Harbor blue shingles with subtle hail marks">
+        </article>
+        <article class="slide">
+          <img class="mono" src="media/tarp-lap.jpg" alt="Tarp tucked under shingles with washer nails">
+        </article>
+      </div>
+      <div class="veil"></div>
+      <div class="copy">
+        <img class="hero-logo" src="logo-lockup-white.png" alt="">
+        <p class="kicker">truecondition.net · 30 miles of Newnan</p>
+        <h1>Built on trust.<br>Driven by integrity.</h1>
+        <p class="lede">True Condition is Switzerland of the roofing industry. With over 30 years of combined experience in contracting, we have seen The Good, The Bad, and The Ugly. Honest answers. No sales gimmicks. No pressure.</p>
+        <div class="row">
+          <a class="btn" href="#book">Book a $300 inspection</a>
+          <a class="btn ghost" href="tel:6786330554">Call 678-633-0554</a>
+        </div>
+      </div>
+      <div class="hint">
+        <span>swipe</span>
+        <div class="chevs">
+          <button class="chev" data-shift="heroShift" data-dir="-1" aria-label="Previous">‹</button>
+          <button class="chev" data-shift="heroShift" data-dir="1" aria-label="Next">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <div>
+        <p class="kicker">The company</p>
+        <h2>Independent documentation. Temporary protection.</h2>
+        <p class="lede">True Condition exists to write down what a roof and accessible attic actually look like, then cover the hole when the permanent crew cannot start today. We do not sell replacements. We do not repair. We do not handle claims. Whoever pays does not control the findings.</p>
+      </div>
+      <img class="mono" src="media/truck.jpg" alt="True Condition truck at a residential job">
+    </section>
+
+    <section class="rail" id="problems">
+      <div class="hint">
+        <span>common problems — swipe</span>
+        <div class="chevs">
+          <button class="chev" data-shift="problemShift" data-dir="-1" aria-label="Previous">‹</button>
+          <button class="chev" data-shift="problemShift" data-dir="1" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="shift" id="problemShift" tabindex="0" aria-label="Common problems">
+        <article class="panel">
+          <div>
+            <p class="kicker">01 · Homeowner</p>
+            <h2>Two roofers. Two stories.</h2>
+            <p class="lede">One said replace. One said repair. You need a third look from someone who will not bid the work. Photographs and a written report. Same day. $300 residential.</p>
+            <div class="row"><a class="btn" href="#book">Get the third look</a></div>
+          </div>
+          <img class="mono" src="media/hail.jpg" alt="Harbor blue shingles with subtle hail marks">
+        </article>
+        <article class="panel">
+          <div>
+            <p class="kicker">02 · Storm</p>
+            <h2>A limb on the eave.</h2>
+            <p class="lede">Most tree jobs look like this. We photograph first, then tarp with washer nails and the top tucked under the shingle course above. Temporary. Honest. Not a permanent repair.</p>
+            <div class="row"><a class="btn" href="#book">Book a tarp</a></div>
+          </div>
+          <img class="mono" src="media/limb.jpg" alt="Oak limb on a residential roof eave">
+        </article>
+        <article class="panel">
+          <div>
+            <p class="kicker">03 · Quiet damage</p>
+            <h2>A branch that sands the roof.</h2>
+            <p class="lede">Granules in the gutter. A bald patch where a limb sat. That is observable condition. We write it down. We do not turn it into a full replacement unless the roof actually needs one.</p>
+            <div class="row"><a class="btn" href="#book">Book an inspection</a></div>
+          </div>
+          <img class="mono" src="media/rub.jpg" alt="Branch rubbing granules off shingles">
+        </article>
+        <article class="panel">
+          <div>
+            <p class="kicker">04 · Closing &amp; insurance files</p>
+            <h2>A paid look for the file.</h2>
+            <p class="lede">Realtors, buyers, and carriers need photographs of what is there. You are buying documentation, not a sales visit. Same-day report. The inspecting representative submits it that calendar day.</p>
+            <div class="row"><a class="btn" href="#book">Request a visit</a></div>
+          </div>
+          <img class="mono" src="media/stain.jpg" alt="Interior ceiling stain from roof leak">
+        </article>
+        <article class="panel">
+          <div>
+            <p class="kicker">05 · Commercial &amp; contractors</p>
+            <h2>You can buy the file. Not the outcome.</h2>
+            <p class="lede">Commercial owners and roofing companies are customers. One company, one standard. Findings stay independent of who wrote the check.</p>
+            <div class="row"><a class="btn" href="#book">Request a visit</a></div>
+          </div>
+          <img class="mono" src="media/truck.jpg" alt="True Condition truck in a driveway">
+        </article>
+      </div>
+    </section>
+
+    <section class="bands" id="work">
+      <article class="band band-journey">
+        <div class="gl-pin">
+          <div class="gl-stage gl-stage--journey" data-gl="inspect">
+            <canvas aria-hidden="true"></canvas>
+            <p class="gl-hint" id="inspectHint">Scroll — push in on the hail strike</p>
+          </div>
+        </div>
+        <div class="band-copy">
+          <p class="kicker">Service 01</p>
+          <h2>Roof and attic inspection</h2>
+          <p class="lede">Photographs of observable conditions. Written report. Submitted the same calendar day. Residential starting point $300. Representatives do not invent a different price on the driveway.</p>
+          <div class="price">$300 residential</div>
+          <div class="row"><a class="btn" href="#book">Book the inspection</a></div>
+        </div>
+      </article>
+      <article class="band">
+        <div class="gl-stage" data-gl="tarp">
+          <canvas aria-hidden="true"></canvas>
+          <p class="gl-hint">Top tucked under the shingles · hover to color</p>
+        </div>
+        <div class="band-copy">
+          <p class="kicker">Service 02</p>
+          <h2>Emergency tarping</h2>
+          <p class="lede">When permanent work cannot start today. Job-priced from the company table. Approved before we climb. Washer nails. Top tucked under the shingles. Temporary — not a guarantee against every leak.</p>
+          <div class="price">Priced to the job</div>
+          <div class="row"><a class="btn" href="#book">Book a tarp</a></div>
+        </div>
+      </article>
+      <article class="band">
+        <div class="gl-stage" data-gl="trust">
+          <canvas aria-hidden="true"></canvas>
+          <p class="gl-hint">Whoever pays, the findings stay · hover to color</p>
+        </div>
+        <div class="band-copy">
+          <p class="kicker">The value</p>
+          <h2>Built on trust.</h2>
+          <p class="lede">No exaggerated findings. No unnecessary work. No quotas. Quality over volume. We do not sell replacements, determine coverage, or advocate for a contractor. Homeowners, commercial owners, and roofing companies get the same standard.</p>
+          <div class="price">Driven by integrity.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="stills" id="tarps">
+      <div>
+        <p class="kicker">How a tarp is done</p>
+        <h2>Hover the stills.</h2>
+        <p class="lede">They sit in black and white until you put the mouse on them. Color is the field. Gray is the brand. Top of the tarp under the shingles. Plastic washer nails. No 2x4s on the roof.</p>
+        <div class="row"><a class="btn" href="#book">Send a photo of the opening</a></div>
+      </div>
+      <div class="still-grid">
+        <article class="still"><img class="mono" src="media/tarp-lap.jpg" alt="Tarp tucked under a shingle course"></article>
+        <article class="still"><img class="mono" src="media/tarp-tuck.jpg" alt="Washer nails fastening a tarp"></article>
+        <article class="still"><img class="mono" src="media/tarp-ridge.jpg" alt="Larger slope covered with a tarp"></article>
+        <article class="still"><img class="mono" src="media/tarp-patch.jpg" alt="Localized tarp patch on a residential roof"></article>
+      </div>
+    </section>
+
+    <section class="split light" id="book">
+      <div>
+        <p class="kicker">Book</p>
+        <h2>Send photos. We already know the roof.</h2>
+        <p class="lede">Choose the service. Drop pictures. We confirm at 678-633-0554. Same-day report on inspections. You are buying documentation, not a roof.</p>
+        <p>Thirty miles of Newnan. Coweta, Fayette, Troup — Newnan, Peachtree City, Fayetteville, Senoia, LaGrange.</p>
+        <p><a href="https://www.facebook.com/TrueCondition">facebook.com/TrueCondition</a></p>
+      </div>
+      <form id="form">
+        <div class="chips">
+          <label><input type="radio" name="service" value="inspection" checked> Roof / attic — $300</label>
+          <label><input type="radio" name="service" value="tarp"> Emergency tarp</label>
+          <label><input type="radio" name="service" value="commercial"> Commercial</label>
+          <label><input type="radio" name="service" value="roofer"> Roofing company</label>
+        </div>
+        <label for="addr">Address</label>
+        <input id="addr" name="addr" required placeholder="Street, city">
+        <label for="photos">Photos</label>
+        <div class="drop" id="drop">Drop images, or tap to choose</div>
+        <input id="photos" type="file" accept="image/*" multiple hidden>
+        <div class="thumbs" id="thumbs"></div>
+        <label for="name">Name</label>
+        <input id="name" name="name" required>
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" required placeholder="678-633-0554">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Two roofers already came."></textarea>
+        <p class="row"><button class="btn" type="submit">Request the visit</button></p>
+        <p class="ok" id="ok">Got it.</p>
+      </form>
+    </section>
+
+    <section class="split light faq" id="faq">
+      <div>
+        <p class="kicker">FAQ</p>
+        <h2>Same questions. Straight answers.</h2>
+        <p class="lede">If yours is not here, call. We would rather answer than guess.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>What do you do?</summary>
+          <p>Roof and attic inspections with photographs and a written report, plus emergency tarping. We do not sell replacements or repairs.</p>
+        </details>
+        <details>
+          <summary>Why isn’t it free?</summary>
+          <p>A free inspection is usually a sales call. You pay $300 for independent documentation. The person who writes the file does not get paid to replace your roof.</p>
+        </details>
+        <details>
+          <summary>When is the report done?</summary>
+          <p>The inspecting representative submits it the same calendar day.</p>
+        </details>
+        <details>
+          <summary>Do you handle insurance?</summary>
+          <p>No. We document observable conditions. We do not determine coverage or negotiate the claim.</p>
+        </details>
+        <details>
+          <summary>How is a tarp installed?</summary>
+          <p>The top edge tucks under the shingle course above so water sheds over it. Sides and bottom are fastened with tarp nails that have plastic washers. Temporary protection, not a permanent repair.</p>
+        </details>
+        <details>
+          <summary>Where do you work?</summary>
+          <p>Thirty miles of Newnan, covering Coweta, Fayette, and Troup. Call 678-633-0554 if you are next door.</p>
+        </details>
+        <p style="margin-top:24px"><a href="faq.html">More questions →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock">
+    <a class="btn ghost" href="tel:6786330554" style="color:#fff;border-color:#fff">Call</a>
+    <a class="btn" href="#book">Book</a>
+  </div>
+
+  <footer>
+    <div>
+      <img src="logo-lockup-white.png" alt="True Condition">
+      <div>Built on trust. Driven by integrity.</div>
+    </div>
+    <div>
+      <a href="tel:6786330554">678-633-0554</a><br>
+      truecondition.net<br>
+      <a href="https://www.facebook.com/TrueCondition">facebook.com/TrueCondition</a>
+    </div>
+    <div>
+      30 miles of Newnan<br>
+      Coweta · Fayette · Troup<br>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "True Condition",
+    "slogan": "Built on trust. Driven by integrity.",
+    "telephone": "+1-678-633-0554",
+    "url": "https://truecondition.net",
+    "sameAs": ["https://www.facebook.com/TrueCondition"],
+    "areaServed": ["Newnan GA", "Coweta County", "Fayette County", "Troup County"],
+    "priceRange": "$300+",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Roof and attic inspection"},"price":"300","priceCurrency":"USD"},
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Emergency tarping"}}
+      ]
+    }
+  }
+  </script>
+  <script>
+    const API = "https://pxelq44rtqm4yadq5cw2ydxmha0kmneg.lambda-url.us-east-2.on.aws/";
+
+    document.querySelectorAll(".chev").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.dataset.shift);
+        el.scrollBy({ left: btn.dataset.dir * el.clientWidth * 0.92, behavior: "smooth" });
+      });
+    });
+
+    const overlay = document.getElementById("overlay");
+    document.getElementById("fab").onclick = () => overlay.classList.add("open");
+    document.getElementById("close").onclick = () => overlay.classList.remove("open");
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.classList.remove("open"); });
+
+    const drop = document.getElementById("drop");
+    const input = document.getElementById("photos");
+    const thumbs = document.getElementById("thumbs");
+    drop.onclick = () => input.click();
+    const add = (files) => {
+      [...files].forEach((f) => {
+        if (!f.type.startsWith("image/")) return;
+        const img = document.createElement("img");
+        img.alt = f.name;
+        img.src = URL.createObjectURL(f);
+        thumbs.appendChild(img);
+      });
+    };
+    drop.addEventListener("dragover", (e) => e.preventDefault());
+    drop.addEventListener("drop", (e) => { e.preventDefault(); add(e.dataTransfer.files); });
+    input.addEventListener("change", () => add(input.files));
+
+    async function send(payload, okEl) {
+      try {
+        const res = await fetch(API, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        okEl.textContent = data.ok ? ("Request " + data.id + " is in. We will call you.") : "Call 678-633-0554.";
+      } catch (err) {
+        okEl.textContent = "Call 678-633-0554.";
+      }
+      okEl.style.display = "block";
+    }
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      await send({
+        service: fd.get("service"), addr: fd.get("addr"), name: fd.get("name"),
+        phone: fd.get("phone"), notes: fd.get("notes"), photoCount: thumbs.children.length
+      }, document.getElementById("ok"));
+    });
+
+    document.getElementById("mini").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      await send({
+        service: fd.get("service"), addr: fd.get("addr"), name: fd.get("name"),
+        phone: fd.get("phone"), notes: fd.get("notes"), photoCount: 0
+      }, document.getElementById("mini-ok"));
+    });
+  </script>
+  <script type="module" src="gl.js"></script>
+</body>
+</html>
