@@ -337,8 +337,8 @@ function inspectScene(scene, camera, renderer) {
 
 function tarpScene(scene, camera, renderer) {
   const stage=renderer.domElement.closest('[data-gl="tarp"]');
-  // Old cached HTML can briefly coexist with fresh JS after deployment.
-  // Upgrade just this stage so other WebGL scenes still initialize.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5,2200/Math.max(1,stage.clientWidth)));
+  // Compatibility guard for cached HTML from the previous release.
   if(!stage.closest('.gl-pin')){
     stage.closest('.band')?.classList.add('band-tarp');
     stage.classList.add('gl-stage--tarp');
@@ -363,31 +363,27 @@ function tarpScene(scene, camera, renderer) {
     ['03 / 04 · Temporary protection','Cover the opening.','The tarp settles beneath the uphill shingle course.'],
     ['04 / 04 · Temporary protection','Secured in place.','Cap nails secure the tarp along the edges. Temporary, not a permanent repair.']
   ];
-  const ease=(a,b,x)=>{const q=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return q*q*(3-2*q);};
   const loader=new THREE.TextureLoader();
   const placeholder=new THREE.DataTexture(new Uint8Array([18,21,18,255]),1,1);
   placeholder.needsUpdate=true;
-  const video=document.createElement('video');
-  video.muted=true;video.playsInline=true;video.preload='auto';
-  video.src='media/tarp-tree-removal-v2.mp4';
-  const videoTex=new THREE.VideoTexture(video);
-  videoTex.minFilter=THREE.LinearFilter;videoTex.magFilter=THREE.LinearFilter;
+  const alphaPlaceholder=new THREE.DataTexture(new Uint8Array([0,0,0,0]),1,1);
+  alphaPlaceholder.needsUpdate=true;
   const uniforms={
-    uPoster:{value:placeholder},uClear:{value:placeholder},uDetail:{value:placeholder},
-    uFabric:{value:placeholder},uTree:{value:videoTex},
-    uProgress:{value:0},uAspect:{value:1.5},uVideoMix:{value:0},uDetailReady:{value:0},uFabricReady:{value:0}
+    uMaster:{value:placeholder},uTreeLayer:{value:alphaPlaceholder},uFabric:{value:placeholder},
+    uProgress:{value:0},uAspect:{value:1.5},uTreeReady:{value:0},uFabricReady:{value:0}
   };
-  let posterReady=false,clearReady=false,detailReady=false,fabricReady=false,lastPhase=-1,lastComplete=false;
+  let masterReady=false,treeReady=false,fabricReady=false,lastPhase=-1,lastComplete=false;
+  let displayProgress=null,lastT=0,lastDraw=-1,lastW=0,lastH=0,lastAssetMask=-1;
+  renderer.domElement.addEventListener("webglcontextrestored",()=>{lastDraw=-1;});
   function load(path,key,onReady){
     loader.load(path,tex=>{
-      tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
-      tex.generateMipmaps=false;uniforms[key].value=tex;onReady();
-      if(posterReady&&clearReady)stage.classList.add('tarp-is-ready');
+      tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;
+      tex.generateMipmaps=true;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());uniforms[key].value=tex;onReady();
+      if(masterReady&&treeReady&&fabricReady)stage.classList.add('tarp-is-ready');
     },undefined,()=>stage.classList.add('tarp-media-error'));
   }
-  load('media/tarp-tree-poster-v2.webp','uPoster',()=>posterReady=true);
-  load('media/tarp-tree-cleared-v2.webp','uClear',()=>clearReady=true);
-  load('media/tarp-roof-detail-v2.webp','uDetail',()=>{detailReady=true;uniforms.uDetailReady.value=1;});
+  load('media/tarp-house-master-v3.webp','uMaster',()=>masterReady=true);
+  load('media/tarp-tree-layer-v3.webp','uTreeLayer',()=>{treeReady=true;uniforms.uTreeReady.value=1;});
   load('media/tarp-fabric-v2.webp','uFabric',()=>{fabricReady=true;uniforms.uFabricReady.value=1;});
   const material=new THREE.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,toneMapped:false,
@@ -398,10 +394,28 @@ function tarpScene(scene, camera, renderer) {
     fragmentShader:`
       precision highp float;
       varying vec2 vUv;
-      uniform sampler2D uPoster,uClear,uDetail,uFabric,uTree;
-      uniform float uProgress,uAspect,uVideoMix,uDetailReady,uFabricReady;
+      uniform sampler2D uMaster,uTreeLayer,uFabric;
+      uniform float uProgress,uAspect,uTreeReady,uFabricReady;
 
       vec3 photo(sampler2D t,vec2 xy){return texture2D(t,vec2(clamp(xy.x,0.,1.),1.-clamp(xy.y,0.,1.))).rgb;}
+      // Inverse rigid transform in physical image space.  The same
+      // isolated tree moves continuously; there are no video seeks or
+      // image swaps to introduce changing roof geometry.
+      vec2 treeCoords(vec2 world,float p){
+        vec2 pivot=vec2(74./1536.,864./1024.);
+        float turn=smoothstep(.025,.39,p);
+        float withdraw=smoothstep(.20,.35,p);
+        float angle=-1.04*turn;
+        vec2 offset=vec2(-.52*withdraw,-.025*smoothstep(.035,.19,p)-.11*withdraw);
+        vec2 delta=(world-pivot-offset)*vec2(1.5,1.);
+        float c=cos(angle),sn=sin(angle);
+        vec2 q=vec2(c*delta.x+sn*delta.y,-sn*delta.x+c*delta.y);
+        return pivot+q/vec2(1.5,1.);
+      }
+      vec4 treeSample(vec2 xy){
+        if(xy.x<0.||xy.x>1.||xy.y<0.||xy.y>1.)return vec4(0.);
+        return texture2D(uTreeLayer,vec2(xy.x,1.-xy.y));
+      }
       vec2 tarpUV(vec2 p){
         float w=1.+.20835058*p.x+.78247813*p.y;
         return vec2(3.86848961*p.x+.04214041*p.y-1.24758658,
@@ -434,28 +448,29 @@ function tarpScene(scene, camera, renderer) {
           float glow=1.-smoothstep(.0,.8,abs(screen.y-.435));
           gl_FragColor=vec4(vec3(.038,.043,.037)+glow*vec3(.021,.025,.017),1.);return;
         }
-        float travel=smoothstep(.32,.94,p);
+        float travel=smoothstep(.29,.94,p);
         float zoom=mix(1.,1536./660.,travel);
         vec2 dims=vec2(mix(1.,fitAspect/1.5,portrait),mix(min(1.,1.5/uAspect),1.,portrait))/zoom;
         vec2 center=mix(vec2(.5,.5),vec2(1082./1536.,322./1024.),travel);
         center=clamp(center,dims*.5,vec2(1.)-dims*.5);
         vec2 world=center+(uv-.5)*dims;
-        vec3 base=mix(photo(uPoster,world),photo(uClear,world),smoothstep(.20,.34,p));
-        base=mix(base,photo(uTree,world),uVideoMix);
-        // A higher-resolution photographic plate matches the wide shot's
-        // geometry. The edge blend removes the plate boundary during the push.
+        // One master photograph at every zoom level.  The ridge, hips,
+        // courses, eaves, windows and damage are never cross-faded or warped.
+        vec3 base=photo(uMaster,world);
+        if(p<.36&&uTreeReady>0.){
+          float shadeStrength=.18*(1.-smoothstep(.02,.24,p));
+          vec2 shadeUv=treeCoords(world-vec2(.004,.007),p);
+          float shade=(treeSample(shadeUv+vec2(.002,.002)).a+
+                       treeSample(shadeUv-vec2(.002,.002)).a)*.5;
+          base*=1.-shade*shadeStrength;
+          vec4 tree=treeSample(treeCoords(world,p));
+          base=mix(base,tree.rgb,tree.a*uTreeReady);
+        }
         vec2 detail=(world-vec2(752./1536.,102./1024.))/vec2(660./1536.,440./1024.);
         float inside=min(min(detail.x,detail.y),min(1.-detail.x,1.-detail.y));
-        float detailBlend=smoothstep(.38,.66,p)*uDetailReady;
-        float border=mix(.055,.001,smoothstep(.83,.94,p));
-        float edgeBlend=smoothstep(-.001,border,inside);
-        float useDetail=detailBlend*edgeBlend;
-        vec3 close=photo(uDetail,detail);
-        base=mix(base,close,useDetail);
-
         vec2 t=tarpUV(detail);
         float spread=smoothstep(.51,.79,p);
-        float installed=smoothstep(.505,.535,p)*uFabricReady*uDetailReady;
+        float installed=smoothstep(.505,.535,p)*uFabricReady;
         // A small rolled leading edge travels downhill; the covered roof
         // remains completely fixed while the material unfolds over it.
         float leading=.018+.982*spread;
@@ -499,14 +514,19 @@ function tarpScene(scene, camera, renderer) {
   return {
     ownLights:true,
     update(t,state){
-      const p=reduced?1:state.progress;
-      uniforms.uProgress.value=p;
-      let videoReady=video.readyState>=2&&Number.isFinite(video.duration)&&video.duration>0;
-      if(videoReady&&p<.36){
-        const want=Math.max(0,Math.min(video.duration-.055,(p/.34)*video.duration));
-        if(Math.abs(video.currentTime-want)>.027&&!video.seeking){try{video.currentTime=want;}catch(e){}}
+      const target=reduced?1:state.progress;
+      // Frame-rate-independent easing absorbs mouse-wheel/scroll step
+      // granularity.  It settles exactly at the stop and reverses smoothly.
+      if(displayProgress===null||reduced)displayProgress=target;
+      else {
+        const dt=Math.max(.001,Math.min(.08,t-lastT));
+        displayProgress+=(target-displayProgress)*(1-Math.exp(-18*dt));
+        if(Math.abs(target-displayProgress)<.00025)displayProgress=target;
       }
-      uniforms.uVideoMix.value=videoReady?ease(.035,.10,p)*(1-ease(.30,.34,p)):0;
+      lastT=t;
+      const p=displayProgress;
+      uniforms.uProgress.value=p;
+      stage.dataset.tarpProgress=p.toFixed(5);
       const phase=p<.34?0:p<.51?1:p<.80?2:3;
       const complete=p>=.951;
       if(phase!==lastPhase||complete!==lastComplete){
@@ -517,10 +537,17 @@ function tarpScene(scene, camera, renderer) {
         stage.dataset.tarpPhase=String(phase+1);
       }
       bar.style.transform='scaleX('+p.toFixed(4)+')';
-      stage.dataset.tarpReady=posterReady&&clearReady&&detailReady&&fabricReady?'true':'false';
+      stage.dataset.tarpReady=masterReady&&treeReady&&fabricReady?'true':'false';
     },
     compose(r){
-      uniforms.uAspect.value=Math.max(1,r.domElement.width)/Math.max(1,r.domElement.height);
+      const w=Math.max(1,r.domElement.width),h=Math.max(1,r.domElement.height);
+      const assetMask=(masterReady?1:0)+(treeReady?2:0)+(fabricReady?4:0);
+      const draw=uniforms.uProgress.value;
+      // Photograph is stationary when the visitor stops scrolling: no GPU
+      // work is needed until the scroll value, viewport, or assets change.
+      if(draw===lastDraw&&w===lastW&&h===lastH&&assetMask===lastAssetMask)return;
+      lastDraw=draw;lastW=w;lastH=h;lastAssetMask=assetMask;
+      uniforms.uAspect.value=w/h;
       r.setRenderTarget(null);r.setClearColor(0x0e100e,1);r.render(compScene,compCam);
     }
   };

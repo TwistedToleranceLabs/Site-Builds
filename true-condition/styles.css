@@ -411,7 +411,7 @@ footer a { text-decoration: none; }
 
 /* Photographic, scroll-linked emergency-tarp sequence. */
 .band-tarp {display:block;overflow:visible;}
-.band-tarp .gl-pin {height:300vh;position:relative;}
+.band-tarp .gl-pin {height:330vh;position:relative;}
 .band-tarp .gl-stage {position:sticky;top:0;height:100vh;min-height:100vh;overflow:hidden;background:#0e100e;}
 .gl-stage--tarp canvas {filter:none;opacity:0;}
 .gl-stage--tarp.tarp-is-ready canvas {opacity:1;}
@@ -433,7 +433,7 @@ footer a { text-decoration: none; }
 .tarp-hud__progress > span {display:block;height:100%;background:#d9bc88;transform:scaleX(0);transform-origin:left;transition:transform 45ms linear;}
 .tarp-hud__instruction {font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#bac3b6;margin:8px 0 0;}
 @media(max-width:900px) {
-  .band-tarp .gl-pin {height:260vh;}
+  .band-tarp .gl-pin {height:290vh;}
   .band-tarp .gl-stage {height:100vh;height:100svh;min-height:100vh;min-height:100svh;}
   .tarp-hud {left:5vw;bottom:max(140px,17vh);width:90vw;padding:13px 15px;}
   .tarp-hud__title {font-size:22px;}
