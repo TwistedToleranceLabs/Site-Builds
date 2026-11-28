@@ -22,7 +22,7 @@ Concept v2 is a second, parallel web experience for **Oak Hill Family Dentistry*
 
 - **Color System (Oak Hill Original):** Deep Teal (`#004A59`, `#003F4D`), Warm Cream (`#F6F4EF`), Sage Stone (`#E2E6DF`, `#8CA39A`), Olive-Taupe (`#59594C`), Crisp White (`#FFFFFF`).
 - **Typography:** `DM Sans` (editorial neo-grotesque) + `Instrument Serif` (italic display accents) — proportional typography with zero monospace/engineering styling.
-- **Motion & Interaction Stack:** `Lenis` smooth scroll + `GSAP` `ScrollTrigger` card perspective stack + bespoke Three.js interactive 3D Care Studio (Month 1–6 SureSmile aligner scrub + 4 clinical device modes) + EN / 한국어 Web Speech Virtual Concierge.
+- **Motion & Interaction Stack:** `Lenis` smooth scroll + `GSAP` `ScrollTrigger` card perspective stack + bespoke zero-WebGL **Architectural Precision Scan Studio** (`scan-studio.js`, interactive SVG dental arch & optical scan sweep with Month 1–6 SureSmile scrubber + 4 clinical diagnostic modes) + EN / 한국어 Web Speech Virtual Concierge.
 - **Pages (`5` Total):**
   - `index.html` — Full-bleed hero, asymmetric intro with dot badge, 4-column staggered Services bento wipe, 4-card Why Families Trust Oak Hill stack, 3D Care Studio, Before/After drag-compare + 3D-printed Maryland bridge showcase, `01 / 05` Team showcase slider, Kids Smile Zone + downloadable Brave Certificate PNG, Oak Hill Smiles membership calculator, PPO/Medicare/VA searchable directory, and 3-step booking modal.
   - `services.html` — All 26 preventive, pediatric, emergency/sedation, implant, cosmetic, and clear aligner services + continuous 5-stage patient care journey.

@@ -7,3 +7,4 @@ Testing grounds for Palace & Facet client sites.
 | True Condition | [`true-condition/`](./true-condition/) |
 | Oak Hill Family Dentistry | [`oakhill-family-dentistry/`](./oakhill-family-dentistry/) |
 | Oak Hill Family Dentistry (Concept v2 — Nova Flow) | [`oakhill-family-dentistry-v2/`](./oakhill-family-dentistry-v2/) |
+| Oak Hill Family Dentistry (Concept v3 — Nova × Ivy Kids) | [`oakhill-family-dentistry-v3/`](./oakhill-family-dentistry-v3/) |

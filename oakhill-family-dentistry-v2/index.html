@@ -55,7 +55,7 @@
     <div class="header-inner">
       <a class="brand-wordmark" href="index.html">
         <img src="favicon.svg" alt="Oak Hill emblem" width="28" height="28">
-        <span>OAK HILL DENTAL</span>
+        <span>Oak Hill Family Dentistry</span>
       </a>
 
       <nav class="nav-center" aria-label="Primary navigation">
@@ -79,7 +79,7 @@
   <!-- Nova Full-Screen Italic Serif Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
     <div class="mobile-drawer-top">
-      <span class="brand-wordmark">OAK HILL DENTAL</span>
+      <span class="brand-wordmark">Oak Hill Family Dentistry</span>
       <button class="menu-btn" type="button" data-mobile-close aria-label="Close navigation menu" style="display:inline-flex;">×</button>
     </div>
     <nav class="mobile-drawer-nav" aria-label="Mobile links">
@@ -415,24 +415,59 @@
       </div>
     </section>
 
-    <!-- 4B. INTERACTIVE 3D DENTAL STUDIO + MONTH 1 -> MONTH 6 ALIGNER SCRUB -->
+    <!-- 4B. BESPOKE ARCHITECTURAL PRECISION SCAN STUDIO + MONTH 1 -> MONTH 6 ALIGNER SCRUB (NO WEBGL) -->
     <section class="band band-cream" id="technology">
       <div class="container">
         <div class="global-heading">
           <span class="caption-dot">Technology</span>
           <div>
-            <h2>Rotate Our <span class="serif-italic">3D Digital</span> Studio</h2>
-            <p>Drag the 3D clinical model, test all four instruments, and scrub the SureSmile slider from Month 1 to Month 6.</p>
+            <h2>Precision <span class="serif-italic">Architectural Scan</span> Studio</h2>
+            <p>Inspect how Dr. Jin pairs architectural discipline with digital dentistry — switch clinical modes below and scrub SureSmile alignment from Month 1 to Month 6.</p>
           </div>
         </div>
 
         <div class="tech3d-grid">
           <div>
-            <div class="tech3d-canvas-wrap">
-              <canvas id="tech-3d-canvas" aria-label="Interactive 3D dental imaging and aligner showcase"></canvas>
+            <div class="scan-stage-wrap" id="arch-scan-stage" data-mode="cbct">
+              <img class="scan-bg-photo" src="media/office-3d-scan.jpg" alt="Oak Hill Family Dentistry 3D digital diagnostic suite">
+              <div class="scan-grid-overlay" aria-hidden="true"></div>
+              <div class="scan-beam" aria-hidden="true"></div>
+
+              <div class="scan-top-bar">
+                <span class="scan-pill" id="scan-symmetry-metric">99% Arch Symmetry</span>
+                <div class="scan-hotspots" role="group" aria-label="Diagnostic hotspots">
+                  <button class="scan-hotspot is-active" type="button" data-scan-hotspot="cbct">CBCT</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="scanner">Optical</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="glo">GLO</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="sedation">Comfort</button>
+                </div>
+              </div>
+
+              <svg class="scan-svg" id="arch-scan-svg" viewBox="0 0 600 320" role="img" aria-label="Interactive vector dental arch alignment and diagnostic diagram">
+                <path d="M 96 230 C 122 104, 215 76, 300 76 C 385 76, 478 104, 504 230" fill="none" stroke="rgba(246, 244, 239, 0.24)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <g data-layer="cbct">
+                  <circle cx="300" cy="148" r="108" fill="none" stroke="rgba(140, 163, 154, 0.42)" stroke-width="1.2"/>
+                  <circle cx="300" cy="148" r="144" fill="none" stroke="rgba(140, 163, 154, 0.26)" stroke-width="1" stroke-dasharray="4 6"/>
+                  <line x1="176" y1="148" x2="424" y2="148" stroke="rgba(140, 163, 154, 0.35)" stroke-width="1"/>
+                  <line x1="300" y1="54" x2="300" y2="236" stroke="rgba(140, 163, 154, 0.35)" stroke-width="1"/>
+                </g>
+                <g data-layer="scanner">
+                  <path d="M 102 222 C 134 118, 224 92, 300 92 C 376 92, 466 118, 498 222" fill="none" stroke="rgba(246, 244, 239, 0.52)" stroke-width="2"/>
+                </g>
+                <g data-layer="glo" style="opacity:0;">
+                  <ellipse cx="300" cy="134" rx="145" ry="52" fill="rgba(255, 228, 178, 0.18)" stroke="rgba(255, 228, 178, 0.55)" stroke-width="1.5"/>
+                </g>
+                <g data-layer="sedation" style="opacity:0;">
+                  <circle class="sedation-ring" cx="300" cy="156" r="76" fill="none" stroke="rgba(176, 210, 196, 0.55)" stroke-width="1.5"/>
+                  <circle class="sedation-ring sedation-ring--delay" cx="300" cy="156" r="118" fill="none" stroke="rgba(176, 210, 196, 0.35)" stroke-width="1.2"/>
+                </g>
+                <g data-arch-teeth></g>
+              </svg>
+
               <div class="tech3d-hud">
                 <span id="tech-hud-badge">3D CBCT Diagnostics</span>
                 <strong id="tech-hud-title">360° Cone-Beam Bone &amp; Nerve Mapping ($49 Implant Consult)</strong>
+                <p id="scan-stage-note" style="margin:4px 0 0;font-size:0.84rem;color:var(--sage-mid);">Low-dose panoramic cone-beam slice plotting exact implant axis &amp; sinus clearance.</p>
               </div>
             </div>
             <div class="aligner-scrub-box">
@@ -904,7 +939,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="tech3d.js"></script>
+  <script src="scan-studio.js" defer></script>
   <script src="concierge.js" defer></script>
   <script src="app.js" defer></script>
 </body>
