@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>True Condition | Built on trust. Driven by integrity.</title>
-  <meta name="description" content="Independent roof and attic inspections and emergency tarping in Coweta, Fayette, and Troup. $300 residential inspection. Same-day report. 30 miles of Newnan. 678-633-0554.">
+  <title>Independent Roof &amp; Attic Inspections | True Condition · Newnan, GA</title>
+  <meta name="description" content="Independent roof and accessible attic inspections from $300, same-day written reports, and emergency tarping within 30 miles of Newnan, Georgia. Call 678-633-0554.">
   <link rel="canonical" href="https://truecondition.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="True Condition | Independent roof and attic inspections">
+  <meta property="og:description" content="Find out what is actually happening with your roof. Independent inspections, same-day written reports and emergency tarping near Newnan, Georgia.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=trust-north-3">
+  <link rel="stylesheet" href="styles.css?v=tc-review-1">
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="preload" href="media/fly-through.mp4" as="video" type="video/mp4">
   <script type="importmap">
   { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
   </script>
@@ -20,10 +22,10 @@
 
   <header class="nav">
     <a class="brand" href="#top"><img src="logo-lockup-white.png" alt="True Condition"></a>
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#problems">Problems</a>
       <a href="#work">Services</a>
-      <a href="#tarps">Tarps</a>
+      <a href="#tarp-details">Tarps</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="phone" href="tel:6786330554">678-633-0554</a>
@@ -33,7 +35,7 @@
       <div>
         <a href="#problems">Problems</a>
         <a href="#work">Services</a>
-        <a href="#tarps">Tarps</a>
+        <a href="#tarp-details">Tarps</a>
         <a href="#faq">FAQ</a>
         <a href="faq.html">All questions</a>
         <a href="https://www.facebook.com/TrueCondition">Facebook</a>
@@ -48,35 +50,34 @@
     <a href="https://www.facebook.com/TrueCondition" title="Facebook">Fb</a>
     <a href="#book" title="Book">Book</a>
   </div>
-  <button class="fab" id="fab" aria-label="Open booking">+</button>
+  <button class="fab" id="fab" aria-label="Open quick booking" aria-controls="overlay" aria-expanded="false"><span aria-hidden="true">+</span><span class="fab-text">Quick book</span></button>
 
-  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
     <div class="sheet">
       <header>
-        <h2 id="sheet-title">Book the visit</h2>
-        <button class="close" id="close" aria-label="Close">×</button>
+        <h2 id="sheet-title">Request a visit.</h2>
+        <button class="close" id="close" type="button" aria-label="Close booking dialog">&times;</button>
       </header>
-      <p class="lede">Call, send photos, or request a time. We confirm at 678-633-0554.</p>
+      <p class="lede">Tell us which service you need. We’ll call to confirm your appointment, scope and pricing.</p>
       <p class="row">
         <a class="btn" href="tel:6786330554">Call now</a>
         <a class="btn ghost" href="https://www.facebook.com/TrueCondition">Facebook</a>
       </p>
-      <form id="mini">
-        <div class="chips">
-          <label><input type="radio" name="service" value="inspection" checked> Inspection — $300</label>
-          <label><input type="radio" name="service" value="tarp"> Emergency tarp</label>
-        </div>
-        <label for="m-name">Name</label>
-        <input id="m-name" name="name" required>
-        <label for="m-phone">Phone</label>
-        <input id="m-phone" name="phone" type="tel" required>
-        <label for="m-addr">Address</label>
-        <input id="m-addr" name="addr" required>
-        <label for="m-notes">Notes</label>
-        <textarea id="m-notes" name="notes" rows="3" placeholder="Two roofers already came."></textarea>
-        <p class="row"><button class="btn" type="submit">Request the visit</button></p>
-        <p class="ok" id="mini-ok">Got it.</p>
-      </form>
+      <form id="mini" method="post">
+<fieldset class="chips"><legend>Choose a service</legend><label><input type="radio" name="service" value="inspection" checked><span>Roof / attic · from $300</span></label><label><input type="radio" name="service" value="tarp"><span>Emergency tarping</span></label><label><input type="radio" name="service" value="commercial"><span>Commercial property</span></label><label><input type="radio" name="service" value="roofer"><span>Roofing company</span></label></fieldset>
+  <label for="m-addr">Property address</label>
+  <input id="m-addr" name="addr" autocomplete="street-address" required maxlength="300" placeholder="Street address, city">
+  <label for="m-name">Your name</label>
+  <input id="m-name" name="name" autocomplete="name" required maxlength="160">
+  <label for="m-phone">Phone number</label>
+  <input id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="(678) 555-0123">
+  <label for="m-notes">What should we know? <span class="optional">(optional)</span></label>
+  <textarea id="m-notes" name="notes" rows="3" maxlength="2000" placeholder="Tell us about the concern, any visible damage or photos you have."></textarea>
+  <p class="form-note">We use your contact and property details to respond to this request.</p>
+  <p class="row"><button class="btn" type="submit" disabled>Request a visit</button></p>
+  <p class="ok" id="mini-ok" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+  <noscript><p>Please call <a href="tel:6786330554">678-633-0554</a> to request a visit.</p></noscript>
+</form>
     </div>
   </div>
 
@@ -84,31 +85,32 @@
     <section class="hero" id="top">
       <div class="shift" id="heroShift" tabindex="0" aria-label="Field stills">
         <article class="slide">
-          <img class="mono" src="media/hero-inspector-v2.jpg" alt="True Condition inspector photographing a roof vent boot">
+          <img class="mono" src="media/hero-inspector-v2.jpg" alt="True Condition inspector photographing a roof vent boot" fetchpriority="high" decoding="async">
         </article>
         <article class="slide">
-          <img class="mono" src="media/tarp-wide.jpg" alt="Residential roof with a properly installed emergency tarp">
+          <img class="mono" src="media/tarp-wide.jpg" alt="Residential roof with a properly installed emergency tarp" loading="lazy" decoding="async">
         </article>
         <article class="slide">
-          <img class="mono" src="media/hail.jpg" alt="Harbor blue shingles with subtle hail marks">
+          <img class="mono" src="media/hail.jpg" alt="Harbor blue shingles with subtle hail marks" loading="lazy" decoding="async">
         </article>
         <article class="slide">
-          <img class="mono" src="media/tarp-lap.jpg" alt="Tarp tucked under shingles with washer nails">
+          <img class="mono" src="media/tarp-lap.jpg" alt="Tarp tucked under shingles with washer nails" loading="lazy" decoding="async">
         </article>
       </div>
       <div class="veil"></div>
       <div class="copy">
         <img class="hero-logo" src="logo-lockup-white.png" alt="">
-        <p class="kicker">truecondition.net · 30 miles of Newnan</p>
+        <p class="kicker">Independent roof inspections · Newnan, GA</p>
         <h1>Built on Trust.<br>Driven by Integrity.</h1>
-        <p class="lede">You can call True Condition the <em class="mark">Switzerland of the Roofing Industry</em>. All of our inspections follow the <strong class="process">True North</strong> process to bring you the highest level of truth for your home. With over 30 years of combined experience, we've seen <em class="phrase">The Good, The Bad, &amp; The Ugly</em>. We found that we can give homeowners an experience that's easy and honest with <strong class="punch">no sales gimmicks</strong>, and best of all, <strong class="punch">no pressure</strong>.</p>
+        <p class="lede">Think of True Condition as the <em class="mark">Switzerland of the Roofing Industry</em>. Guided by our <strong class="process">True North</strong> process, and more than 30 years of combined contracting experience, we’ve seen <em class="phrase">The Good, The Bad, &amp; The Ugly</em>. We document the condition of your property, so you can make an informed decision with <strong class="punch">no sales gimmicks</strong> and <strong class="punch">no pressure</strong>.</p>
+        <p class="hero-proof">Residential inspections from $300 <span aria-hidden="true">·</span> Same-day written reports</p>
         <div class="row">
-          <a class="btn" href="#book">Book a $300 inspection</a>
+          <a class="btn" href="#book" data-service="inspection">Request an inspection</a>
           <a class="btn ghost" href="tel:6786330554">Call 678-633-0554</a>
         </div>
       </div>
       <div class="hint">
-        <span>swipe</span>
+        <span>Explore the imagery</span>
         <div class="chevs">
           <button class="chev" data-shift="heroShift" data-dir="-1" aria-label="Previous">‹</button>
           <button class="chev" data-shift="heroShift" data-dir="1" aria-label="Next">›</button>
@@ -120,14 +122,14 @@
       <div>
         <p class="kicker">The company</p>
         <h2>Independent documentation. Temporary protection.</h2>
-        <p class="lede">True Condition exists to write down what a roof and accessible attic actually look like, then cover the hole when the permanent crew cannot start today. We do not sell replacements. We do not repair. We do not handle claims. Whoever pays does not control the findings.</p>
+        <p class="lede">True Condition provides independent roof and accessible attic inspections, together with temporary emergency tarping. We document observable conditions and cover exposed areas while permanent repairs are arranged. We do not sell roof replacements, perform permanent repairs or determine insurance coverage. Whoever hires us, our findings remain independent.</p>
       </div>
-      <img class="mono" src="media/truck-lockup.jpg" alt="True Condition truck at a residential job">
+      <img class="mono" src="media/truck-lockup.jpg" alt="True Condition truck at a residential job" loading="lazy" decoding="async">
     </section>
 
     <section class="rail" id="problems">
       <div class="hint">
-        <span>common problems — swipe</span>
+        <span>Common situations · explore</span>
         <div class="chevs">
           <button class="chev" data-shift="problemShift" data-dir="-1" aria-label="Previous">‹</button>
           <button class="chev" data-shift="problemShift" data-dir="1" aria-label="Next">›</button>
@@ -137,70 +139,83 @@
         <article class="panel">
           <div>
             <p class="kicker">01 · Homeowner</p>
-            <h2>Two roofers. Two stories.</h2>
-            <p class="lede">One said replace. One said repair. You need a third look from someone who will not bid the work. Photographs and a written report. Same day. $300 residential.</p>
-            <div class="row"><a class="btn" href="#book">Get the third look</a></div>
+            <h2>Two roofers. Two opinions.</h2>
+            <p class="lede">One recommends repair; another recommends replacement. An independent assessment gives you photographs and a written report so you can weigh both recommendations without another sales pitch.</p>
+            <div class="row"><a class="btn" href="#book" data-service="inspection">Request an independent inspection</a></div>
           </div>
-          <img class="mono" src="media/hail.jpg" alt="Harbor blue shingles with subtle hail marks">
+          <img class="mono" src="media/hail.jpg" alt="Harbor blue shingles with subtle hail marks" loading="lazy" decoding="async">
         </article>
         <article class="panel">
           <div>
             <p class="kicker">02 · Storm</p>
-            <h2>A limb on the eave.</h2>
-            <p class="lede">Most tree jobs look like this. We photograph first, then tarp with washer nails and the top tucked under the shingle course above. Temporary. Honest. Not a permanent repair.</p>
-            <div class="row"><a class="btn" href="#book">Book a tarp</a></div>
+            <h2>A limb has damaged the roof.</h2>
+            <p class="lede">After the limb is safely removed, exposed areas may need temporary protection. We document visible damage and can install an emergency tarp while you arrange permanent repairs.</p>
+            <div class="row"><a class="btn" href="#book" data-service="tarp">Request emergency tarping</a></div>
           </div>
-          <img class="mono" src="media/limb-oak.jpg" alt="Fallen oak limb on a residential roof and gutter">
+          <img class="mono" src="media/limb-oak.jpg" alt="Fallen oak limb on a residential roof and gutter" loading="lazy" decoding="async">
         </article>
         <article class="panel">
           <div>
             <p class="kicker">03 · Quiet damage</p>
-            <h2>A branch that glances the roof.</h2>
-            <p class="lede">Granules in the gutter. A bald patch where a limb sat. That is observable condition. We write it down. We do not turn it into a full replacement unless the roof actually needs one.</p>
-            <div class="row"><a class="btn" href="#book">Book an inspection</a></div>
+            <h2>Damage that is easy to miss.</h2>
+            <p class="lede">A passing branch or hailstorm can leave subtle marks. We document visible granule loss, scuffs and other observable conditions rather than assuming a repair or replacement is needed.</p>
+            <div class="row"><a class="btn" href="#book" data-service="inspection">Request an inspection</a></div>
           </div>
-          <img class="mono" src="media/branch-scuff.jpg" alt="Green three-tab shingles scuffed by a branch">
+          <img class="mono" src="media/branch-scuff.jpg" alt="Green three-tab shingles scuffed by a branch" loading="lazy" decoding="async">
         </article>
         <article class="panel">
           <div>
             <p class="kicker">04 · Closing &amp; insurance files</p>
-            <h2>A paid look for the file.</h2>
-            <p class="lede">Realtors, buyers, and carriers need photographs of what is there. You are buying documentation, not a sales visit. Same-day report. The inspecting representative submits it that calendar day.</p>
-            <div class="row"><a class="btn" href="#book">Request a visit</a></div>
+            <h2>Documentation when it matters.</h2>
+            <p class="lede">Real estate transactions and insurance files can call for clear photographs and a written account of observable conditions. We complete and submit the report the same day as the inspection. We do not determine insurance coverage.</p>
+            <div class="row"><a class="btn" href="#book" data-service="inspection">Request documentation</a></div>
           </div>
-          <img class="mono" src="media/stain.jpg" alt="Interior ceiling stain from roof leak">
+          <img class="mono" src="media/stain.jpg" alt="Interior ceiling stain from roof leak" loading="lazy" decoding="async">
         </article>
         <article class="panel">
           <div>
             <p class="kicker">05 · Commercial &amp; contractors</p>
-            <h2>You can buy the file. Not the outcome.</h2>
-            <p class="lede">Commercial owners and roofing companies are customers. One company, one standard. Findings stay independent of who wrote the check.</p>
-            <div class="row"><a class="btn" href="#book">Request a visit</a></div>
+            <h2>One standard. Every client.</h2>
+            <p class="lede">Whether you manage commercial properties or own a roofing company, you can commission an independent inspection. Who hires us never changes what the report says.</p>
+            <div class="row"><a class="btn" href="#book" data-service="commercial">Request a commercial inspection</a></div>
           </div>
-          <img class="mono" src="media/mobile-office.jpg" alt="Inspector writing the report from the truck">
+          <img class="mono" src="media/mobile-office.jpg" alt="Inspector writing the report from the truck" loading="lazy" decoding="async">
         </article>
       </div>
     </section>
 
-    <section class="bands" id="work">
+    <section class="service-overview" id="work" aria-labelledby="services-title">
+      <p class="kicker">Our services</p>
+      <h2 id="services-title">Know what you’re dealing with.</h2>
+      <p class="lede">Two focused services. One independent standard. Choose the next step that fits your situation.</p>
+      <div class="service-grid">
+        <article class="service-choice"><p class="kicker">01 / Inspection</p><h3>Roof and attic inspection</h3><p>Independent photographs and a same-day written report of observable conditions. Residential inspections from $300.</p><div class="row"><a class="btn" href="#book" data-service="inspection">Request an inspection</a><a class="service-link" href="#inspection-details">Service details</a></div></article>
+        <article class="service-choice"><p class="kicker">02 / Emergency tarping</p><h3>Temporary roof protection</h3><p>Cover exposed areas while permanent repairs are arranged. Pricing confirmed before work begins.</p><div class="row"><a class="btn" href="#book" data-service="tarp">Request tarping</a><a class="service-link" href="#tarp-details">Service details</a></div></article>
+      </div>
+    </section>
+
+    <section class="bands" aria-label="The True Condition experience">
       <article class="band band-journey">
         <div class="gl-pin">
-          <div class="gl-stage gl-stage--journey" data-gl="inspect">
+          <div class="gl-stage gl-stage--journey" data-gl="inspect" role="region" aria-label="Illustrative roof-to-attic inspection">
+            <img class="inspect-fallback" src="media/push-mid.jpg" alt="Close view of hail damage to a terracotta roof tile" loading="lazy" decoding="async">
+            <a class="scene-skip" href="#inspection-details">Skip to service details <span aria-hidden="true">↓</span></a>
             <canvas aria-hidden="true"></canvas>
-            <p class="gl-hint" id="inspectHint">Scroll — push in on the hail strike</p>
+            <p class="gl-hint" id="inspectHint">Scroll to look closer · illustrative inspection</p>
           </div>
         </div>
-        <div class="band-copy">
+        <div class="band-copy" id="inspection-details">
           <p class="kicker">Service 01</p>
           <h2>Roof and attic inspection</h2>
-          <p class="lede">Photographs of observable conditions. Written report. Submitted the same calendar day. Residential starting point $300. Representatives do not invent a different price on the driveway.</p>
-          <div class="price">$300 residential</div>
-          <div class="row"><a class="btn" href="#book">Book the inspection</a></div>
+          <p class="lede">Get photographs and a written report of observable roof and accessible attic conditions. Your inspector completes and submits the report that same calendar day. Residential inspections start at $300; other property types are quoted separately.</p>
+          <div class="price">Residential inspections from $300</div>
+          <div class="row"><a class="btn" href="#book" data-service="inspection">Request an inspection</a></div>
         </div>
       </article>
       <article class="band band-tarp">
         <div class="gl-pin">
-          <div class="gl-stage gl-stage--tarp" data-gl="tarp" role="img" aria-label="Illustrative motion graphic: tree removal reveals a roof opening, then a temporary tarp unfolds across it and is secured with cap nails.">
+          <div class="gl-stage gl-stage--tarp" data-gl="tarp" role="region" aria-label="Illustrative motion graphic: tree removal reveals a roof opening, then a temporary tarp unfolds across it and is secured with cap nails.">
+            <a class="scene-skip" href="#tarp-details">Skip to service details <span aria-hidden="true">↓</span></a>
             <img class="tarp-fallback" src="media/tarp-tree-poster-v2.webp" alt="Fallen tree limb on a cobblestone-gray shingle roof" loading="lazy">
             <canvas aria-hidden="true"></canvas>
             <div class="tarp-hud">
@@ -215,17 +230,18 @@
             </div>
           </div>
         </div>
-        <div class="band-copy">
+        <div class="band-copy" id="tarp-details">
           <p class="kicker">Service 02</p>
           <h2>Emergency tarping</h2>
-          <p class="lede">When permanent work cannot start today. Job-priced from the company table. Approved before we climb. Washer nails. Top tucked under the shingles. Temporary — not a guarantee against every leak.</p>
-          <div class="price">Priced to the job</div>
-          <div class="row"><a class="btn" href="#book">Book a tarp</a></div>
+          <p class="lede">Temporary protection when permanent repairs cannot begin right away. We photograph visible damage before installation, confirm pricing with you, and use appropriate plastic-cap tarp nails and shingle laps where conditions allow. A tarp is not a permanent repair or a guarantee against every leak.</p>
+          <div class="price">Pricing confirmed before work begins</div>
+          <div class="row"><a class="btn" href="#book" data-service="tarp">Request emergency tarping</a><a class="service-link" href="#tarps">See installation details</a></div>
         </div>
       </article>
       <article class="band band-trust" id="trust">
         <div class="gl-pin gl-pin--trust">
-          <div class="gl-stage gl-stage--trust" data-gl="trust" role="img" aria-label="Illustrative brand sequence: a storm passes, contractor vehicles and crews arrive and leave the same Georgia property, while the True Condition compass remains aligned north.">
+          <div class="gl-stage gl-stage--trust" data-gl="trust" role="region" aria-label="Illustrative brand sequence: a storm passes, contractor vehicles and crews arrive and leave the same Georgia property, while the True Condition compass remains aligned north.">
+            <a class="scene-skip" href="#trust-details">Skip to our approach <span aria-hidden="true">↓</span></a>
             <img class="trust-fallback" src="media/trust-house-v1.webp" alt="" loading="lazy">
             <canvas aria-hidden="true"></canvas>
             <div class="trust-instrument" aria-hidden="true">
@@ -251,10 +267,10 @@
             <span class="trust-demo">Illustrative brand sequence</span>
           </div>
         </div>
-        <div class="band-copy">
+        <div class="band-copy" id="trust-details">
           <p class="kicker">The value</p>
           <h2>Built on trust.</h2>
-          <p class="lede">When a storm leaves you facing a dozen opinions, it shouldn't take another sales pitch to find out what's actually wrong. True Condition brings clarity to the noise with independent, evidence-led roof and attic inspections. We report what we observe, not what someone hopes we'll find. We don't sell roof replacements, chase quotas, or determine insurance coverage. Whether you're a homeowner, commercial property owner, or roofing company, the facts and our standard stay the same.</p>
+          <p class="lede">When you’re faced with conflicting opinions, you deserve clarity without sales pressure. Our independent roof and attic inspections are grounded in observable evidence. We report what we observe, not what someone hopes we’ll find. We do not sell roof replacements, chase sales quotas or determine insurance coverage. Homeowners, commercial property owners and roofing companies all receive the same objective standard.</p>
           <div class="price">Driven by integrity.</div>
         </div>
       </article>
@@ -263,82 +279,83 @@
     <section class="stills" id="tarps">
       <div>
         <p class="kicker">How a tarp is done</p>
-        <h2>Hover the stills.</h2>
-        <p class="lede">It's never fun to deal with contractors wanting to find solutions. Get the peace of mind you need and know that your home is protected with honest &amp; accurate findings. Stay informed and be prepared for the next contractor conversation.</p>
-        <div class="row"><a class="btn" href="#book">Send a photo of the opening</a></div>
+        <h2>A closer look at temporary protection.</h2>
+        <p class="lede">Careful placement matters. These illustrative examples show how shingle laps and plastic-cap nails can help protect exposed areas until permanent repairs are arranged. We document the condition first so you can stay informed for the next contractor conversation.</p>
+        <div class="row"><a class="btn" href="#book" data-service="tarp">Request emergency tarping</a></div>
       </div>
       <div class="still-grid">
-        <article class="still"><img class="mono" src="media/tarp-still-green.jpg" alt="Silver tarp covering a hunter-green roof slope"></article>
-        <article class="still"><img class="mono" src="media/tarp-still-brown.jpg" alt="Silver tarp patch on a warm brown roof"></article>
-        <article class="still"><img class="mono" src="media/tarp-still-blue.jpg" alt="Washer nails fastening a silver tarp on slate-blue shingles"></article>
-        <article class="still"><img class="mono" src="media/tarp-still-gold.jpg" alt="Gray tarp tucked under golden architectural shingles"></article>
+        <figure class="still"><img class="mono" src="media/tarp-still-green.jpg" alt="Silver tarp covering a hunter-green roof slope" loading="lazy" decoding="async"><figcaption>Full-slope temporary coverage</figcaption></figure>
+        <figure class="still"><img class="mono" src="media/tarp-still-brown.jpg" alt="Silver tarp patch on a warm brown roof" loading="lazy" decoding="async"><figcaption>Localized tarp coverage</figcaption></figure>
+        <figure class="still"><img class="mono" src="media/tarp-still-blue.jpg" alt="Washer nails fastening a silver tarp on slate-blue shingles" loading="lazy" decoding="async"><figcaption>Plastic-cap nail fastening</figcaption></figure>
+        <figure class="still"><img class="mono" src="media/tarp-still-gold.jpg" alt="Gray tarp tucked under golden architectural shingles" loading="lazy" decoding="async"><figcaption>Upper edge tucked beneath shingles</figcaption></figure>
       </div>
     </section>
 
     <section class="split light" id="book">
       <div>
         <p class="kicker">Book</p>
-        <h2>Send em if ya got em. We'll figure out the rest.</h2>
-        <p class="lede">Choose the service for your property, attach any photos (not required), and we'll give you a call to confirm the best time and day that works for you. Same-day reports for all inspections. Don't wait for Chuck in a Truck, get your home's True Condition booked today.</p>
-        <p>Now servicing Coweta, Fayette, Troup, Heard, and Meriwether County (Carroll, Douglas, Clayton, Fulton, &amp; Spalding County services coming soon)</p>
+        <h2>Let’s find the right next step.</h2>
+        <p class="lede">Tell us what’s happening at your property and choose the service you need. We’ll call to confirm the scope, pricing and a time that works for you. Inspection reports are completed and submitted the same calendar day.</p>
+        <p>Serving locations within 30 miles of Newnan, Georgia, including Coweta, Fayette, Troup, Heard and Meriwether counties. Call 678-633-0554 to confirm your address.</p>
         <p><a href="https://www.facebook.com/TrueCondition">facebook.com/TrueCondition</a></p>
       </div>
-      <form id="form">
-        <div class="chips">
-          <label><input type="radio" name="service" value="inspection" checked> Roof / attic — $300</label>
-          <label><input type="radio" name="service" value="tarp"> Emergency tarp</label>
-          <label><input type="radio" name="service" value="commercial"> Commercial</label>
-          <label><input type="radio" name="service" value="roofer"> Roofing company</label>
-        </div>
-        <label for="addr">Address</label>
-        <input id="addr" name="addr" required placeholder="Street, city">
-        <label for="photos">Photos</label>
+      <form id="form" method="post">
+<fieldset class="chips"><legend>Choose a service</legend><label><input type="radio" name="service" value="inspection" checked><span>Roof / attic · from $300</span></label><label><input type="radio" name="service" value="tarp"><span>Emergency tarping</span></label><label><input type="radio" name="service" value="commercial"><span>Commercial property</span></label><label><input type="radio" name="service" value="roofer"><span>Roofing company</span></label></fieldset>
+  <label for="addr">Property address</label>
+  <input id="addr" name="addr" autocomplete="street-address" required maxlength="300" placeholder="Street address, city">
+  <label for="photos">Photos</label>
         <div class="drop" id="drop">Drop images, or tap to choose</div>
         <input id="photos" type="file" accept="image/*" multiple hidden>
         <div class="thumbs" id="thumbs"></div>
-        <label for="name">Name</label>
-        <input id="name" name="name" required>
-        <label for="phone">Phone</label>
-        <input id="phone" name="phone" type="tel" required placeholder="678-633-0554">
-        <label for="notes">Notes</label>
-        <textarea id="notes" name="notes" rows="3" placeholder="Two roofers already came."></textarea>
-        <p class="row"><button class="btn" type="submit">Request the visit</button></p>
-        <p class="ok" id="ok">Got it.</p>
-      </form>
+  <label for="name">Your name</label>
+  <input id="name" name="name" autocomplete="name" required maxlength="160">
+  <label for="phone">Phone number</label>
+  <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="(678) 555-0123">
+  <label for="notes">What should we know? <span class="optional">(optional)</span></label>
+  <textarea id="notes" name="notes" rows="3" maxlength="2000" placeholder="Tell us about the concern, any visible damage or photos you have."></textarea>
+  <p class="form-note">We use your contact and property details to respond to this request.</p>
+  <p class="row"><button class="btn" type="submit" disabled>Request a visit</button></p>
+  <p class="ok" id="ok" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+  <noscript><p>Please call <a href="tel:6786330554">678-633-0554</a> to request a visit.</p></noscript>
+</form>
     </section>
 
     <section class="split light faq" id="faq">
       <div>
         <p class="kicker">FAQ</p>
-        <h2>Same questions. Straight answers.</h2>
-        <p class="lede">If yours is not here, call. We would rather answer than guess.</p>
+        <h2>Clear questions. Straight answers.</h2>
+        <p class="lede">If you have a question we haven’t covered, give us a call. We’re happy to help.</p>
       </div>
       <div>
-        <details open>
-          <summary>What do you do?</summary>
-          <p>Roof and attic inspections with photographs and a written report, plus emergency tarping. We do not sell replacements or repairs.</p>
+                <details open>
+          <summary>What services do you provide?</summary>
+          <p>We provide independent inspections of roofs and accessible attics, with photographs and a written report, and emergency tarping for temporary protection. We do not sell roof replacements or permanent repairs.</p>
         </details>
         <details>
-          <summary>Why isn’t it free?</summary>
-          <p>The 'free inspection' tactic is a move to get salesmen to the door to write estimates for you on their 'findings'. Our service provides a thorough inspection from an un-biased contractor. Our goal is to give you the honest truth of your property's True Condition so you can make the best, informed decision for your wallet and biggest investment, your home.</p>
+          <summary>How much is an inspection?</summary>
+          <p>Residential roof and attic inspections start at $300. Commercial and other property types are quoted separately. We confirm pricing and scope before the visit.</p>
         </details>
         <details>
-          <summary>When is the report done?</summary>
-          <p>The inspecting representative submits it the same calendar day.</p>
+          <summary>Why do you charge for an inspection?</summary>
+          <p>A free inspection may be part of a roofing contractor’s estimate. With True Condition, you pay for a separate, independent assessment with photographs and a written report—not a future repair or replacement sale. That gives you documented findings to help you make an informed decision.</p>
         </details>
         <details>
-          <summary>Do you handle insurance?</summary>
-          <p>No. We document observable conditions. We do not determine coverage or negotiate the claim.</p>
+          <summary>When will my report be ready?</summary>
+          <p>Your inspector completes and submits the written report on the same calendar day as your inspection.</p>
+        </details>
+        <details>
+          <summary>Do you handle insurance claims?</summary>
+          <p>No. We document observable conditions. We do not determine insurance coverage, interpret policy terms or negotiate a claim.</p>
         </details>
         <details>
           <summary>How is a tarp installed?</summary>
-          <p>The top edge tucks under the shingle course above so water sheds over it. Sides and bottom are fastened with tarp nails that have plastic washers. Temporary protection, not a permanent repair.</p>
+          <p>Where roof conditions allow, the upper edge is tucked beneath the shingle course above, and the sides and bottom are secured with plastic-cap tarp nails. This provides temporary protection, not a permanent repair or a guarantee against every leak.</p>
         </details>
         <details>
-          <summary>Where do you work?</summary>
-          <p>Thirty miles of Newnan, covering Coweta, Fayette, and Troup. Call 678-633-0554 if you are next door.</p>
+          <summary>Where do you provide service?</summary>
+          <p>Serving locations within 30 miles of Newnan, Georgia, including Coweta, Fayette, Troup, Heard and Meriwether counties. Call 678-633-0554 to confirm your address.</p>
         </details>
-        <p style="margin-top:24px"><a href="faq.html">More questions →</a></p>
+        <p class="faq-more"><a href="faq.html">View all frequently asked questions →</a></p>
       </div>
     </section>
   </main>
@@ -359,8 +376,8 @@
       <a href="https://www.facebook.com/TrueCondition">facebook.com/TrueCondition</a>
     </div>
     <div>
-      30 miles of Newnan<br>
-      Coweta · Fayette · Troup<br>
+      Within 30 miles of Newnan, GA<br>
+      Coweta · Fayette · Troup · Heard · Meriwether<br>
       <a href="faq.html">FAQ</a>
     </div>
   </footer>
@@ -374,83 +391,19 @@
     "telephone": "+1-678-633-0554",
     "url": "https://truecondition.net",
     "sameAs": ["https://www.facebook.com/TrueCondition"],
-    "areaServed": ["Newnan GA", "Coweta County", "Fayette County", "Troup County"],
-    "priceRange": "$300+",
+    "areaServed": ["Newnan GA", "Coweta County GA", "Fayette County GA", "Troup County GA", "Heard County GA", "Meriwether County GA"],
+    "priceRange": "$300+ for residential inspections",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Services",
       "itemListElement": [
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Roof and attic inspection"},"price":"300","priceCurrency":"USD"},
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Roof and attic inspection"},"description":"Residential inspections start at $300; commercial and other properties quoted separately.","priceSpecification":{"@type":"PriceSpecification","minPrice":300,"priceCurrency":"USD"}},
         {"@type":"Offer","itemOffered":{"@type":"Service","name":"Emergency tarping"}}
       ]
     }
   }
   </script>
-  <script>
-    const API = "https://pxelq44rtqm4yadq5cw2ydxmha0kmneg.lambda-url.us-east-2.on.aws/";
-
-    document.querySelectorAll(".chev").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const el = document.getElementById(btn.dataset.shift);
-        el.scrollBy({ left: btn.dataset.dir * el.clientWidth * 0.92, behavior: "smooth" });
-      });
-    });
-
-    const overlay = document.getElementById("overlay");
-    document.getElementById("fab").onclick = () => overlay.classList.add("open");
-    document.getElementById("close").onclick = () => overlay.classList.remove("open");
-    overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.classList.remove("open"); });
-
-    const drop = document.getElementById("drop");
-    const input = document.getElementById("photos");
-    const thumbs = document.getElementById("thumbs");
-    drop.onclick = () => input.click();
-    const add = (files) => {
-      [...files].forEach((f) => {
-        if (!f.type.startsWith("image/")) return;
-        const img = document.createElement("img");
-        img.alt = f.name;
-        img.src = URL.createObjectURL(f);
-        thumbs.appendChild(img);
-      });
-    };
-    drop.addEventListener("dragover", (e) => e.preventDefault());
-    drop.addEventListener("drop", (e) => { e.preventDefault(); add(e.dataTransfer.files); });
-    input.addEventListener("change", () => add(input.files));
-
-    async function send(payload, okEl) {
-      try {
-        const res = await fetch(API, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        okEl.textContent = data.ok ? ("Request " + data.id + " is in. We will call you.") : "Call 678-633-0554.";
-      } catch (err) {
-        okEl.textContent = "Call 678-633-0554.";
-      }
-      okEl.style.display = "block";
-    }
-
-    document.getElementById("form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      await send({
-        service: fd.get("service"), addr: fd.get("addr"), name: fd.get("name"),
-        phone: fd.get("phone"), notes: fd.get("notes"), photoCount: thumbs.children.length
-      }, document.getElementById("ok"));
-    });
-
-    document.getElementById("mini").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      await send({
-        service: fd.get("service"), addr: fd.get("addr"), name: fd.get("name"),
-        phone: fd.get("phone"), notes: fd.get("notes"), photoCount: 0
-      }, document.getElementById("mini-ok"));
-    });
-  </script>
-  <script type="module" src="gl.js?v=trust-north-2"></script>
+  <script src="booking.js?v=tc-review-1" defer></script>
+  <script type="module" src="gl.js?v=tc-review-1"></script>
 </body>
 </html>

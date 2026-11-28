@@ -452,6 +452,7 @@ function inspectScene(scene, camera, renderer) {
       renderer.setRenderTarget(null);
       renderer.setClearColor(0x000000,1);
       renderer.render(compScene,compCam);
+      if (video.readyState >= 2 || (ready && active)) stage.classList.add("inspect-is-ready");
     }
   };
 }
@@ -1091,7 +1092,14 @@ const builders = { inspect: inspectScene, tarp: tarpScene, trust: trustScene };
 function start() {
   document.querySelectorAll(".gl-stage[data-gl]").forEach((stage) => {
     const name = stage.dataset.gl;
-    if (builders[name]) boot(stage, builders[name]);
+    if (reduced || !builders[name]) return;
+    try {
+      boot(stage, builders[name]);
+      stage.closest(".band")?.classList.add("gl-enhanced");
+    } catch (error) {
+      stage.classList.add("gl-failed");
+      console.warn("Motion preview unavailable:", name, error.message);
+    }
   });
 }
 
