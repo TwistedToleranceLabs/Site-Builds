@@ -10,7 +10,7 @@ Scope: V1 patient experience and public frontend only; V2/V3 and the shared API 
 | Clinical trust | Case and technology experiences are educational, not guarantees; insurance directory is not verification, pricing and membership estimates are qualified. |
 | Data safety | Fixed synthetic samples only, no remote submission, no free-text intake, local demo receipt; concierge does not echo raw user input or use microphone capture. Shared Lambda is explicitly out of scope. |
 | Engineering | Common booking module, resilient 3D fallback, HTML metadata and noindex preserved, candidate isolated handler with validation and test coverage. |
-| Regression | Five pages across 1440, 900, 375 and 320 px; 20/20 final local layout checks, 9/9 interactive scenarios, 6/6 candidate backend tests passed. Final local regression passed; deployed smoke tests are required. |
+| Regression | Five pages across 1440, 900, 375 and 320 px; 20/20 final local layout checks, 9/9 interactive scenarios, 6/6 candidate backend tests passed. Final local and deployed regressions passed (20/20 layout and 9/9 interactions each). |
 | Release | Publish allowlisted frontend to V1 only; existing preview lifecycle retained, Git baseline is rollback source. |
 
 ## Production approval gates (not a production sign-off)
@@ -20,3 +20,12 @@ Scope: V1 patient experience and public frontend only; V2/V3 and the shared API 
 - Practice to select and approve secure scheduling integration, receipt/notification workflows, privacy and security handling.
 - Obtain accessibility review with assistive technology and broader device coverage; automated browser checks are not proof of complete conformance.
 - Keep the concept preview non-indexed. Existing object expiration can remove original assets; production needs a separate release and retention plan.
+
+## Live verification
+
+- Frontend release commit: 94da825aa88278fa85472df4d968de8012ef8c78
+- AWS V1 only: E1U2C69M1UBLCJ; completed invalidation IDRZIA3XPXP17LAOGT706FL0V1.
+- All ten deployed files returned HTTP 200 and matched local bytes; the root URL matched index.html.
+- Live Chromium regression: 20/20 viewport checks, 9/9 functional scenarios; no broken images, horizontal overflow or severe browser console errors in the tested layouts.
+- Candidate handler: 6/6 local unit tests; not deployed. Live booking demonstration used no personal data and created no remote booking.
+- No production sign-off. See approval gates above.
