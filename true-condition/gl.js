@@ -94,82 +94,28 @@ function shingleRoof(shingleMat, cols, rows) {
 }
 
 function inspectScene(scene, camera, renderer) {
-  camera.fov = 42;
-  camera.near = 0.06;
-  camera.far = 70;
+  camera.fov = 38;
+  camera.near = 0.08;
+  camera.far = 40;
   camera.updateProjectionMatrix();
   scene.fog = null;
 
-  const loader = new THREE.TextureLoader();
-  const frames = [
-    "media/push-01.png",
-    "media/push-03.png",
-    "media/push-mid.jpg",
-    "media/push-05.png",
-    "media/push-hole.jpg"
-  ].map((url) => {
-    const tex = loader.load(url);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.minFilter = THREE.LinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    return tex;
-  });
+  const video = document.createElement("video");
+  video.src = "media/fly-through.mp4";
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = "auto";
+  video.setAttribute("playsinline", "");
+  video.setAttribute("muted", "");
+  video.crossOrigin = "anonymous";
+  video.load();
+  video.play().then(() => video.pause()).catch(() => {});
 
-  const uniforms = {
-    tA: { value: frames[0] },
-    tB: { value: frames[1] },
-    uMix: { value: 0 },
-    uZoom: { value: 1 },
-    uCenter: { value: new THREE.Vector2(0.62, 0.42) },
-    uFade: { value: 1 },
-    uAspect: { value: 1.777 },
-    uImgAspect: { value: 1.777 }
-  };
-  const pushMat = new THREE.ShaderMaterial({
-    uniforms,
-    depthTest: false,
-    depthWrite: false,
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = vec4(position.xy, 0.0, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform sampler2D tA;
-      uniform sampler2D tB;
-      uniform float uMix;
-      uniform float uZoom;
-      uniform vec2 uCenter;
-      uniform float uFade;
-      uniform float uAspect;
-      uniform float uImgAspect;
-      varying vec2 vUv;
-      void main() {
-        vec2 uv = vUv;
-        if (uAspect > uImgAspect) {
-          float s = uImgAspect / uAspect;
-          uv.x = (vUv.x - 0.5) / s + 0.5;
-        } else {
-          float s = uAspect / uImgAspect;
-          uv.y = (vUv.y - 0.5) / s + 0.5;
-        }
-        uv = (uv - uCenter) / max(uZoom, 0.001) + uCenter;
-        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-          gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
-          return;
-        }
-        vec4 a = texture2D(tA, uv);
-        vec4 b = texture2D(tB, uv);
-        gl_FragColor = vec4(mix(a.rgb, b.rgb, uMix) * uFade, 1.0);
-      }
-    `
-  });
-  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pushMat);
-  quad.frustumCulled = false;
-  quad.renderOrder = 10;
-  scene.add(quad);
+  const vtex = new THREE.VideoTexture(video);
+  vtex.colorSpace = THREE.SRGBColorSpace;
+  vtex.minFilter = THREE.LinearFilter;
+  vtex.magFilter = THREE.LinearFilter;
+  vtex.generateMipmaps = false;
 
   function noiseTex(paint) {
     const c = document.createElement("canvas");
@@ -189,139 +135,79 @@ function inspectScene(scene, camera, renderer) {
       ctx.fillRect(0, i * 6.4, 256, 2 + Math.random() * 3);
     }
   });
-  const battMap = noiseTex((ctx) => {
-    ctx.fillStyle = "#e8c98a";
+  const fluffMap = noiseTex((ctx) => {
+    ctx.fillStyle = "#efe0b8";
     ctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 1200; i++) {
-      ctx.fillStyle = `rgba(${200 + Math.random() * 40},${160 + Math.random() * 40},${80 + Math.random() * 40},0.35)`;
-      ctx.fillRect(Math.random() * 256, Math.random() * 256, 1, 6 + Math.random() * 10);
-    }
-  });
-  const stainMap = noiseTex((ctx) => {
-    const g = ctx.createRadialGradient(128, 128, 8, 128, 128, 128);
-    g.addColorStop(0, "#6b4a1e");
-    g.addColorStop(0.28, "#c4a02a");
-    g.addColorStop(0.62, "#e0c45a");
-    g.addColorStop(1, "#d9bc78");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 80; i++) {
-      ctx.fillStyle = `rgba(80,50,10,${0.08 + Math.random() * 0.14})`;
+    for (let i = 0; i < 1800; i++) {
+      ctx.fillStyle = `rgba(${210 + Math.random() * 40},${180 + Math.random() * 40},${120 + Math.random() * 40},0.4)`;
       ctx.beginPath();
-      ctx.arc(128 + (Math.random() - 0.5) * 90, 128 + (Math.random() - 0.5) * 90, 4 + Math.random() * 12, 0, Math.PI * 2);
+      ctx.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 4, 0, Math.PI * 2);
       ctx.fill();
     }
   });
 
-  const wood = mat(0x6b5340, { roughness: 0.82, metalness: 0.02 });
+  const wood = mat(0x6b5340, { roughness: 0.84, metalness: 0.02 });
   wood.map = woodMap;
-  const ply = mat(0x8a7358, { roughness: 0.86, metalness: 0.02 });
-  ply.map = woodMap;
-  const batt = mat(0xe6c888, { roughness: 1, metalness: 0 });
-  batt.map = battMap;
-  const stain = mat(0xc9a43a, { roughness: 0.92, metalness: 0.04 });
-  stain.map = stainMap;
-  const galv = mat(0x9aa0a6, { metalness: 0.62, roughness: 0.42 });
-  const flexMat = mat(0xb8b3a6, { metalness: 0.35, roughness: 0.55 });
+  const fluff = mat(0xf2e2b6, { roughness: 1, metalness: 0 });
+  fluff.map = fluffMap;
 
   const attic = new THREE.Group();
-  attic.visible = false;
   scene.add(attic);
 
-  const deckShape = new THREE.Shape();
-  deckShape.moveTo(-7, -8);
-  deckShape.lineTo(7, -8);
-  deckShape.lineTo(7, 8);
-  deckShape.lineTo(-7, 8);
-  deckShape.closePath();
-  const poke = new THREE.Path();
-  poke.absellipse(0, 0.4, 0.28, 0.28, 0, Math.PI * 2);
-  deckShape.holes.push(poke);
-  const deck = new THREE.Mesh(new THREE.ShapeGeometry(deckShape, 24), ply);
-  deck.rotation.x = -Math.PI / 2;
-  deck.position.y = 2.38;
-  deck.receiveShadow = true;
-  attic.add(deck);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(10, 0.08, 12), wood);
+  floor.position.set(0, -0.2, -3);
+  attic.add(floor);
 
   for (let i = -6; i <= 6; i++) {
-    const rafter = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.24, 10), wood);
-    rafter.position.set(i * 0.41, 1.15, -1.2);
-    rafter.castShadow = true;
-    rafter.receiveShadow = true;
+    const rafter = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.32, 9), wood);
+    rafter.position.set(i * 0.46, 1.05, -2.4);
     attic.add(rafter);
-  }
-  for (let i = -8; i <= 8; i++) {
-    const joist = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.16, 10), wood);
-    joist.position.set(i * 0.41, -0.08, -1.2);
-    joist.castShadow = true;
+    const joist = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 9), wood);
+    joist.position.set(i * 0.46, 0.02, -2.4);
     attic.add(joist);
   }
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.16, 0.14), wood);
+  ridge.position.set(0, 1.28, -2.4);
+  attic.add(ridge);
 
-  for (let ix = -5; ix <= 5; ix++) {
-    for (let iz = -4; iz <= 3; iz++) {
-      const underHole = Math.abs(ix) <= 1 && Math.abs(iz) <= 1;
-      const m = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.22, 0.72), underHole ? stain : batt);
-      m.position.set(ix * 0.41, 0.12, iz * 0.78 - 0.4);
-      m.receiveShadow = true;
-      attic.add(m);
-    }
-  }
-  const leak = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), stain);
-  leak.scale.set(1.35, 0.28, 1.15);
-  leak.position.set(0, 0.28, -0.15);
-  leak.receiveShadow = true;
-  attic.add(leak);
-  const leak2 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), mat(0x7a5a22, { roughness: 0.95 }));
-  leak2.scale.set(1.2, 0.22, 1);
-  leak2.position.set(0.05, 0.34, -0.12);
-  attic.add(leak2);
-
-  const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 4.6, 18), galv);
-  duct.rotation.x = Math.PI / 2;
-  duct.position.set(0, 0.52, -0.9);
-  duct.castShadow = true;
-  attic.add(duct);
-  const duct2 = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 3.8, 16), flexMat);
-  duct2.rotation.set(Math.PI / 2, 0, 0.18);
-  duct2.position.set(0.82, 0.48, -1.6);
-  duct2.castShadow = true;
-  attic.add(duct2);
-  const boot = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.18, 0.38), galv);
-  boot.position.set(0, 0.62, 1.15);
-  attic.add(boot);
-
-  const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 5, 6), mat(0x1a1a1a, { roughness: 0.7 }));
-  wire.rotation.x = Math.PI / 2;
-  wire.position.set(-0.55, 0.72, -1);
-  attic.add(wire);
-
-  if (renderer) {
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  for (let i = 0; i < 90; i++) {
+    const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22 + Math.random() * 0.28, 1), fluff);
+    blob.position.set((Math.random() - 0.5) * 7.2, 0.18 + Math.random() * 0.32, -0.4 - Math.random() * 6.5);
+    blob.scale.set(1.5 + Math.random() * 0.6, 0.5 + Math.random() * 0.35, 1.3 + Math.random() * 0.5);
+    blob.rotation.set(Math.random(), Math.random(), Math.random());
+    attic.add(blob);
   }
 
+  camera.position.set(0, 1.35, 1.55);
+  camera.lookAt(0, 0.35, -1.6);
+  scene.add(camera);
+
+  const flashTarget = new THREE.Object3D();
+  flashTarget.position.set(0, 0.35, -1.4);
+  scene.add(flashTarget);
+  const flash = new THREE.SpotLight(0xffe4b0, 0, 14, 0.36, 0.55, 1.4);
+  flash.position.copy(camera.position);
+  scene.add(flash);
+  flash.target = flashTarget;
+  const fill = new THREE.AmbientLight(0x120e0a, 0.08);
+  scene.add(fill);
+
+  const dustCount = 160;
   const dustGeo = new THREE.BufferGeometry();
-  const dustCount = 220;
-  const dustPos = new Float32Array(dustCount * 3);
-  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(dustCount * 3), 3));
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-    color: 0xe8d8b0, size: 0.018, transparent: true, opacity: 0.22, depthWrite: false
+    color: 0xf0e0b8, size: 0.02, transparent: true, opacity: 0.28, depthWrite: false
   }));
   attic.add(dust);
 
-  const hemi = new THREE.HemisphereLight(0xf2ead8, 0x1c1610, 1.15);
-  attic.add(hemi);
-  const key = new THREE.DirectionalLight(0xffe6c4, 0.95);
-  key.position.set(0.8, 3.2, 1.6);
-  attic.add(key);
-
   const rt = new THREE.WebGLRenderTarget(8, 8, { depthBuffer: true });
   const compUni = {
-    tScene: { value: rt.texture },
-    uMouse: { value: new THREE.Vector2(0.5, 0.48) },
-    uAspect: { value: 1 },
-    uRadius: { value: 0.2 },
-    uOn: { value: 0 }
+    tVideo: { value: vtex },
+    tAttic: { value: rt.texture },
+    uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+    uAspect: { value: 1.5 },
+    uVidAspect: { value: 1.5 },
+    uPeek: { value: 0 }
   };
   const compMat = new THREE.ShaderMaterial({
     uniforms: compUni,
@@ -335,21 +221,31 @@ function inspectScene(scene, camera, renderer) {
       }
     `,
     fragmentShader: `
-      uniform sampler2D tScene;
+      uniform sampler2D tVideo;
+      uniform sampler2D tAttic;
       uniform vec2 uMouse;
       uniform float uAspect;
-      uniform float uRadius;
-      uniform float uOn;
+      uniform float uVidAspect;
+      uniform float uPeek;
       varying vec2 vUv;
       void main() {
-        vec3 col = texture2D(tScene, vUv).rgb;
-        vec2 p = (vUv - uMouse) * vec2(uAspect, 1.0);
-        float d = length(p);
-        float core = smoothstep(uRadius, uRadius * 0.22, d);
-        float halo = smoothstep(uRadius * 1.55, uRadius * 0.9, d) * 0.12;
-        float mask = (core + halo) * uOn;
-        vec3 warm = col * vec3(1.06, 0.98, 0.82);
-        gl_FragColor = vec4(warm * mask, 1.0);
+        vec2 uv = vUv;
+        if (uAspect > uVidAspect) {
+          float s = uVidAspect / uAspect;
+          uv.x = (vUv.x - 0.5) / s + 0.5;
+        } else {
+          float s = uAspect / uVidAspect;
+          uv.y = (vUv.y - 0.5) / s + 0.5;
+        }
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+          gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+          return;
+        }
+        vec3 vid = texture2D(tVideo, uv).rgb;
+        vec3 attic = texture2D(tAttic, vUv).rgb;
+        float luma = dot(vid, vec3(0.299, 0.587, 0.114));
+        float hole = smoothstep(0.14, 0.035, luma) * uPeek;
+        gl_FragColor = vec4(mix(vid, attic, hole), 1.0);
       }
     `
   });
@@ -357,107 +253,57 @@ function inspectScene(scene, camera, renderer) {
   const compCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   compScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat));
 
-  const centers = [
-    new THREE.Vector2(0.62, 0.4),
-    new THREE.Vector2(0.72, 0.58),
-    new THREE.Vector2(0.58, 0.48),
-    new THREE.Vector2(0.55, 0.52),
-    new THREE.Vector2(0.55, 0.52)
-  ];
-
   const hint = document.getElementById("inspectHint");
-  const holeCam = new THREE.Vector3(0, 2.02, 0.4);
-  const holeLook = new THREE.Vector3(0, 0.25, -0.15);
-  const inspectCam = new THREE.Vector3(0.04, 1.42, 1.35);
-  const inspectLook = new THREE.Vector3(0, 0.28, -0.18);
-  const cam = new THREE.Vector3();
-  const look = new THREE.Vector3();
-  let flashAmt = 0;
-  let flashMode = false;
-  let mouseUv = new THREE.Vector2(0.5, 0.48);
+  const ndc = new THREE.Vector3();
+  let peek = 0;
+  let mouseUv = new THREE.Vector2(0.5, 0.5);
 
   return {
     ownLights: true,
     update(t, state) {
       const p = reduced ? 1 : state.progress;
-      const photoEnd = 0.56;
-      const through = 0.64;
-      const extraPush = 0.72;
       mouseUv.set(state.mx * 0.5 + 0.5, 0.5 - state.my * 0.5);
 
-      if (p < photoEnd) {
-        quad.visible = true;
-        attic.visible = false;
-        flashMode = false;
-        let u = p / photoEnd;
-        u = u < 0.58 ? (u / 0.58) * 0.52 : 0.52 + Math.pow((u - 0.58) / 0.42, 1.55) * 0.48;
-        const last = frames.length - 1;
-        const f = u * last;
-        const i = Math.min(last - 1, Math.floor(f));
-        const mix = f - i;
-        uniforms.tA.value = frames[i];
-        uniforms.tB.value = frames[i + 1];
-        uniforms.uMix.value = mix;
-        uniforms.uZoom.value = 1 + mix * 0.04;
-        uniforms.uCenter.value.lerpVectors(centers[i], centers[i + 1], mix);
-        uniforms.uFade.value = 1;
-      } else {
-        const fade = THREE.MathUtils.smoothstep(photoEnd, through, p);
-        const smidge = THREE.MathUtils.smoothstep(through, extraPush, p);
-        uniforms.tA.value = frames[frames.length - 1];
-        uniforms.tB.value = frames[frames.length - 1];
-        uniforms.uMix.value = 0;
-        uniforms.uFade.value = 1;
-        uniforms.uZoom.value = 1.05 + fade * 2.8 + smidge * 6.0;
-        uniforms.uCenter.value.set(0.55, 0.55);
-        quad.visible = fade < 0.985;
-        attic.visible = smidge > 0.15;
-        cam.lerpVectors(holeCam, inspectCam, smidge);
-        look.lerpVectors(holeLook, inspectLook, smidge);
-        camera.position.copy(cam);
-        camera.lookAt(look);
-        flashMode = p >= extraPush || reduced;
+      if (video.readyState >= 2 && video.duration) {
+        const want = Math.min(video.duration * 0.985, Math.max(0, p) * video.duration);
+        if (Math.abs(video.currentTime - want) > 0.03) {
+          try { video.currentTime = want; } catch (err) {}
+        }
+        vtex.needsUpdate = true;
       }
 
-      flashAmt += ((flashMode ? 1 : 0) - flashAmt) * 0.14;
+      peek += ((p > 0.72 || reduced ? 1 : 0) - peek) * 0.12;
+      flash.intensity = 11 * peek;
+      flash.position.copy(camera.position);
+      ndc.set(state.mx, -state.my, 0.65);
+      ndc.unproject(camera);
+      const dir = ndc.sub(camera.position).normalize();
+      flashTarget.position.copy(camera.position).addScaledVector(dir, 6.5);
 
       const arr = dust.geometry.attributes.position.array;
-      const dir = inspectLook.clone().sub(inspectCam).normalize();
       for (let i = 0; i < dustCount; i++) {
-        const along = (i / dustCount) * 5.5;
-        const spin = t * 0.4 + i * 0.7;
-        arr[i * 3] = camera.position.x + dir.x * along + Math.sin(spin) * 0.1 * (along * 0.14);
-        arr[i * 3 + 1] = camera.position.y + dir.y * along + Math.cos(spin * 1.2) * 0.07 * (along * 0.14);
-        arr[i * 3 + 2] = camera.position.z + dir.z * along + Math.sin(spin * 0.6) * 0.1 * (along * 0.14);
+        const along = (i / dustCount) * 7;
+        const spin = t * 0.45 + i;
+        arr[i * 3] = camera.position.x + dir.x * along + Math.sin(spin) * 0.14 * (along * 0.12);
+        arr[i * 3 + 1] = camera.position.y + dir.y * along + Math.cos(spin * 1.1) * 0.09 * (along * 0.12);
+        arr[i * 3 + 2] = camera.position.z + dir.z * along + Math.sin(spin * 0.7) * 0.14 * (along * 0.12);
       }
       dust.geometry.attributes.position.needsUpdate = true;
+      dust.material.opacity = 0.08 + peek * 0.28;
 
       if (hint) {
-        if (p < 0.48) hint.textContent = "Scroll — push in on the hail strike";
-        else if (p < extraPush) hint.textContent = "Through the tile";
-        else hint.textContent = "Move the cursor — flashlight in the attic";
+        if (p < 0.7) hint.textContent = "Scroll — push in on the hail strike";
+        else hint.textContent = "Peek through the hole · move the flashlight";
       }
     },
     compose(renderer) {
       const w = Math.max(1, renderer.domElement.width);
       const h = Math.max(1, renderer.domElement.height);
       if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
-      const aspect = w / h;
-      uniforms.uAspect.value = aspect;
-      compUni.uAspect.value = aspect;
+      compUni.uAspect.value = w / h;
       compUni.uMouse.value.copy(mouseUv);
-      compUni.uOn.value = flashAmt;
-      compUni.uRadius.value = 0.2 + flashAmt * 0.04;
+      compUni.uPeek.value = peek;
 
-      if (flashAmt < 0.03) {
-        attic.visible = false;
-        renderer.setRenderTarget(null);
-        renderer.setClearColor(0x050403, 1);
-        renderer.render(scene, camera);
-        return;
-      }
-
-      quad.visible = false;
       attic.visible = true;
       renderer.setRenderTarget(rt);
       renderer.setClearColor(0x000000, 1);
