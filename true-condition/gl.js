@@ -677,7 +677,266 @@ function tarpScene(scene, camera, renderer) {
 }
 
 
-function trustScene(scene, camera) {
+function trustScene(scene, camera, renderer) {
+  const stage = document.querySelector('.gl-stage--trust');
+  // Older cached markup can still use the previous scene until the page refreshes.
+  if (!stage || !stage.querySelector('.trust-instrument')) return legacyTrustScene(scene,camera);
+  const label = stage.querySelector('.trust-hud__label');
+  const title = stage.querySelector('.trust-hud__title');
+  const copy = stage.querySelector('.trust-hud__copy');
+  const meter = stage.querySelector('.trust-hud__meter span');
+  const PI = Math.PI;
+  const A = 1672/941;
+  const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const smooth=(a,b,x)=>{const q=clamp((x-a)/(b-a));return q*q*(3-2*q);};
+  const lerp=(a,b,q)=>a+(b-a)*q;
+  const show=(p,a,b,c,d)=>smooth(a,b,p)*(1-smooth(c,d,p));
+  let houseReady=false, atlasReady=false, assetFailed=false, rendered=false;
+  const loader = new THREE.TextureLoader();
+  const house = loader.load('media/trust-house-v1.webp',()=>{houseReady=true;},undefined,()=>{assetFailed=true;});
+  const atlas = loader.load('media/trust-actors-v1.webp',()=>{atlasReady=true;},undefined,()=>{assetFailed=true;});
+  let skyReady=false;
+  const stormSky=loader.load('media/trust-storm-v1.webp',()=>{skyReady=true;});
+  for(const texture of [house,atlas,stormSky]){
+    texture.colorSpace=THREE.SRGBColorSpace;
+    texture.minFilter=THREE.LinearFilter;
+    texture.magFilter=THREE.LinearFilter;
+    texture.generateMipmaps=false;
+  }
+  const world = new THREE.Scene();
+  world.background = new THREE.Color(0x101817);
+  const view = new THREE.OrthographicCamera(-A/2,A/2,.5,-.5,.1,100);
+  view.position.z=10;
+  const photograph = new THREE.Mesh(new THREE.PlaneGeometry(A,1),
+    new THREE.MeshBasicMaterial({map:house,toneMapped:false,depthTest:false,depthWrite:false}));
+  photograph.renderOrder=0;
+  world.add(photograph);
+  const stormPlane=new THREE.Mesh(new THREE.PlaneGeometry(A,1),new THREE.MeshBasicMaterial({map:stormSky,transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false}));
+  stormPlane.renderOrder=.5;world.add(stormPlane);
+  stormPlane.visible=false;
+
+  // All actors are registered to the exact same photograph. No independent
+  // house frames, perspective morphing or cross-faded architectural geometry.
+  const slots = {
+    whiteTruck:[8,8,407,420],grayTruck:[423,8,420,394],van:[851,8,380,420],
+    walker:[1239,8,146,250],bundle:[8,436,150,250],
+    supervisor:[166,436,95,250],hiVis:[269,436,106,250],
+    ladderman:[383,436,162,250],kneeler:[553,436,250,209],
+    ladder:[811,436,122,400],pallet:[941,436,400,344],
+    tools:[8,844,400,209],bin:[416,844,400,370]
+  };
+  const actors={};
+  function actor(name, shadowWeight=1) {
+    const [x,y,w,h]=slots[name],geo=new THREE.PlaneGeometry(1,1);
+    const uv=geo.attributes.uv;
+    for(let i=0;i<uv.count;i++)uv.setXY(i,(x+.5+uv.getX(i)*(w-1))/1536,1-(y+.5+(1-uv.getY(i))*(h-1))/1222);
+    const mat=new THREE.MeshBasicMaterial({map:atlas,transparent:true,
+      depthTest:false,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,opacity:0,alphaTest:.008});
+    const mesh=new THREE.Mesh(geo,mat);
+    const sm=new THREE.ShaderMaterial({
+      transparent:true,depthTest:false,depthWrite:false,uniforms:{uOpacity:{value:0}},
+      vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:'varying vec2 vUv;uniform float uOpacity;void main(){vec2 d=(vUv-.5)*2.;float a=(1.-smoothstep(.08,1.,dot(d,d)))*uOpacity;gl_FragColor=vec4(.012,.017,.013,a);}'
+    });
+    const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),sm);
+    shadow.renderOrder=1;
+    mesh.visible=shadow.visible=false;
+    world.add(shadow,mesh);
+    actors[name]={mesh,shadow,aspect:w/h,shadowWeight};
+  }
+  for(const n of Object.keys(slots))actor(n,n==='ladder'?.28:n==='pallet'?.85:1);
+  const set=(name,x,y,height,alpha=1,flip=false,bob=0)=>{
+    const a=actors[name],{mesh,shadow}=a;
+    const visible=alpha>.003;
+    mesh.visible=shadow.visible=visible;
+    if (!visible) return;
+    const width=height*a.aspect;
+    mesh.material.opacity=alpha;
+    mesh.scale.set(width*(flip?-1:1),height,1);
+    mesh.position.set((x-.5)*A,.5-y+height/2+bob,.02);
+    mesh.renderOrder=100+Math.round(y*1000);
+    // A low, soft contact shadow travels with every asset; its direction
+    // agrees with the sunlight in the base image.
+    shadow.position.set((x-.5)*A-width*.09,.5-y+.001,.01);
+    shadow.scale.set(width*1.18,Math.max(.009,height*.17),1);
+    shadow.material.uniforms.uOpacity.value=alpha*.56*a.shadowWeight;
+  };
+  function vehicle(name,p,start,arrive,depart,end,x0,x1,parkY,scale=1) {
+    const inQ=smooth(start,arrive,p),outQ=smooth(depart,end,p);
+    const travel=inQ*(1-outQ);
+    const y=lerp(1.23,parkY,travel);
+    const x=lerp(x0,x1,travel);
+    // Photographic perspective, larger at the street, smaller deep in the drive.
+    const h=scale*(.112+.195*clamp(y-.64,0,.60));
+    const showVehicle=(p>start&&p<end&&y-h<1.05)?1:0;
+    set(name,x,y,h,showVehicle);
+    return showVehicle&&y<1.0?1:0;
+  }
+
+  const renderTarget = new THREE.WebGLRenderTarget(2,2,{
+    minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false
+  });
+  renderTarget.texture.colorSpace=THREE.LinearSRGBColorSpace;
+  const weatherUniforms={
+    tScene:{value:renderTarget.texture},uStorm:{value:0},uRush:{value:0},
+    uFinal:{value:0},uTime:{value:0},uTravel:{value:0},uAspect:{value:1},
+    uPortrait:{value:0},uPicture:{value:new THREE.Vector2(0,1)}
+  };
+  const finishMat = new THREE.ShaderMaterial({
+    uniforms:weatherUniforms,depthTest:false,depthWrite:false,toneMapped:false,
+    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:`
+      varying vec2 vUv;
+      uniform sampler2D tScene;
+      uniform float uStorm,uRush,uFinal,uTime,uTravel,uAspect,uPortrait;
+      uniform vec2 uPicture;
+      float random2(vec2 a){return fract(sin(dot(a,vec2(27.172,113.95)))*43758.5453);}
+      float rainLayer(vec2 p,float scale,float speed,float spread){
+        vec2 cells=vec2((p.x+p.y*.35)*scale,(p.y+uTime*speed)*scale*.085);
+        vec2 id=floor(cells),f=fract(cells);
+        float r=random2(id);
+        float x=.12+.76*r;
+        float shaft=(1.-smoothstep(spread*.30,spread,abs(f.x-x)));
+        float taper=smoothstep(0.,.16,f.y)*(1.-smoothstep(.52,.98,f.y));
+        return shaft*taper*step(.58,r);
+      }
+      void main(){
+        vec3 original=texture2D(tScene,vUv).rgb;
+        // A continuous weather grade across the single set; everything in
+        // the property responds to the same exposure and moving cloud light.
+        float cloud=.965+.035*sin(vUv.x*5.2+uTravel*16.)+.018*cos(vUv.y*8.-uTravel*19.);
+        vec3 daylight=original*mix(1.,cloud,uRush);
+        vec3 wet=daylight*vec3(.34,.47,.64)+vec3(.007,.012,.022);
+        wet=mix(wet,vec3(.037,.054,.076),.08);
+        vec3 c=mix(daylight,wet,uStorm);
+        float pic=mix(1.,smoothstep(uPicture.x,uPicture.x+.014,vUv.y)*
+          (1.-smoothstep(uPicture.y-.014,uPicture.y,vUv.y)),uPortrait);
+        vec2 q=vUv*vec2(uAspect,1.);
+        float rain=rainLayer(q,104.,1.65,.071)*.66+rainLayer(q+vec2(.147,.061),62.,.94,.057)*.34;
+        c=mix(c,vec3(.50,.67,.85),rain*uStorm*pic*.26);
+        vec2 edge=(vUv-.5)*vec2(1.12,.87);
+        c*=1.-.20*smoothstep(.20,.68,length(edge));
+        // On portrait screens, the entire driveway remains visible in a
+        // deliberate cinematic picture band instead of cropping the action.
+        vec3 surround=mix(vec3(.008,.017,.018),vec3(.025,.039,.038),smoothstep(0.,.7,vUv.y));
+        c=mix(surround,c,pic);
+        // Quiet, dark editorial finish lets the material of the fixed mark
+        // become the last thing the viewer sees.
+        c=mix(c,vec3(.0055,.013,.014)+c*.13,uFinal*.965);
+        gl_FragColor=vec4(c,1.);
+        #include <colorspace_fragment>
+      }
+    `
+  });
+  const finalScene=new THREE.Scene();
+  const finalCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  finalScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),finishMat));
+
+  const phases=[
+    {until:.16,label:'01 / 04  •  THE AFTERMATH',title:'The storm passes.',copy:'Uncertainty is what remains.'},
+    {until:.40,label:'02 / 04  •  THE ARRIVAL',title:'Everyone has a direction.',copy:'Different people. Different priorities.'},
+    {until:.69,label:'03 / 04  •  THE NOISE',title:'The pressures change.',copy:'The condition of your property does not depend on who is looking.'},
+    {until:2,label:'04 / 04  •  THE CONSTANT',title:'One unwavering standard.',copy:'The facts lead the way.'}
+  ];
+  let activePhase=-1, bearing=0,p=0,lastW=0,lastH=0;
+  function setPhase(i){
+    if(i===activePhase)return;
+    activePhase=i;
+    const q=phases[i];
+    label.textContent=q.label;title.textContent=q.title;copy.textContent=q.copy;
+    stage.dataset.trustPhase=String(i+1);
+  }
+  return {
+    ownLights:true,
+    update(t,state){
+      p=reduced?1:clamp(state.progress);
+      const storm=(1-smooth(.035,.24,p))*.91;
+      stormPlane.visible=skyReady&&storm>.005;
+      stormPlane.material.opacity=skyReady?Math.min(1,storm/.91):0;
+      const rush=show(p,.18,.36,.64,.83);
+      const final=smooth(.83,.995,p);
+      let count=0;
+      // Each vehicle moves forward into a real driveway bay and later backs
+      // out along that same route. No spinning or dissolving cars across roofs.
+      count+=vehicle('whiteTruck',p,.10,.29,.66,.79,.15,.202,.713,1.08);
+      count+=vehicle('grayTruck',p,.22,.39,.74,.88,.30,.321,.718,1.01);
+      count+=vehicle('van',p,.38,.51,.60,.70,.085,.105,.861,1.07);
+
+      // Site equipment remains in a fixed footprint, with separate arrival
+      // and pack-up windows. People use the walkway, driveway and front yard.
+      set('ladder',.353,.647,.208,show(p,.28,.37,.68,.77));
+      set('pallet',.359,.813,.056,show(p,.31,.42,.67,.78));
+      set('tools',.404,.733,.043,show(p,.31,.38,.68,.78));
+      set('bin',.083,.726,.076,show(p,.39,.47,.62,.70));
+      const w=smooth(.24,.50,p), w2=smooth(.61,.76,p);
+      const walkX=lerp(lerp(.284,.493,w),.365,w2), walkY=lerp(lerp(.755,.668,w),.707,w2);
+      const pace=(p<.50||p>.61)?Math.sin(p*460)*.0012:0;
+      set('walker',walkX,walkY,.102,show(p,.24,.31,.72,.80),p>.61,pace);
+      const b=smooth(.36,.53,p);
+      set('bundle',lerp(.385,.273,b),lerp(.827,.766,b),.112,show(p,.36,.42,.55,.60),false,Math.sin(p*530)*.0013);
+      set('supervisor',.438+smooth(.43,.61,p)*.035,.704,.112,show(p,.32,.41,.68,.76));
+      set('hiVis',.652-smooth(.42,.61,p)*.084,.678,.103,show(p,.40,.47,.66,.75));
+      set('ladderman',lerp(.14,.31,smooth(.25,.44,p)),lerp(.81,.67,smooth(.25,.44,p)),.106,show(p,.25,.32,.47,.53),false,Math.sin(p*460)*.0012);
+      set('kneeler',.388,.816,.072,show(p,.45,.53,.65,.73));
+      weatherUniforms.uStorm.value=storm;
+      weatherUniforms.uRush.value=rush;
+      weatherUniforms.uFinal.value=final;
+      weatherUniforms.uTravel.value=p;
+      weatherUniforms.uTime.value=reduced?0:t%1000;
+      const h=Math.max(1,stage.clientHeight), wv=Math.max(1,stage.clientWidth), portrait=wv/h<1.0;
+      const uiMove=smooth(.78,.97,p);
+      const x=portrait?50:lerp(69,50,uiMove);
+      const y=portrait?lerp(25,36,uiMove):lerp(36,37,uiMove);
+      const s=portrait?Math.min(wv*.57,h*.29):Math.min(wv*.30,h*.43);
+      const size=s*lerp(1,1.11,uiMove);
+      // Only the engraved OUTER dial can respond to the viewer. The original
+      // compass rose has no transform or bearing change, at any input angle.
+      const cursor=reduced?0:state.hover*(state.mx*29+state.my*8)*(1-uiMove);
+      bearing=lerp(bearing,cursor,reduced?1:.30);
+      const rotation=reduced?0:lerp(0,164,smooth(.02,.76,p))*(1-uiMove)+bearing;
+      stage.style.setProperty('--trust-x',x+'%');
+      stage.style.setProperty('--trust-y',y+'%');
+      stage.style.setProperty('--trust-size',size+'px');
+      stage.style.setProperty('--trust-dial',rotation.toFixed(3)+'deg');
+      stage.style.setProperty('--trust-final',final.toFixed(4));
+      stage.style.setProperty('--trust-caption-opacity',(1-smooth(.80,.90,p)).toFixed(4));
+      stage.style.setProperty('--trust-title-opacity',smooth(.87,.985,p).toFixed(4));
+      meter.style.transform='scaleX('+p.toFixed(4)+')';
+      setPhase(phases.findIndex(x=>p<x.until));
+      stage.dataset.trustProgress=p.toFixed(5);
+      stage.dataset.trustVehicleCount=String(count);
+      stage.dataset.trustBearing='0';
+      stage.dataset.trustDial=rotation.toFixed(3);
+    },
+    compose(renderer){
+      if(assetFailed||!houseReady||!atlasReady)return;
+      const w=Math.max(1,renderer.domElement.width),h=Math.max(1,renderer.domElement.height);
+      if(w!==lastW||h!==lastH){renderTarget.setSize(w,h);lastW=w;lastH=h;}
+      const aspect=w/h,portrait=aspect<1.0;
+      const push=1+.040*smooth(.12,.64,p)-.028*smooth(.76,.96,p);
+      // Desktop uses a restrained optical push. A portrait view preserves
+      // the entire driveway in a framed photo band under the compass.
+      const viewH=(portrait?A/aspect*1.015:Math.min(1,A/aspect))/push;
+      const viewW=viewH*aspect;
+      view.left=-viewW/2;view.right=viewW/2;view.top=viewH/2;view.bottom=-viewH/2;
+      view.position.x=portrait?-.012:-.018*smooth(.12,.36,p)*(1-smooth(.76,1,p));
+      view.position.y=portrait?-.07*viewH:0;
+      view.updateProjectionMatrix();
+      const imageCenter=.5-view.position.y/viewH;
+      weatherUniforms.uAspect.value=aspect;
+      weatherUniforms.uPortrait.value=portrait?1:0;
+      weatherUniforms.uPicture.value.set(imageCenter-.5/viewH,imageCenter+.5/viewH);
+      renderer.setRenderTarget(renderTarget);
+      renderer.render(world,view);
+      renderer.setRenderTarget(null);
+      renderer.render(finalScene,finalCam);
+      if(!rendered){stage.classList.add('trust-is-ready');rendered=true;}
+    }
+  };
+}
+
+
+function legacyTrustScene(scene, camera) {
   camera.position.set(0.15, 1.7, 6.6);
   camera.lookAt(0, 0.55, 0);
 
