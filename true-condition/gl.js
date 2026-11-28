@@ -133,7 +133,7 @@ function inspectScene(scene, camera, renderer) {
   // surrounding clay fixed while the chipped crater opens into a real void.
   let crackReady=false,openingReady=false;
   const crackPlate=new THREE.TextureLoader().load("media/tile-crack-closed-v2.webp",()=>{crackReady=true;});
-  const openingPlate=new THREE.TextureLoader().load("media/tile-crack-opening-v2.webp",()=>{openingReady=true;});
+  const openingPlate=new THREE.TextureLoader().load("media/tile-aperture-rim-v3.png",()=>{openingReady=true;});
   for(const tex of [crackPlate,openingPlate]){
     tex.colorSpace=THREE.NoColorSpace;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
     tex.generateMipmaps=false;
@@ -204,7 +204,7 @@ function inspectScene(scene, camera, renderer) {
   const uniforms = {
     tVideo: {value:vtex}, tPhoto: {value:photo}, tAperture: {value:aperture},
     tCrack: {value:crackPlate}, tOpening: {value:openingPlate},
-    uCrackMix:{value:0}, uOpen:{value:0}, uMacroMix:{value:0}, uCrackFraming:{value:0},
+    uCrackMix:{value:0}, uOpen:{value:0}, uMacroMix:{value:0}, uCrackFraming:{value:0}, uExposureMix:{value:0}, uDetailMix:{value:0},
     uCrackZoom:{value:1}, uCrackCenter:{value:new THREE.Vector2(.529054,.439790)},
     uMouse: {value:beam}, uAspect: {value:1.5}, uVidAspect: {value:1.5},
     uPhotoAspect: {value:1.5}, uCenterX: {value:0.5},
@@ -222,11 +222,17 @@ function inspectScene(scene, camera, renderer) {
       uniform sampler2D tAperture;
       uniform sampler2D tCrack;
       uniform sampler2D tOpening;
-      uniform float uCrackMix,uOpen,uMacroMix,uCrackFraming,uCrackZoom;
+      uniform float uCrackMix,uOpen,uMacroMix,uCrackFraming,uCrackZoom,uExposureMix,uDetailMix;
       uniform vec2 uCrackCenter;
       uniform vec2 uMouse;
       uniform float uAspect,uVidAspect,uPhotoAspect,uCenterX,uPeek,uFull,uAll,uAperture,uHoleZoom;
       varying vec2 vUv;
+      vec3 displayRGB(vec3 c) {
+        return mix(12.92*c,1.055*pow(max(c,vec3(0.0)),vec3(1.0/2.4))-.055,step(vec3(.0031308),c));
+      }
+      vec3 linearRGB(vec3 c) {
+        return mix(c/12.92,pow((max(c,vec3(0.0))+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));
+      }
       void main() {
         // Retain the previous video framing and its unmodified photographic colors.
         vec2 vu=vUv;
@@ -252,28 +258,39 @@ function inspectScene(scene, camera, renderer) {
           vec2 holeCenter=vec2(910./1536.,1.-685./1024.);
           float valid=step(0.,cu.x)*step(cu.x,1.)*step(0.,cu.y)*step(cu.y,1.);
           vec3 chip=texture2D(tCrack,clamp(cu,0.,1.)).rgb*valid;
-          // Enlarge the actual jagged, photographic opening from inside the
-          // existing chipped crater. The original exterior grain stays fixed.
-          float growth=mix(.28,1.,uOpen);
-          vec2 ou=holeCenter+(cu-holeCenter)/growth;
-          vec2 patchUV=(ou-vec2(625./1536.,1.-930./1024.))/vec2(570./1536.,490./1024.);
-          if(patchUV.x>=0.&&patchUV.x<=1.&&patchUV.y>=0.&&patchUV.y<=1.){
-            vec4 opening=texture2D(tOpening,patchUV);
-            chip=mix(chip,opening.rgb,opening.a*smoothstep(.015,.23,uOpen));
-          }
-          // Register the existing full-resolution aperture with the same
-          // opening. The soft edge disappears as the camera fills the frame.
+          // One photographic cavity for the entire approach. Only the actual
+          // cut wall and cavity grow; the original weathered tile is stationary.
           const float apertureScale=.28;
           vec2 macroUV=apertureCenter+(cu-holeCenter)/apertureScale;
-          float border=min(min(macroUV.x,macroUV.y),min(1.-macroUV.x,1.-macroUV.y));
-          float macroWeight=uMacroMix*smoothstep(0.,.085,border);
+          // Screen-independent detail sampled from intact, weathered clay in
+          // the very same macro photograph, to bridge the close image's
+          // magnification without a soft ring around the high-detail cut wall.
+          vec2 grainTile=1.-abs(mod(macroUV*vec2(4.8,3.2),2.)-1.);
+          vec2 grainUV=vec2((.5+319.*grainTile.x)/1536.,1.-(.5+319.*grainTile.y)/1024.);
+          float grain=texture2D(tOpening,grainUV).b-128./255.;
+          chip=clamp(chip+vec3(grain)*uDetailMix,0.,1.);
+          float growth=mix(.28,1.,uOpen);
+          vec2 grownUV=apertureCenter+(macroUV-apertureCenter)/growth;
+          vec3 rim=vec3(0.);
+          if(all(greaterThanEqual(grownUV,vec2(0.)))&&all(lessThanEqual(grownUV,vec2(1.)))) {
+            rim=texture2D(tOpening,grownUV).rgb;
+            vec3 cutWall=displayRGB(texture2D(tAperture,grownUV).rgb);
+            // Restrict feathering to the fracture's actual irregular contour.
+            // The outer band gradually returns to the original tile's grain.
+            float rimWeight=rim.r*(1.-.45*rim.g)*smoothstep(.015,.23,uOpen);
+            chip=mix(chip,cutWall,rimWeight);
+          }
           vec3 macroClay=texture2D(tAperture,clamp(macroUV,0.,1.)).rgb;
-          // Ease exposure toward the shadowed macro only after the opening is established.
-          chip=mix(chip,pow(max(chip,vec3(0.0)),vec3(2.2)),uMacroMix);
-          vec3 macroScene=mix(chip,macroClay,macroWeight);
+          // Only switch to the full-frame macro once it covers the viewport;
+          // no rectangular patch edge or shifting texture scale can be seen.
+          vec3 macroDisplay=displayRGB(macroClay);
+          vec3 macroScene=mix(chip,macroDisplay,uMacroMix);
+          // Apply a unified exposure curve across the entire tile, not a
+          // separately darkened section around the opening.
+          macroScene=mix(macroScene,linearRGB(macroScene),uExposureMix);
           exterior=mix(vid,macroScene,uCrackMix);
           clay=macroClay;
-          visibleAperture=macroWeight*uCrackMix;
+          visibleAperture=mix(rim.r,1.,uMacroMix)*uCrackMix;
         }
         float clayLuma=dot(clay,vec3(.299,.587,.114));
         // Light passes through the black fracture only, never across the clay rim.
@@ -383,7 +400,9 @@ function inspectScene(scene, camera, renderer) {
       const crackMix=bridgeReady&&p<.72?smooth(.575,.600,p):0;
       uniforms.uCrackMix.value=crackMix;
       uniforms.uOpen.value=bridgeReady?smooth(.598,.642,p):0;
-      uniforms.uMacroMix.value=bridgeReady?smooth(.650,.705,p):0;
+      uniforms.uMacroMix.value=bridgeReady?smooth(.692,.720,p):0;
+      uniforms.uExposureMix.value=bridgeReady?smooth(.652,.720,p):0;
+      uniforms.uDetailMix.value=bridgeReady?.82*smooth(.635,.683,p):0;
       uniforms.uCrackFraming.value=bridgeReady?smooth(.600,.673,p):0;
       if(crackMix>0)setCrackCamera(p);
       stage.dataset.inspectProgress=p.toFixed(5);
