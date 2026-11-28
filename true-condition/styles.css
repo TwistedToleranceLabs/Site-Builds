@@ -408,3 +408,40 @@ footer a { text-decoration: none; }
   .attic-hud__copy { margin: 7px 0 10px; font-size: 12px; }
   .attic-hud__demo { font-size: 7px; }
 }
+
+/* Photographic, scroll-linked emergency-tarp sequence. */
+.band-tarp {display:block;overflow:visible;}
+.band-tarp .gl-pin {height:300vh;position:relative;}
+.band-tarp .gl-stage {position:sticky;top:0;height:100vh;min-height:100vh;overflow:hidden;background:#0e100e;}
+.gl-stage--tarp canvas {filter:none;opacity:0;}
+.gl-stage--tarp.tarp-is-ready canvas {opacity:1;}
+.gl-stage--tarp::after {display:none;}
+.tarp-fallback {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.gl-stage--tarp.tarp-is-ready .tarp-fallback {visibility:hidden;}
+.tarp-hud {
+  position:absolute;z-index:3;left:6vw;bottom:max(5vh,32px);width:min(375px,84vw);
+  padding:17px 19px 15px;background:rgba(12,15,13,.83);color:#f4f2ea;
+  border:1px solid rgba(218,205,174,.34);border-radius:5px;
+  box-shadow:0 16px 40px rgba(0,0,0,.28);backdrop-filter:blur(11px);
+}
+.tarp-hud__eyebrow {display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.tarp-hud__label {font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;color:#e3d3b1;}
+.tarp-hud__demo {font-size:8px;letter-spacing:.10em;text-transform:uppercase;color:#a9ada4;text-align:right;}
+.tarp-hud__title {font-weight:600;letter-spacing:-.035em;font-size:clamp(23px,3vw,30px);line-height:1.12;margin:9px 0 5px;}
+.tarp-hud__copy {font-size:13px;line-height:1.45;color:#d2d6cd;margin:0 0 13px;max-width:36ch;}
+.tarp-hud__progress {height:2px;background:#536056;width:100%;overflow:hidden;}
+.tarp-hud__progress > span {display:block;height:100%;background:#d9bc88;transform:scaleX(0);transform-origin:left;transition:transform 45ms linear;}
+.tarp-hud__instruction {font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#bac3b6;margin:8px 0 0;}
+@media(max-width:900px) {
+  .band-tarp .gl-pin {height:260vh;}
+  .band-tarp .gl-stage {height:100vh;height:100svh;min-height:100vh;min-height:100svh;}
+  .tarp-hud {left:5vw;bottom:max(140px,17vh);width:90vw;padding:13px 15px;}
+  .tarp-hud__title {font-size:22px;}
+  .tarp-hud__copy {font-size:12px;margin-bottom:10px;}
+  .tarp-hud__demo {font-size:7px;}
+  .tarp-fallback {object-fit:contain;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .band-tarp .gl-pin {height:100vh;}
+  .tarp-hud__instruction {display:none;}
+}

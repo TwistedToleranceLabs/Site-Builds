@@ -335,75 +335,197 @@ function inspectScene(scene, camera, renderer) {
   };
 }
 
-function tarpScene(scene, camera) {
-  camera.position.set(-2.4, 2.6, 5.6);
-  camera.lookAt(0.2, 0.45, 0);
-
-  const shingle = mat(0x3f3a35, { roughness: 0.85, metalness: 0.06, flat: true });
-  const poly = mat(0x5a6d78, { roughness: 0.42, metalness: 0.12, side: THREE.DoubleSide });
-  const washer = mat(0x1c1c1c, { metalness: 0.45, roughness: 0.4 });
-  const nail = mat(0x2a2a2a, { metalness: 0.6, roughness: 0.3 });
-
-  const roof = new THREE.Group();
-  roof.rotation.x = -0.38;
-  roof.add(shingleRoof(shingle, 14, 16));
-  scene.add(roof);
-
-  const hole = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.9), mat(0x0e0e0e, { roughness: 1, metalness: 0 }));
-  hole.rotation.x = -Math.PI / 2;
-  hole.position.y = 0.05;
-  roof.add(hole);
-
-  const clothGeo = new THREE.PlaneGeometry(3.2, 2.5, 36, 28);
-  clothGeo.rotateX(-Math.PI / 2);
-  const cloth = new THREE.Mesh(clothGeo, poly);
-  cloth.position.set(0, 0.1, -0.15);
-  roof.add(cloth);
-  const base = clothGeo.attributes.position.array.slice();
-
-  const course = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 0.045, 0.28), shingle, 10);
-  const dummy = new THREE.Object3D();
-  for (let i = 0; i < 10; i++) {
-    dummy.position.set(-1.9 + i * 0.42, 0.14, 1.05);
-    dummy.updateMatrix();
-    course.setMatrixAt(i, dummy.matrix);
+function tarpScene(scene, camera, renderer) {
+  const stage=renderer.domElement.closest('[data-gl="tarp"]');
+  // Old cached HTML can briefly coexist with fresh JS after deployment.
+  // Upgrade just this stage so other WebGL scenes still initialize.
+  if(!stage.closest('.gl-pin')){
+    stage.closest('.band')?.classList.add('band-tarp');
+    stage.classList.add('gl-stage--tarp');
+    const wrap=document.createElement('div');wrap.className='gl-pin';
+    stage.before(wrap);wrap.append(stage);
   }
-  roof.add(course);
-
-  const makeWasher = (x, z) => {
-    const g = new THREE.Group();
-    g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 16), washer));
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.12, 8), nail);
-    shaft.position.y = -0.04;
-    g.add(shaft);
-    g.position.set(x, 0.15, z);
-    roof.add(g);
+  let hud=stage.querySelector('.tarp-hud');
+  if(!hud){
+    stage.querySelector('.gl-hint')?.remove();
+    hud=document.createElement('div');hud.className='tarp-hud';
+    hud.innerHTML='<div class="tarp-hud__eyebrow"><span class="tarp-hud__label"></span><span class="tarp-hud__demo">Illustrative sequence</span></div><div class="tarp-hud__title"></div><p class="tarp-hud__copy"></p><div class="tarp-hud__progress" aria-hidden="true"><span></span></div><p class="tarp-hud__instruction"></p>';
+    stage.append(hud);
+  }
+  const label=hud.querySelector('.tarp-hud__label');
+  const title=hud.querySelector('.tarp-hud__title');
+  const copy=hud.querySelector('.tarp-hud__copy');
+  const bar=hud.querySelector('.tarp-hud__progress > span');
+  const instruction=hud.querySelector('.tarp-hud__instruction');
+  const steps=[
+    ['01 / 04 · The impact','Storm damage.','A fallen limb has punctured the roof.'],
+    ['02 / 04 · The opening','Damage exposed.','With the limb clear, the opening is visible.'],
+    ['03 / 04 · Temporary protection','Cover the opening.','The tarp settles beneath the uphill shingle course.'],
+    ['04 / 04 · Temporary protection','Secured in place.','Cap nails secure the tarp along the edges. Temporary, not a permanent repair.']
+  ];
+  const ease=(a,b,x)=>{const q=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return q*q*(3-2*q);};
+  const loader=new THREE.TextureLoader();
+  const placeholder=new THREE.DataTexture(new Uint8Array([18,21,18,255]),1,1);
+  placeholder.needsUpdate=true;
+  const video=document.createElement('video');
+  video.muted=true;video.playsInline=true;video.preload='auto';
+  video.src='media/tarp-tree-removal-v2.mp4';
+  const videoTex=new THREE.VideoTexture(video);
+  videoTex.minFilter=THREE.LinearFilter;videoTex.magFilter=THREE.LinearFilter;
+  const uniforms={
+    uPoster:{value:placeholder},uClear:{value:placeholder},uDetail:{value:placeholder},
+    uFabric:{value:placeholder},uTree:{value:videoTex},
+    uProgress:{value:0},uAspect:{value:1.5},uVideoMix:{value:0},uDetailReady:{value:0},uFabricReady:{value:0}
   };
-  [[-1.45, 0.55], [1.45, 0.55], [-1.45, -1.05], [1.45, -1.05], [-0.5, -1.08], [0.5, -1.08], [0, -1.1]].forEach(([x, z]) => makeWasher(x, z));
+  let posterReady=false,clearReady=false,detailReady=false,fabricReady=false,lastPhase=-1,lastComplete=false;
+  function load(path,key,onReady){
+    loader.load(path,tex=>{
+      tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
+      tex.generateMipmaps=false;uniforms[key].value=tex;onReady();
+      if(posterReady&&clearReady)stage.classList.add('tarp-is-ready');
+    },undefined,()=>stage.classList.add('tarp-media-error'));
+  }
+  load('media/tarp-tree-poster-v2.webp','uPoster',()=>posterReady=true);
+  load('media/tarp-tree-cleared-v2.webp','uClear',()=>clearReady=true);
+  load('media/tarp-roof-detail-v2.webp','uDetail',()=>{detailReady=true;uniforms.uDetailReady.value=1;});
+  load('media/tarp-fabric-v2.webp','uFabric',()=>{fabricReady=true;uniforms.uFabricReady.value=1;});
+  const material=new THREE.ShaderMaterial({
+    uniforms,depthTest:false,depthWrite:false,toneMapped:false,
+    vertexShader:`
+      varying vec2 vUv;
+      void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}
+    `,
+    fragmentShader:`
+      precision highp float;
+      varying vec2 vUv;
+      uniform sampler2D uPoster,uClear,uDetail,uFabric,uTree;
+      uniform float uProgress,uAspect,uVideoMix,uDetailReady,uFabricReady;
 
-  const tag = plate("temporary");
-  tag.position.set(2.3, 1.15, 1.4);
-  scene.add(tag);
-
-  return {
-    update(t, state) {
-      const arr = clothGeo.attributes.position.array;
-      for (let i = 0; i < arr.length; i += 3) {
-        const x = base[i], z = base[i + 2];
-        const free = THREE.MathUtils.smoothstep(0.85, -0.9, z);
-        const wave = Math.sin(x * 1.4 + t * 1.45) * 0.15 + Math.sin(z * 1.05 + t * 0.85) * 0.08;
-        arr[i + 1] = base[i + 1] + wave * free;
+      vec3 photo(sampler2D t,vec2 xy){return texture2D(t,vec2(clamp(xy.x,0.,1.),1.-clamp(xy.y,0.,1.))).rgb;}
+      vec2 tarpUV(vec2 p){
+        float w=1.+.20835058*p.x+.78247813*p.y;
+        return vec2(3.86848961*p.x+.04214041*p.y-1.24758658,
+                    .12737025*p.x+5.18915813*p.y-1.70278465)/w;
       }
-      clothGeo.attributes.position.needsUpdate = true;
-      clothGeo.computeVertexNormals();
-      tag.lookAt(camera.position);
-      tag.position.y = 1.15 + Math.sin(t * 0.8) * 0.05;
-      camera.position.x = -2.4 + state.mx * 0.45;
-      camera.position.y = 2.6 - state.my * 0.28;
-      camera.lookAt(0.2, 0.45, 0);
+      vec3 cap(vec3 col,vec2 uv,vec2 pos,float rank,float p){
+        float seat=smoothstep(.80+rank*.125,.823+rank*.125,p);
+        if(seat<=0.)return col;
+        vec2 center=pos-vec2(0.,.018*(1.-seat));
+        vec2 d=(uv-center)/vec2(.0045,.0060);
+        float r=length(d);
+        float shade=(1.-smoothstep(.72,1.40,length(d-vec2(.30,.38))))*.54;
+        col*=1.-shade*seat;
+        float mask=1.-smoothstep(.77,1.07,r);
+        vec3 plastic=mix(vec3(.39,.40,.38),vec3(.83,.83,.76),clamp(.65-.38*d.y-.22*d.x,0.,1.));
+        float head=1.-smoothstep(.18,.31,length(d));
+        plastic=mix(plastic,vec3(.29,.30,.29),head*.87);
+        return mix(col,plastic,mask*seat);
+      }
+      void main(){
+        float p=uProgress;
+        vec2 screen=vec2(vUv.x,1.-vUv.y);
+        // A portrait display preserves the whole property in a 3:2 photo window.
+        // The dark frame is intentional; it never stretches the house or the roof.
+        float portrait=1.-step(1.12,uAspect);
+        float fitAspect=mix(1.5,1.06,smoothstep(.43,.91,p));
+        float fitH=min(1.,uAspect/fitAspect);
+        vec2 uv=mix(screen,vec2(screen.x,(screen.y-.435)/fitH+.5),portrait);
+        if(uv.y<0.||uv.y>1.){
+          float glow=1.-smoothstep(.0,.8,abs(screen.y-.435));
+          gl_FragColor=vec4(vec3(.038,.043,.037)+glow*vec3(.021,.025,.017),1.);return;
+        }
+        float travel=smoothstep(.32,.94,p);
+        float zoom=mix(1.,1536./660.,travel);
+        vec2 dims=vec2(mix(1.,fitAspect/1.5,portrait),mix(min(1.,1.5/uAspect),1.,portrait))/zoom;
+        vec2 center=mix(vec2(.5,.5),vec2(1082./1536.,322./1024.),travel);
+        center=clamp(center,dims*.5,vec2(1.)-dims*.5);
+        vec2 world=center+(uv-.5)*dims;
+        vec3 base=mix(photo(uPoster,world),photo(uClear,world),smoothstep(.20,.34,p));
+        base=mix(base,photo(uTree,world),uVideoMix);
+        // A higher-resolution photographic plate matches the wide shot's
+        // geometry. The edge blend removes the plate boundary during the push.
+        vec2 detail=(world-vec2(752./1536.,102./1024.))/vec2(660./1536.,440./1024.);
+        float inside=min(min(detail.x,detail.y),min(1.-detail.x,1.-detail.y));
+        float detailBlend=smoothstep(.38,.66,p)*uDetailReady;
+        float border=mix(.055,.001,smoothstep(.83,.94,p));
+        float edgeBlend=smoothstep(-.001,border,inside);
+        float useDetail=detailBlend*edgeBlend;
+        vec3 close=photo(uDetail,detail);
+        base=mix(base,close,useDetail);
+
+        vec2 t=tarpUV(detail);
+        float spread=smoothstep(.51,.79,p);
+        float installed=smoothstep(.505,.535,p)*uFabricReady*uDetailReady;
+        // A small rolled leading edge travels downhill; the covered roof
+        // remains completely fixed while the material unfolds over it.
+        float leading=.018+.982*spread;
+        leading+=sin(t.x*18.+spread*11.)*.009*(1.-spread)*sin(spread*3.14159);
+        float tuck=.004+.0015*sin(t.x*49.);
+        float sd=max(max(-t.x,t.x-1.),max(tuck-t.y,t.y-leading));
+        if(installed>0.&&sd<.027&&inside>-.001){
+          float shadow=(1.-smoothstep(.001,.022,sd))*installed;
+          base*=1.-.29*shadow;
+          float cover=(1.-smoothstep(-.002,.002,sd))*installed;
+          float ripple=sin(t.x*12.+t.y*31.-spread*11.)*.006*(1.-spread);
+          vec3 fabric=photo(uFabric,vec2(t.x,t.y+ripple));
+          fabric*=vec3(.91,.94,.94);
+          float side=min(t.x,1.-t.x);
+          float hem=1.-smoothstep(.008,.029,min(side,1.-t.y));
+          fabric*=1.-hem*.20;
+          float stitch=1.-smoothstep(.002,.004,abs(side-.014));
+          fabric+=stitch*vec3(.024,.035,.043);
+          // Occlusion under the existing uphill shingle lap.
+          fabric*=mix(.44,1.,smoothstep(tuck,tuck+.026,t.y));
+          float curl=1.-smoothstep(.003,.036,abs(t.y-leading+.010));
+          curl*=1.-smoothstep(.88,1.,spread);
+          fabric=mix(fabric,fabric*1.23+vec3(.01,.021,.028),curl*.68);
+          // One small plastic-cap nail per visible course on both sides;
+          // a final row along the downhill hem. They seat after the fabric.
+          float row=clamp(floor((t.y-.06)/.101+.5),0.,9.);
+          float ny=.06+row*.101;
+          float sx=t.x<.5?.022:.978;
+          fabric=cap(fabric,t,vec2(sx,ny),row/9.*.78+(t.x<.5?0.:.06),p);
+          float bx=clamp(floor((t.x-.035)/.133+.5),0.,7.);
+          fabric=cap(fabric,t,vec2(.035+bx*.133,.976),.77+bx/7.*.23,p);
+          base=mix(base,fabric,cover);
+        }
+        gl_FragColor=vec4(clamp(base,0.,1.),1.);
+      }
+    `
+  });
+  const compScene=new THREE.Scene();
+  const compCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  compScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),material));
+  return {
+    ownLights:true,
+    update(t,state){
+      const p=reduced?1:state.progress;
+      uniforms.uProgress.value=p;
+      let videoReady=video.readyState>=2&&Number.isFinite(video.duration)&&video.duration>0;
+      if(videoReady&&p<.36){
+        const want=Math.max(0,Math.min(video.duration-.055,(p/.34)*video.duration));
+        if(Math.abs(video.currentTime-want)>.027&&!video.seeking){try{video.currentTime=want;}catch(e){}}
+      }
+      uniforms.uVideoMix.value=videoReady?ease(.035,.10,p)*(1-ease(.30,.34,p)):0;
+      const phase=p<.34?0:p<.51?1:p<.80?2:3;
+      const complete=p>=.951;
+      if(phase!==lastPhase||complete!==lastComplete){
+        lastPhase=phase;lastComplete=complete;label.textContent=steps[phase][0];
+        title.textContent=phase===3&&!complete?'Securing the tarp.':steps[phase][1];
+        copy.textContent=phase===3&&!complete?'Small cap nails seat along the shingle courses and downhill edge.':steps[phase][2];
+        instruction.textContent=complete?'Scroll to continue · Scroll back to replay':'Scroll to follow the sequence';
+        stage.dataset.tarpPhase=String(phase+1);
+      }
+      bar.style.transform='scaleX('+p.toFixed(4)+')';
+      stage.dataset.tarpReady=posterReady&&clearReady&&detailReady&&fabricReady?'true':'false';
+    },
+    compose(r){
+      uniforms.uAspect.value=Math.max(1,r.domElement.width)/Math.max(1,r.domElement.height);
+      r.setRenderTarget(null);r.setClearColor(0x0e100e,1);r.render(compScene,compCam);
     }
   };
 }
+
 
 function trustScene(scene, camera) {
   camera.position.set(0.15, 1.7, 6.6);
