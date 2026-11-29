@@ -30,7 +30,39 @@
     }
 
     if (prefersReduced) return;
+    const start = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      loadMotionEnhancements();
+    };
+    if (document.readyState === "complete") setTimeout(start, 700);
+    else window.addEventListener("load", () => setTimeout(start, 700), { once: true });
+  }
 
+  function optionalScript(src) {
+    return new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.head.append(script);
+      setTimeout(() => resolve(false), 8000);
+    });
+  }
+
+  async function loadMotionEnhancements() {
+    const gsap = await optionalScript("https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js");
+    if (!gsap) return;
+    const trigger = await optionalScript("https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js");
+    if (!trigger) return;
+    if (window.matchMedia("(pointer: fine) and (min-width: 1025px)").matches) {
+      await optionalScript("https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js");
+    }
+    enhanceMotion();
+    initCurtainNavigation();
+  }
+
+  function enhanceMotion() {
     let lenis = null;
     if (window.Lenis) {
       lenis = new window.Lenis({
@@ -159,7 +191,9 @@
       root.classList.toggle("is-open", open);
       root.inert = !open;
       root.setAttribute("aria-hidden", String(!open));
-      document.body.style.overflow = isOpen(modal) || isOpen(mobileNav) ? "hidden" : "";
+      const blocking = Boolean(isOpen(modal) || isOpen(mobileNav));
+      document.body.style.overflow = blocking ? "hidden" : "";
+      document.querySelectorAll("header.site-header, main, footer.site-footer, .preview-note, .skip-link").forEach(el => { el.inert = blocking; });
     };
     const focusables = root => [...root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => !el.closest("[inert]") && el.getClientRects().length);
     const restore = (element, fallback) => {
@@ -546,15 +580,15 @@
       eyebrow: "Implants & Missing Teeth",
       title: "Explore your tooth replacement options.",
       summary:
-        "The $49 implant consultation includes an evaluation and 3D imaging. Your treatment options and candidacy depend on individual findings.",
+        "The $49 implant consultation includes an initial exam and X-rays. Additional imaging and treatment, if needed, are discussed separately.",
       items: [
-        "Single Dental Implants ($49 3D Consult)",
+        "Single Dental Implants ($49 consultation)",
         "Implant-Supported Dentures",
         "All-on-X Full-Arch Solutions",
         "Full & Partial Dentures",
         "Dental Bridges"
       ],
-      preset: "$49 3D Implant Consult"
+      preset: "$49 Implant Consult"
     },
     cosmetic: {
       eyebrow: "Cosmetic Dentistry",
@@ -574,7 +608,7 @@
       summary:
         "Explore clear aligners and other orthodontic options. Treatment duration and suitability vary.",
       items: [
-        "SureSmile Clear Aligners",
+        "Clear aligner therapy",
         "OrthoFX Clear Aligners",
         "3D Intraoral Modeling",
         "Traditional Dental Braces"
@@ -750,7 +784,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initScrollAndMotion();
-    initCurtainNavigation();
     initDrawersAndModals();
     initKidsInteractive();
     initBeforeAfterGallery();

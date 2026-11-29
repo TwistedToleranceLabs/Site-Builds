@@ -2458,3 +2458,17 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;}
 
 .booking-card .form-confirm{scroll-margin-top:92px;}
 .modal-panel .form-confirm{scroll-margin-top:12px;}
+
+/* V1 acceptance: stronger contrast, native image sizing and usable target areas. */
+.eyebrow {color:var(--bronze-deep);}
+.band-slate .eyebrow{color:var(--champagne);}
+#insurer-list:focus-visible {outline:2px solid var(--bronze-deep);outline-offset:4px;}
+.patient-path-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.client-next-step{background:var(--champagne-tint);border-block:1px solid var(--line);padding:clamp(32px,5vw,62px) 0;}
+.client-next-step .container{display:flex;justify-content:space-between;gap:28px;align-items:center;}
+.client-next-step h2{font-size:clamp(1.9rem,3vw,2.6rem);margin:6px 0 9px;}
+.client-next-step p{margin:0;color:var(--muted);max-width:60ch;}
+.client-next-step .hero-actions-row{flex-shrink:0;}
+.tech-loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--slate);color:var(--champagne);font-size:.86rem;pointer-events:none;}
+@media(max-width:1024px){.patient-path-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.patient-path-grid a:nth-child(2){border-right:0;}.patient-path-grid a:nth-child(-n+2){border-bottom:1px solid var(--line);}.patient-path-grid a:nth-child(3){padding-left:0;}.client-next-step .container{align-items:flex-start;flex-direction:column;}}
+@media(max-width:680px){.patient-path-grid{grid-template-columns:1fr;}.patient-path-grid a:nth-child(-n+3){border-bottom:1px solid var(--line);}.patient-path-grid a:nth-child(2){border-right:0;}.concierge-lang-btn,.concierge-chip,.ba-case-btn,.sample-reset,.booking-form .form-chip span{min-height:44px;}.concierge-chip{padding-inline:12px;}.sample-reset{display:flex;align-items:center;}.client-next-step .hero-actions-row{width:100%;}.client-next-step .hero-actions-row .btn{width:100%;}.preview-note a{line-height:1.6;}}

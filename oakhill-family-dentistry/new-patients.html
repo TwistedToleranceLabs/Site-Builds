@@ -12,9 +12,7 @@
   <meta property="og:image" content="https://d3i4ib07ulepol.cloudfront.net/media/office-interior.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Oak Hill Family Dentistry","url":"https://www.oakhillfamilydmd.com/","telephone":"+1-770-251-8767","address":{"@type":"PostalAddress","streetAddress":"65 Oak Hill Blvd","addressLocality":"Newnan","addressRegion":"GA","postalCode":"30265","addressCountry":"US"},"openingHours":["Mo 09:00-18:00","Tu-We 08:00-17:00","Th 07:00-15:00"]}</script>
@@ -85,7 +83,7 @@
             <a class="btn btn--ghost" href="#forms">Patient Forms PDF</a>
           </div>
         </div>
-      <figure class="interior-hero-photo"><img src="media/office-interior.webp" alt="A welcoming waiting area with chairs and warm lighting" fetchpriority="high"><figcaption><span>A warm welcome</span><strong>Get ready for your first visit.</strong></figcaption></figure>
+      <figure class="interior-hero-photo"><img src="media/office-interior.webp" alt="A welcoming waiting area with chairs and warm lighting" width="669" height="672" decoding="async" fetchpriority="high"><figcaption><span>A warm welcome</span><strong>Get ready for your first visit.</strong></figcaption></figure>
       </div>
     </section>
 
@@ -136,10 +134,10 @@
                 <label class="sr-only" for="insurer-search">Search listed dental insurance networks</label>
                 <input class="search-input" id="insurer-search" type="search" placeholder="Search Anthem, Aetna, Cigna, MetLife, Medicare, VA...">
               </div>
-              <p id="insurer-status" style="margin:8px 0 0;font-size:0.8rem;color:var(--muted);"></p><p class="directory-note">This directory is for general information. Verify your specific plan, benefits and eligibility with our office before treatment.</p>
+              <p id="insurer-status" role="status" aria-live="polite" style="margin:8px 0 0;font-size:0.8rem;color:var(--muted);"></p><p class="directory-note">This directory is for general information. Verify your specific plan, benefits and eligibility with our office before treatment.</p>
             </div>
           </div>
-          <div class="insurer-chips" id="insurer-list" aria-live="polite"></div>
+          <div class="insurer-chips" id="insurer-list" tabindex="0" role="region" aria-label="Listed insurance networks"></div>
         </div>
       </div>
     </section>
@@ -185,6 +183,7 @@
         </div>
       </div>
     </section>
+  <section class="client-next-step" aria-label="Plan your next visit"><div class="container"><div><span class="eyebrow">We are here to help</span><h2>Ready for your first visit?</h2><p>Our team can help with forms, coverage and appointment preferences.</p></div><div class="hero-actions-row"><button class="btn btn--primary" type="button" data-open-booking>Request a visit</button><a class="btn btn--ghost" href="tel:7702518767">Call the office</a></div></div></section>
   </main>
 
   <aside class="quick-dock" aria-label="Quick patient actions" aria-hidden="true" inert>
@@ -213,7 +212,7 @@
       </div>
       <form class="booking-form" data-booking-form>
 <div class="demo-guidance"><span class="demo-guidance-tag">Appointment preview</span><p>Choose your visit preferences. Sample contact details are already filled in; nothing will be sent to the practice.</p></div>
-<div class="field"><span class="field-label">01 · What brings you in?</span><div class="form-chips" role="radiogroup" aria-label="Visit type"><label class="form-chip"><input type="radio" name="visitType" value="Family Cleaning &amp; Exam" checked /><span>Cleaning &amp; exam</span></label><label class="form-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain" /><span>Urgent care</span></label><label class="form-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling" /><span>Restorative care</span></label><label class="form-chip"><input type="radio" name="visitType" value="$49 3D Implant Consult" /><span>$49 implant consult</span></label><label class="form-chip"><input type="radio" name="visitType" value="$449 GLO Whitening" /><span>Whitening</span></label><label class="form-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces" /><span>Aligners / braces</span></label><label class="form-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership" /><span>Membership</span></label></div></div>
+<div class="field"><span class="field-label">01 · What brings you in?</span><div class="form-chips" role="radiogroup" aria-label="Visit type"><label class="form-chip"><input type="radio" name="visitType" value="Family Cleaning &amp; Exam" checked /><span>Cleaning &amp; exam</span></label><label class="form-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain" /><span>Urgent care</span></label><label class="form-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling" /><span>Restorative care</span></label><label class="form-chip"><input type="radio" name="visitType" value="$49 Implant Consult" /><span>$49 implant consult</span></label><label class="form-chip"><input type="radio" name="visitType" value="$449 GLO Whitening" /><span>Whitening</span></label><label class="form-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces" /><span>Aligners / braces</span></label><label class="form-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership" /><span>Membership</span></label></div></div>
 
         <div data-urgent-guidance class="urgent-guidance" hidden><strong>Need urgent dental care?</strong><p>Call <a href="tel:7702518767">770-251-8767</a> during office hours instead of waiting for an online request.</p></div>
 <div class="booking-step-label">02 · When works for you?</div>
@@ -283,10 +282,6 @@
       </div>
     <div class="preview-privacy"><strong>Website design preview.</strong> Appointment requests use sample details and are not sent to the practice. For actual care and privacy information, visit the <a href="https://www.oakhillfamilydmd.com/" target="_blank" rel="noopener">current Oak Hill website</a>. Please do not share personal health information here.</div></div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="motion.js" defer></script>
   <script defer src="booking-preview.js"></script>
 </body>

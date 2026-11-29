@@ -6,7 +6,7 @@
     ["Family Cleaning & Exam","Cleaning & exam"],
     ["Emergency / Tooth Pain","Urgent dental care"],
     ["Restorative / Crown / Filling","Restorative care"],
-    ["$49 3D Implant Consult","$49 implant consultation"],
+    ["$49 Implant Consult","$49 implant consultation"],
     ["$449 GLO Whitening","GLO whitening"],
     ["Clear Aligners / Braces","Clear aligners / braces"],
     ["Oak Hill Smiles Membership","Oak Hill Smiles membership"]

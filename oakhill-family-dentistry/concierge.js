@@ -60,7 +60,7 @@
     }
     function add(role,text,kind="",language=lang){
       const bubble=document.createElement("div");bubble.className="concierge-msg concierge-msg--"+role;
-      const p=document.createElement("p");p.textContent=text;bubble.append(p);
+      const p=document.createElement("p");p.lang=language==="ko"?"ko":"en";p.textContent=text;bubble.append(p);
       if(role==="bot"&&(kind==="urgent"||kind==="fallback")){
         const a=document.createElement("a");a.href="tel:7702518767";a.className="btn btn--champagne btn--sm";a.textContent=copy[language].call;bubble.append(a);
       }

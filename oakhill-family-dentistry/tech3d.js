@@ -3,14 +3,14 @@
    4 live modes + Month 1 -> Month 6 SureSmile Clear Aligner Progression Scrub
    ========================================================================== */
 
-import * as THREE from "three";
+import * as THREE from "./vendor/three/three.module.min.js";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const TECH_MODES = {
   cbct: {
     badge: "3D CBCT Diagnostics",
-    title: "3D imaging for treatment planning ($49 implant consultation)",
+    title: "3D imaging for treatment planning when clinically appropriate",
     color: 0xd4c4a8
   },
   scanner: {
@@ -30,7 +30,7 @@ const TECH_MODES = {
   }
 };
 
-function initTech3D() {
+export function initTech3D(initialMode = "cbct") {
   const canvas = document.getElementById("tech-3d-canvas");
   if (!canvas) return;
 
@@ -293,7 +293,7 @@ function initTech3D() {
   resize();
   window.addEventListener("resize", resize, { passive: true });
   applyAlignment(alignProgress);
-  setMode("cbct");
+  setMode(initialMode);
 
   let t = 0, frame = 0, visible = true;
   function animate() {
@@ -326,5 +326,3 @@ function initTech3D() {
     document.addEventListener("visibilitychange",update);
   }
 }
-
-document.addEventListener("DOMContentLoaded", initTech3D);

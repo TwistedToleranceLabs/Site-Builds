@@ -5,7 +5,7 @@ import os
 import uuid
 from datetime import datetime,timezone
 
-VISITS={"Family Cleaning & Exam","Emergency / Tooth Pain","Restorative / Crown / Filling","$49 3D Implant Consult","$449 GLO Whitening","Clear Aligners / Braces","Oak Hill Smiles Membership"}
+VISITS={"Family Cleaning & Exam","Emergency / Tooth Pain","Restorative / Crown / Filling","$49 Implant Consult","$449 GLO Whitening","Clear Aligners / Braces","Oak Hill Smiles Membership"}
 DAYS={"Monday (9 AM – 6 PM)","Tuesday (8 AM – 5 PM)","Wednesday (8 AM – 5 PM)","Thursday (7 AM – 3 PM)"}
 LANGUAGES={"English","Korean (한국어)"}
 PREFERENCES={"","Insurance questions","Comfort options","Korean-language forms"}
