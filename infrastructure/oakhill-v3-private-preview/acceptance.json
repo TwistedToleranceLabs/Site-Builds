@@ -1,0 +1,170 @@
+{
+  "url": "https://d2ktbsptq6xkwr.cloudfront.net/_preview/",
+  "checks": [
+    {
+      "test": "Anonymous blocked /",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /index.html",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /services.html",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /team.html",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /new-patients.html",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /book.html",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /styles.css",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /app.js",
+      "passed": true
+    },
+    {
+      "test": "Anonymous blocked /concierge.js",
+      "passed": true
+    },
+    {
+      "test": "Anonymous media blocked",
+      "passed": true
+    },
+    {
+      "test": "Direct S3 site blocked",
+      "passed": true
+    },
+    {
+      "test": "Direct S3 website endpoint blocked",
+      "passed": true
+    },
+    {
+      "test": "Direct authorizer URL denied",
+      "passed": true
+    },
+    {
+      "test": "Preview gate public",
+      "passed": true
+    },
+    {
+      "test": "Preview gate without slash public",
+      "passed": true
+    },
+    {
+      "test": "Invitation setup page renders",
+      "passed": true
+    },
+    {
+      "test": "Secret invite fragment cleared from address bar",
+      "passed": true
+    },
+    {
+      "test": "Login page noindex and no-store",
+      "passed": true
+    },
+    {
+      "test": "Desktop portal no overflow",
+      "passed": true
+    },
+    {
+      "test": "Mismatched password rejected",
+      "passed": true
+    },
+    {
+      "test": "Activation generates private recovery link",
+      "passed": true
+    },
+    {
+      "test": "Correct team link presented",
+      "passed": true
+    },
+    {
+      "test": "Signed cookies Secure and HttpOnly",
+      "passed": true
+    },
+    {
+      "test": "Client website loads after activation",
+      "passed": true
+    },
+    {
+      "test": "Authenticated homepage byte-identical",
+      "passed": true
+    },
+    {
+      "test": "Authenticated page noindex",
+      "passed": true
+    },
+    {
+      "test": "All authenticated S3 assets exact ETags and sizes (76)",
+      "passed": true
+    },
+    {
+      "test": "Single-use invitation cannot be replayed",
+      "passed": true
+    },
+    {
+      "test": "Mobile private login page responsive",
+      "passed": true
+    },
+    {
+      "test": "Wrong password rejected",
+      "passed": true
+    },
+    {
+      "test": "Team login on mobile loads real V3",
+      "passed": true
+    },
+    {
+      "test": "Owner recovery link renders password reset",
+      "passed": true
+    },
+    {
+      "test": "Password reset produces rotated recovery link",
+      "passed": true
+    },
+    {
+      "test": "Former recovery link rejected",
+      "passed": true
+    },
+    {
+      "test": "Former team password rejected after reset",
+      "passed": true
+    },
+    {
+      "test": "New team password works",
+      "passed": true
+    },
+    {
+      "test": "Cross-origin login denied",
+      "passed": true
+    },
+    {
+      "test": "Site object metadata exactly unchanged",
+      "passed": true
+    },
+    {
+      "test": "Fresh unclaimed invitation, 72 hours and 30-day access",
+      "passed": true
+    },
+    {
+      "test": "New preview still blocks anonymous website",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "unchanged_site_objects": 76,
+  "homepage_sha256": "25cd9af46c2cccea184d4e46d15f6384cabc817be34eba522ba11201390e9985",
+  "invite_expires_utc": "2026-12-02 18:06:13 UTC",
+  "preview_days": 30
+}
