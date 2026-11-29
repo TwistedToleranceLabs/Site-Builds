@@ -2382,3 +2382,54 @@ html { scroll-padding-top: 108px; }
   .section-head-center { margin-bottom: 24px; }
 }
 
+/* Pre-footer monument framing pushed left on desktop + live Brave Smile Certificate preview */
+@media (min-width: 901px) {
+  .cta-band-bg {
+    left: -4%;
+    right: auto;
+    top: -18%;
+    bottom: auto;
+    width: 72%;
+    height: 196%;
+    object-fit: cover;
+    object-position: left top;
+    opacity: 0.36;
+    -webkit-mask-image: radial-gradient(ellipse 88% 92% at 28% 28%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0.72) 46%, rgba(0, 0, 0, 0) 76%);
+    mask-image: radial-gradient(ellipse 88% 92% at 28% 28%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0.72) 46%, rgba(0, 0, 0, 0) 76%);
+  }
+}
+@media (max-width: 900px) {
+  .cta-band-bg {
+    object-position: center 42%;
+  }
+}
+
+.kids-stars-cert-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin: 10px 0 14px;
+}
+
+.kids-stars-cert-row .kids-stars-row {
+  margin: 0;
+}
+
+.cert-preview-wrap {
+  flex: 1 1 220px;
+  max-width: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--hairline);
+  background: var(--paper);
+  box-shadow: 0 14px 28px -18px rgba(0, 52, 64, 0.35);
+}
+
+.cert-preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+

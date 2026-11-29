@@ -445,13 +445,66 @@ window.OH_RESPONSIVE_IMAGES = {"media/about-office-v3-1024.webp":{"src":"media/a
     const statusText = document.getElementById("kids-stars-status");
     const downloadStatus = document.getElementById("kids-download-status");
     const certBtn = document.getElementById("download-kid-cert");
+    const previewWrap = document.getElementById("kid-cert-preview-wrap");
+    const previewImg = document.getElementById("kid-cert-preview");
     const visited = new Set(stationBtns.filter((btn) => btn.classList.contains("is-visited")).map((btn) => btn.dataset.station));
     let downloading = false;
+    let certPreviewReady = false;
+
+    const renderCertificateCanvas = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 800;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      ctx.fillStyle = "#FFFDF7";
+      ctx.fillRect(0, 0, 1200, 800);
+      ctx.strokeStyle = "#004A59";
+      ctx.lineWidth = 18;
+      ctx.strokeRect(36, 36, 1128, 728);
+      ctx.strokeStyle = "#E0C86B";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(58, 58, 1084, 684);
+      ctx.fillStyle = "#004A59";
+      ctx.textAlign = "center";
+      ctx.font = "600 26px Georgia, serif";
+      ctx.fillText("OAK HILL FAMILY DENTISTRY · NEWNAN, GEORGIA", 600, 148);
+      ctx.font = "500 62px Georgia, serif";
+      ctx.fillText("Brave Smile Explorer Certificate", 600, 240, 1020);
+      ctx.fillStyle = "#7E7429";
+      ctx.font = "500 28px Georgia, serif";
+      ctx.fillText("Proudly presented to", 600, 326);
+      ctx.fillStyle = "#172B2E";
+      ctx.font = "600 64px Georgia, serif";
+      ctx.fillText("Brave Explorer", 600, 424);
+      ctx.fillStyle = "#004A59";
+      ctx.font = "600 34px Georgia, serif";
+      ctx.fillText("★   ★   ★   ★", 600, 510);
+      ctx.fillStyle = "#526163";
+      ctx.font = "500 26px Georgia, serif";
+      ctx.fillText("For curiosity and courage while exploring all four dental-visit stations.", 600, 586, 1020);
+      ctx.font = "600 22px Georgia, serif";
+      ctx.fillText("Website design preview · Sample keepsake", 600, 668);
+      return canvas;
+    };
+
     const syncStars = () => {
       stars.forEach((star, i) => star.classList.toggle("is-lit", i < visited.size));
+      if (visited.size >= 4 && previewWrap && previewImg) {
+        if (!certPreviewReady) {
+          const canvas = renderCertificateCanvas();
+          if (canvas) {
+            previewImg.src = canvas.toDataURL("image/png");
+            certPreviewReady = true;
+            previewWrap.hidden = false;
+          }
+        } else {
+          previewWrap.hidden = false;
+        }
+      }
       if (statusText) {
         statusText.textContent = visited.size >= 4
-          ? "You earned all four stars! Your sample certificate is ready."
+          ? "You earned all four stars! Preview and download your sample certificate below."
           : `${visited.size} of 4 friendly stations explored. Explore all four to earn a sample certificate.`;
       }
       if (certBtn) certBtn.disabled = visited.size < 4 || downloading;
@@ -482,39 +535,8 @@ window.OH_RESPONSIVE_IMAGES = {"media/about-office-v3-1024.webp":{"src":"media/a
       syncStars();
       if (downloadStatus) downloadStatus.textContent = "Preparing your sample certificate…";
       try {
-        const canvas = document.createElement("canvas");
-        canvas.width = 1200;
-        canvas.height = 800;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) throw new Error("Canvas unavailable");
-        ctx.fillStyle = "#FFFDF7";
-        ctx.fillRect(0, 0, 1200, 800);
-        ctx.strokeStyle = "#004A59";
-        ctx.lineWidth = 18;
-        ctx.strokeRect(36, 36, 1128, 728);
-        ctx.strokeStyle = "#E0C86B";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(58, 58, 1084, 684);
-        ctx.fillStyle = "#004A59";
-        ctx.textAlign = "center";
-        ctx.font = "600 26px Georgia, serif";
-        ctx.fillText("OAK HILL FAMILY DENTISTRY · NEWNAN, GEORGIA", 600, 148);
-        ctx.font = "500 62px Georgia, serif";
-        ctx.fillText("Brave Smile Explorer Certificate", 600, 240, 1020);
-        ctx.fillStyle = "#7E7429";
-        ctx.font = "500 28px Georgia, serif";
-        ctx.fillText("Proudly presented to", 600, 326);
-        ctx.fillStyle = "#172B2E";
-        ctx.font = "600 64px Georgia, serif";
-        ctx.fillText("Brave Explorer", 600, 424);
-        ctx.fillStyle = "#004A59";
-        ctx.font = "600 34px Georgia, serif";
-        ctx.fillText("★   ★   ★   ★", 600, 510);
-        ctx.fillStyle = "#526163";
-        ctx.font = "500 26px Georgia, serif";
-        ctx.fillText("For curiosity and courage while exploring all four dental-visit stations.", 600, 586, 1020);
-        ctx.font = "600 22px Georgia, serif";
-        ctx.fillText("Website design preview · Sample keepsake", 600, 668);
+        const canvas = renderCertificateCanvas();
+        if (!canvas) throw new Error("Canvas unavailable");
 
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
         if (!blob) throw new Error("PNG unavailable");
