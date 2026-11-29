@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Hours &amp; Family Appointment Request | Oak Hill Family Dentistry — Newnan, GA</title>
-  <meta name="description" content="Request an appointment Mon–Thu at Oak Hill Family Dentistry, 65 Oak Hill Blvd, Newnan, GA 30265. English &amp; Korean visits, emergency care, or call 770-251-8767.">
-  <meta property="og:title" content="Book an Appointment | Oak Hill Family Dentistry">
-  <meta property="og:description" content="Monday 9 AM–6 PM · Tue &amp; Wed 8 AM–5 PM · Thursday 7 AM–3 PM. Instant appointment request.">
+  <meta name="description" content="Find Oak Hill’s office hours, directions and appointment demonstration. Call 770-251-8767 to request a real visit or discuss urgent dental concerns.">
+  <meta property="og:title" content="Hours &amp; Visit Preview | Oak Hill Family Dentistry">
+  <meta property="og:description" content="Monday 9 AM–6 PM · Tue &amp; Wed 8 AM–5 PM · Thursday 7 AM–3 PM. Contact the practice for appointment availability.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="media/office-exterior.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -37,59 +38,100 @@
       <div class="header-utility">
         <span>65 Oak Hill Blvd, Newnan · Mon–Thu</span>
         <a href="tel:7702518767">770-251-8767</a>
-        <a href="new-patients.html#forms">Forms: EN &amp; 한국어</a>
-        <button class="pill-btn" type="button" data-open-booking style="min-height:36px;padding:0 16px;font-size:0.84rem;">( Book a Visit )</button>
+        <a href="new-patients.html#forms">Forms: EN &amp; <span lang="ko">한국어</span></a>
+        <button class="pill-btn" type="button" data-open-booking style="min-height:36px;padding:0 16px;font-size:0.84rem;" aria-controls="booking-demo">Preview a Visit</button>
       </div>
       <div class="header-main-row">
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="index.html">Home</a>
-          <a href="services.html">All 26 Services</a>
+          <a href="services.html">Dental Services</a>
           <a href="team.html">Team &amp; Office</a>
           <a href="new-patients.html">Insurance &amp; Plans</a>
-          <a href="book.html" aria-current="page">Hours &amp; Booking</a>
+          <a href="book.html" aria-current="page">Hours &amp; Visits</a>
         </nav>
-        <button class="mobile-menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <div class="header-mobile-actions">
+          <a class="header-mobile-call" href="tel:7702518767" aria-label="Call Oak Hill Family Dentistry">Call</a>
+          <button class="header-mobile-book" type="button" data-open-booking aria-label="Explore appointment request demo">Visit</button>
+        </div>
+        <button class="mobile-menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" aria-haspopup="dialog">☰</button>
       </div>
     </div>
   </header>
+  <aside class="booking-preview-notice" aria-label="Design preview">
+    <strong>Design preview</strong><span>Website concept, not a live booking site. <a href="https://www.oakhillfamilydmd.com/" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;color:inherit;">Official practice</a>
+  </span></aside>
 
-  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" hidden inert aria-hidden="true" tabindex="-1">
     <div class="mobile-drawer-top">
       <strong style="font-family:var(--font-serif);font-size:1.25rem;">Oak Hill Family Dentistry</strong>
       <button class="mobile-menu-btn" type="button" data-mobile-close aria-label="Close navigation menu" style="display:inline-flex;border-color:rgba(255,253,247,0.35);">×</button>
     </div>
     <nav class="mobile-drawer-nav" aria-label="Mobile links">
       <a href="index.html">Home</a>
-      <a href="services.html">All 26 Services</a>
+      <a href="services.html">Dental Services</a>
       <a href="team.html">Team &amp; Office</a>
       <a href="new-patients.html">Insurance &amp; Plans</a>
-      <a href="book.html">Hours &amp; Booking</a>
+      <a href="book.html">Hours &amp; Visits</a>
+      <a href="new-patients.html#forms">New patient forms · <span lang="ko">한국어</span></a>
     </nav>
+    <button class="pill-btn pill-btn--outline" type="button" data-open-concierge style="border-color:rgba(255,253,247,0.45);color:var(--paper);">Ask Oak Hill · <span lang="ko">한국어</span></button>
     <a class="pill-btn pill-btn--light" href="tel:7702518767">Call 770-251-8767</a>
   </div>
 
-  <main id="main">
-    <section class="subpage-hero">
+  <main id="main" tabindex="-1">
+    <section class="subpage-hero booking-page-hero">
       <div class="container">
         <span class="eyebrow eyebrow--light">65 Oak Hill Blvd, Newnan, GA 30265</span>
-        <h1>Book a <span class="serif-italic">Family Visit</span></h1>
-        <p>Mon–Thu hours tailored for school &amp; work schedules — request online anytime or call <a href="tel:7702518767" style="text-decoration:underline;color:var(--buttercream);">770-251-8767</a> for same-week emergency care.</p>
-      </div>
+        <h1>Plan Your <span class="serif-italic">Family Visit</span></h1>
+        <p>Explore a sample visit request. For real visits or urgent dental concerns, call <a href="tel:7702518767" style="text-decoration:underline;color:var(--buttercream);">770-251-8767</a> during office hours.</p>
+          <div class="subpage-action-row">
+            <a class="pill-btn pill-btn--light" href="#booking-demo">Preview a visit request</a>
+            <a class="subpage-text-action" href="tel:7702518767">Call the office <span aria-hidden="true">→</span></a>
+            <button class="subpage-text-action" type="button" data-open-concierge aria-controls="concierge-panel">Ask Oak Hill <span aria-hidden="true">→</span></button>
+          </div>
+</div>
     </section>
 
-    <section class="section-oatmeal">
+    <section class="section-oatmeal booking-page-section">
       <div class="container">
-        <div class="featured-2">
+        <div class="featured-2 booking-page-layout">
           <div class="story-card">
             <div>
-              <img src="media/office-exterior.jpg" alt="Oak Hill Family Dentistry red brick pavilion and convenient parking in Newnan" style="border-radius:12px;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px;">
+              <span class="eyebrow">Design preview</span>
+              <h2 style="margin-top:6px;"><span data-booking-text="inlineTitle">Preview an appointment request</span></h2>
+              <div id="booking-demo" class="booking-demo" tabindex="-1">
+    <form data-inline-booking method="dialog" autocomplete="off" aria-describedby="v3-inline-note" style="display:grid;gap:12px;margin-top:16px;">
+      <p class="booking-sample-note" id="v3-inline-note"><span data-booking-text="notice">Website design preview — nothing is sent or scheduled.</span> <a href="https://www.oakhillfamilydmd.com/book-an-appointment/" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;"><span data-booking-text="official">Official practice booking</span></a>.</p>
+      <label style="display:block;font-size:.86rem;font-weight:600;"><span data-booking-text="visit">Visit type</span><select class="field-input" name="visitType" style="margin-top:5px;"><option value="Family Cleaning &amp; Exam" data-booking-option="visitType">Cleaning &amp; exam</option><option value="Children&#x27;s Visit" data-booking-option="visitType">Children’s visit</option><option value="Emergency / Tooth Pain" data-booking-option="visitType">Urgent dental concern</option><option value="$49 Implant Consult" data-booking-option="visitType">$49 implant consultation</option><option value="$449 GLO Whitening" data-booking-option="visitType">$449 GLO whitening</option><option value="Clear Aligners / Braces" data-booking-option="visitType">Clear aligners / braces</option><option value="Restorative / Crown / Filling" data-booking-option="visitType">Restorative care</option><option value="Cosmetic / Veneers" data-booking-option="visitType">Cosmetic / veneers</option><option value="Sedation / Dental Anxiety" data-booking-option="visitType">Comfort &amp; sedation options</option><option value="Oak Hill Smiles Membership" data-booking-option="visitType">Oak Hill Smiles membership</option></select></label>
+      <div class="booking-urgent-note" data-booking-urgent hidden role="status"><strong><span data-booking-text="urgentTitle">Dental pain or an urgent concern?</span></strong>
+      <p><span data-booking-text="urgentBody">Call the practice to ask about availability during office hours instead of using this preview. For a life-threatening emergency, call 911.</span></p><a href="tel:7702518767" style="text-decoration:underline;color:inherit;"><span data-booking-text="call">Call Oak Hill</span> · 770-251-8767</a>
+    </div>
+      <label style="display:block;font-size:.86rem;font-weight:600;"><span data-booking-text="day">Preferred day</span><select class="field-input" name="preferredDay" style="margin-top:5px;"><option value="Monday (9 AM – 6 PM)" data-booking-option="preferredDay">Monday (9 AM – 6 PM)</option><option value="Tuesday (8 AM – 5 PM)" data-booking-option="preferredDay">Tuesday (8 AM – 5 PM)</option><option value="Wednesday (8 AM – 5 PM)" data-booking-option="preferredDay">Wednesday (8 AM – 5 PM)</option><option value="Thursday (7 AM – 3 PM)" data-booking-option="preferredDay">Thursday (7 AM – 3 PM)</option></select></label>
+      <label style="display:block;font-size:.86rem;font-weight:600;"><span data-booking-text="time">Preferred time</span><select class="field-input" name="preferredTime" style="margin-top:5px;"><option value="Any available time" data-booking-option="preferredTime">Any available time</option><option value="Morning" data-booking-option="preferredTime">Morning</option><option value="Afternoon" data-booking-option="preferredTime">Afternoon</option></select></label>
+      <label style="display:block;font-size:.86rem;font-weight:600;"><span data-booking-text="language">Preferred language / 언어</span><select class="field-input" name="language" style="margin-top:5px;"><option value="English" data-booking-option="language">English</option><option value="Korean (한국어)" data-booking-option="language" lang="ko">Korean (한국어)</option><option value="Either" data-booking-option="language">Either / both</option></select></label>
+      <p class="booking-sample-note"><span data-booking-text="sample">This demonstration uses fixed sample contact details. Please do not enter personal information.</span></p>
+      <label style="display:block;font-size:.86rem;font-weight:600;"><span data-booking-text="name">Sample name</span><input class="field-input" type="text" name="fullName" value="Sample Patient" readonly autocomplete="off" data-demo-contact style="margin-top:5px;"></label><label style="display:block;font-size:.86rem;font-weight:600;"><span data-booking-text="phone">Sample phone</span><input class="field-input" type="tel" name="phone" value="770-555-0100" readonly autocomplete="off" data-demo-contact style="margin-top:5px;"></label><label style="display:block;font-size:.86rem;font-weight:600;"><span data-booking-text="email">Sample email</span><input class="field-input" type="email" name="email" value="patient@example.com" readonly autocomplete="off" data-demo-contact style="margin-top:5px;"></label>
+      <div class="booking-sample-guard" data-sample-guard hidden role="alert">
+      <strong><span data-booking-text="guardTitle">Restore the sample contact details</span></strong><p><span data-booking-text="guardBody">This preview only accepts the fixed example contact details.</span></p>
+      <button class="pill-btn pill-btn--outline" type="button" data-restore-sample><span data-booking-text="restore">Restore sample details</span></button>
+    </div>
+      <button class="pill-btn" type="submit" disabled><span data-booking-text="preview">Preview request</span></button>
+    </form>
+    <div data-inline-confirm hidden style="display:none;margin-top:16px;padding:16px;border-radius:12px;background:var(--mint);color:var(--teal-deep);"></div>
+    </div>
+            </div>
+          </div>
+
+          <div class="story-card">
+            <div>
+              <img src="media/office-exterior-v3-669.webp" alt="Oak Hill Family Dentistry red brick pavilion and convenient parking in Newnan" style="border-radius:12px;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px;" width="669" height="672" decoding="async" loading="lazy" srcset="media/office-exterior-v3-480.webp 480w, media/office-exterior-v3-669.webp 669w" sizes="(max-width: 680px) 94vw, (max-width: 1000px) 52vw, 620px">
               <h2>Mon – Thu Office Hours</h2>
               <p style="line-height:1.85;margin-top:10px;color:var(--muted);">
                 Monday: <strong>9:00 AM – 6:00 PM</strong><br>
                 Tuesday: <strong>8:00 AM – 5:00 PM</strong><br>
                 Wednesday: <strong>8:00 AM – 5:00 PM</strong><br>
                 Thursday: <strong>7:00 AM – 3:00 PM</strong><br>
-                Friday – Sunday: Closed · Closed Dec 24 – Jan 4
+                Friday – Sunday: Closed<br><a href="https://www.oakhillfamilydmd.com/check-our-holidays/" target="_blank" rel="noopener" style="text-decoration:underline;color:inherit;">Check the practice’s holiday schedule</a>
               </p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
@@ -97,53 +139,23 @@
               <a class="pill-btn pill-btn--outline" href="tel:7702518767">770-251-8767</a>
             </div>
           </div>
-
-          <div class="story-card">
-            <div>
-              <span class="eyebrow">Direct Front-Desk Request</span>
-              <h2 style="margin-top:6px;">Request Your Appointment</h2>
-              <form data-inline-booking style="display:grid;gap:12px;margin-top:16px;">
-                <label style="display:block;font-size:0.86rem;font-weight:600;">Full Name *<input class="field-input" type="text" name="fullName" required placeholder="Parent or patient name" style="margin-top:4px;"></label>
-                <label style="display:block;font-size:0.86rem;font-weight:600;">Phone *<input class="field-input" type="tel" name="phone" required placeholder="(770) 555-0199" style="margin-top:4px;"></label>
-                <label style="display:block;font-size:0.86rem;font-weight:600;">Email (Optional)<input class="field-input" type="email" name="email" placeholder="family@example.com" style="margin-top:4px;"></label>
-                <label style="display:block;font-size:0.86rem;font-weight:600;">Service
-                  <select class="field-input" name="visitType" style="margin-top:4px;">
-                    <option value="Family Cleaning & Exam">Family Cleaning &amp; Exam</option>
-                    <option value="Children's Pediatric Visit">Children's First Visit</option>
-                    <option value="$49 3D Implant Consult">$49 3D Implant Consult</option>
-                    <option value="Clear Aligners / Braces">SureSmile / Clear Aligners</option>
-                    <option value="$449 GLO Whitening">$449 GLO Whitening</option>
-                    <option value="Emergency / Tooth Pain">Emergency / Toothache</option>
-                  </select>
-                </label>
-                <label style="display:block;font-size:0.86rem;font-weight:600;">Preferred Day
-                  <select class="field-input" name="preferredDay" style="margin-top:4px;">
-                    <option>Monday (9 AM – 6 PM)</option>
-                    <option>Tuesday (8 AM – 5 PM)</option>
-                    <option>Wednesday (8 AM – 5 PM)</option>
-                    <option>Thursday (7 AM – 3 PM)</option>
-                  </select>
-                </label>
-                <label style="display:block;font-size:0.86rem;font-weight:600;">Preferred Language
-                  <select class="field-input" name="language" style="margin-top:4px;">
-                    <option value="English">English</option>
-                    <option value="Korean (한국어)">Korean (한국어)</option>
-                  </select>
-                </label>
-                <button class="pill-btn" type="submit">( Submit Family Request )</button>
-              </form>
-              <div data-inline-confirm style="display:none;margin-top:16px;padding:16px;border-radius:12px;background:var(--mint);color:var(--teal-deep);"></div>
-            </div>
-          </div>
         </div>
       </div>
+    </section>
+    <section class="section-paper" aria-label="Urgent dental concerns" style="padding-block:clamp(24px,4vw,48px);">
+      <div class="container"><div class="story-card">
+        <div><span class="eyebrow">Urgent Dental Concerns</span><h2>Need help with dental pain or an injury?</h2>
+          <p style="margin-top:8px;color:var(--muted);">Call Oak Hill at <a href="tel:7702518767" style="text-decoration:underline;">770-251-8767</a> during office hours. Same-day evaluation may be available depending on the condition and schedule. Do not rely on this concept site for urgent care. Difficulty breathing or swallowing, uncontrolled bleeding, a major facial injury or another life-threatening emergency requires immediate emergency medical care (call 911).</p>
+        </div>
+        <a class="story-link" href="https://www.oakhillfamilydmd.com/service/emergency-dentistry/" target="_blank" rel="noopener">Practice emergency care information →</a>
+      </div></div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
-        <span>© 2026 Oak Hill Family Dentistry · 65 Oak Hill Blvd, Newnan, GA 30265</span>
+        <span>© 2026 Oak Hill Family Dentistry · Website concept preview · 65 Oak Hill Blvd, Newnan, GA 30265</span>
         <a href="tel:7702518767" style="font-weight:600;color:var(--teal);">770-251-8767</a>
       </div>
     </div>

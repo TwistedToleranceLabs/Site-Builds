@@ -1,6 +1,6 @@
 /* ==========================================================================
    Oak Hill Family Dentistry — Concept v3 (Nova Flow × Ivy Kids Warmth)
-   Editorial Display: Fraunces | Clean Geometric UI: Plus Jakarta Sans
+   Editorial Display: Newsreader | Clean Geometric UI: Plus Jakarta Sans
    Zero WebGL | Zero Monospace | Oak Hill Teal + Warm Storybook Craft
    ========================================================================== */
 
@@ -34,7 +34,7 @@
   --blush: #fbe2da;
   --coral: #b85645;
 
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   --radius-sheet: 28px;
@@ -98,7 +98,7 @@ h4 {
   letter-spacing: -0.025em;
   line-height: 1.14;
   color: var(--ink);
-  font-variation-settings: "opsz" 48, "SOFT" 65;
+  font-optical-sizing: auto;
 }
 
 .serif-italic {
@@ -1884,3 +1884,501 @@ h4 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Client-presentation polish — retain the warm Oak Hill V3 storybook identity. */
+:root {
+  /* Slightly deeper accents improve legibility on oatmeal, buttercream and sky. */
+  --olive-gold: #6b5f1f;
+  --coral: #9d4538;
+  --focus-dark: #004a59;
+  --focus-light: #fce8b6;
+}
+html { scroll-padding-top: 138px; }
+:focus-visible {
+  outline: 3px solid var(--focus-dark);
+  outline-offset: 3px;
+}
+.subpage-hero :focus-visible, .section-teal :focus-visible,
+.section-teal-dark :focus-visible, .cta-band :focus-visible,
+.arch-stage-box :focus-visible, .modal-backdrop :focus-visible,
+.mobile-drawer :focus-visible, .concierge-head :focus-visible {
+  outline-color: var(--focus-light);
+}
+[hidden] { display: none !important; }
+[inert] { pointer-events: none; }
+button:disabled { cursor: not-allowed; }
+.pill-btn:disabled {
+  background: var(--sage);
+  color: var(--muted);
+  border-color: var(--hairline);
+  box-shadow: none;
+  transform: none;
+}
+.pill-btn { min-height: 44px !important; max-width: 100%; }
+.nav-links a, .header-utility a { min-height: 44px; display: inline-flex; align-items: center; }
+.nav-links { gap: clamp(12px,1.4vw,20px); }
+.header-shell { gap: 0 22px; }
+.header-utility { gap: 12px; }
+.header-utility .pill-btn { padding-inline: 16px; }
+.header-mobile-actions { display: none; }
+.booking-preview-notice {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 2px;
+  margin: 0;
+  padding: 8px 14px;
+  background: var(--oatmeal);
+  color: var(--teal-deep);
+  border-bottom: 1px solid var(--hairline);
+  text-align: center;
+  font-size: .79rem;
+  line-height: 1.5;
+}
+.booking-preview-notice strong {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 700;
+}
+.booking-preview-notice a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--teal-deep);
+}
+
+/* Four patient routes in a tactile paper-and-pastel band; not a second hero. */
+.patient-journey-strip {
+  background: var(--oatmeal);
+  border-block: 1px solid var(--hairline);
+  padding-block: 15px;
+  margin-bottom: 20px;
+}
+.patient-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+.journey-card {
+  min-width: 0;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 12px 15px;
+  color: var(--teal-deep);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.journey-card--sky { background: var(--sky); border-color: var(--sky-border); }
+.journey-card--butter { background: var(--buttercream-soft); }
+.journey-card--mint { background: var(--mint); }
+.journey-kicker { font-size: .79rem; font-weight: 600; color: var(--muted); line-height: 1.35; }
+.journey-card strong { font-size: .91rem; font-weight: 700; line-height: 1.4; }
+.journey-card:hover { border-color: var(--teal); box-shadow: 0 8px 24px -18px rgba(0,52,64,.45); }
+
+/* Bespoke dark split heroes: real clinic imagery and warm rounded photo cards. */
+.subpage-hero--photo { text-align: left; padding: clamp(40px,5.5vw,72px) 0; }
+.subpage-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+  gap: clamp(24px,4.5vw,64px);
+  align-items: center;
+}
+.subpage-hero-copy { min-width: 0; }
+.subpage-hero--photo h1 {
+  font-size: clamp(2.65rem,4.25vw,4.1rem);
+  line-height: 1.1;
+  max-width: 16ch;
+}
+.subpage-hero--photo p {
+  margin: 16px 0 23px;
+  max-width: 58ch;
+  font-size: 1.04rem;
+}
+.subpage-hero-photo {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid rgba(255,253,247,.25);
+  padding: 7px;
+  border-radius: 24px;
+  background: rgba(255,253,247,.09);
+}
+.hero-photo-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--teal);
+}
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.subpage-hero-photo--team .hero-photo-frame img { object-position: center 40%; }
+.subpage-hero-photo figcaption {
+  color: var(--paper);
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 9px 10px 4px;
+}
+.subpage-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 14px;
+  margin-top: 16px;
+}
+.subpage-hero:not(.subpage-hero--photo) .subpage-action-row { justify-content: center; }
+.subpage-text-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--paper);
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+}
+.subpage-text-action:hover { color: var(--buttercream); }
+.booking-page-hero { padding: clamp(34px,4.6vw,56px) 0; }
+.booking-page-hero p { margin-bottom: 14px; }
+.booking-page-section { padding-block: clamp(28px,4.5vw,64px); }
+.booking-page-layout { align-items: start; }
+.booking-page-layout .story-card:hover { transform: none; border-color: var(--hairline); box-shadow: none; }
+
+/* Give visual dots a true 44px keyboard/touch target without enlarging the motif. */
+.carousel-dots { margin-top: 4px; gap: 0; }
+.carousel-dot, .carousel-dot.is-active {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: transparent;
+  color: var(--muted);
+}
+.carousel-dot::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hairline);
+  border: 1px solid var(--muted);
+  transition: width .22s ease, background .22s ease;
+}
+.carousel-dot.is-active::before {
+  width: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.sky-circle-btn { min-width: 44px; min-height: 44px; }
+.story-link { min-height: 44px; }
+.story-card:has(.peeking-mascot--bottom) .story-link { max-width: calc(100% - 54px); }
+.stage-trigger:focus-visible { outline-offset: -4px; }
+.station-btn { min-height: 44px; }
+.ba-range, #v3-aligner-range { min-height: 44px; }
+.ba-divider { left: 0; width: 100%; background: transparent; }
+.ba-divider::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--pos);
+  transform: translateX(-50%);
+  width: 2px;
+  background: var(--paper);
+}
+.ba-handle {
+  width: 44px; height: 44px;
+  left: clamp(22px,var(--pos),calc(100% - 22px));
+}
+.tier-btn { min-height: 44px; }
+.tier-btn.is-active span { color: var(--paper) !important; }
+.stepper-btn { width: 44px; height: 44px; flex: none; }
+.stepper-controls { gap: 8px; }
+.carrier-chips {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 8px;
+  align-content: flex-start;
+  scrollbar-gutter: stable;
+}
+.carrier-chips:focus-visible { outline-offset: 3px; }
+.butter-card-top { flex-wrap: wrap; }
+.sticker-tag { max-width: 100%; white-space: normal; }
+[data-ins-status] { min-height: 1.4em; }
+.footer-link-cols, .footer-community { overflow-wrap: anywhere; }
+
+/* Booking & concierge share the same readable treatment in light/dark surfaces. */
+.modal-close { flex: 0 0 44px; }
+.modal-dialog { max-height: 92vh; max-height: min(92dvh,92vh); }
+.modal-dialog .modal-inputs-2 > * { min-width: 0; }
+.visit-pick-card { min-height: 54px; }
+.visit-pick-card:has(input:focus-visible) {
+  outline: 3px solid var(--focus-light);
+  outline-offset: 3px;
+}
+.booking-sample-note, .booking-urgent-note, .booking-sample-guard, .booking-receipt {
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+}
+.booking-sample-note, .booking-urgent-note, .booking-sample-guard {
+  border: 1px solid var(--hairline);
+  padding: 11px 13px;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  font-size: .88rem;
+}
+.modal-dialog :is(.booking-sample-note,.booking-urgent-note,.booking-sample-guard) {
+  border-color: rgba(255,253,247,.26);
+  background: rgba(255,253,247,.09);
+  color: var(--paper);
+}
+.booking-sample-note a, .booking-urgent-note a, .booking-sample-guard a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.booking-receipt a, .booking-receipt button { min-height: 44px; white-space: normal; max-width: 100%; text-align: center; }
+.concierge-fab.is-hidden { visibility: hidden; }
+.concierge-panel { max-height: min(82dvh,680px); }
+.concierge-panel:not(.is-open) { pointer-events: none; }
+.concierge-head, .concierge-tools, .concierge-chips, .concierge-form { flex-shrink: 0; }
+.concierge-head { gap: 10px; }
+#concierge-close { min-width: 44px; min-height: 44px; flex: 0 0 44px; }
+.concierge-lang-btn, .concierge-chip, .concierge-form input { min-height: 44px; }
+.concierge-log { min-height: 84px; flex: 1 1 auto; scrollbar-gutter: stable; }
+.concierge-msg { max-width: 98%; overflow-wrap: anywhere; }
+.concierge-form .pill-btn { min-height: 44px !important; }
+.mobile-drawer:not(.is-open) { visibility: hidden; pointer-events: none; }
+.mobile-drawer {
+  width: 100%;
+  height: 100dvh;
+  padding: max(18px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+}
+.mobile-drawer-nav a { min-height: 44px; display: flex; align-items: center; }
+.mobile-drawer .pill-btn { white-space: normal; text-align: center; }
+
+@media (max-width: 1080px) {
+  html { scroll-padding-top: 110px; }
+  .header-shell {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 0 12px;
+  }
+  .header-main-row { gap: 7px; }
+  .header-mobile-actions { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .header-mobile-call, .header-mobile-book {
+    min-height: 44px !important; min-width: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    border: 1px solid var(--teal);
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .header-mobile-call { color: var(--teal-deep); background: var(--paper); }
+  .header-mobile-book { color: var(--paper); background: var(--teal); }
+  .header-main-row .header-mobile-actions .pill-btn { display: inline-flex; }
+  .patient-journey-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .subpage-visual-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .subpage-hero--photo { padding-block: 34px 40px; }
+  .subpage-hero--photo h1 { max-width: none; font-size: clamp(2.16rem,6.8vw,3rem); }
+  .subpage-hero--photo p { margin-block: 14px 18px; font-size: 1rem; }
+  .hero-photo-frame { aspect-ratio: 16 / 9; }
+  .subpage-hero-photo { max-width: 680px; }
+  .subpage-hero-photo figcaption { padding-block: 6px 2px; }
+}
+@media (max-width: 680px) {
+  html { scroll-padding-top: 106px; }
+  .header-shell { width: calc(100% - 22px); gap: 0 6px; }
+  .crest-brand { min-width: 0; gap: 7px; padding: 7px 0; }
+  .crest-badge { width: 39px; height: 39px; }
+  .crest-badge img { width: 29px; height: 29px; }
+  .crest-wordmark { min-width: 0; }
+  .crest-wordmark strong { white-space: normal; font-size: .94rem; line-height: 1.18; }
+  .crest-wordmark span { letter-spacing: .035em; font-size: .64rem; }
+  .header-main-row, .header-mobile-actions { gap: 5px; }
+  .header-mobile-call, .header-mobile-book { padding-inline: 9px; font-size: .78rem; }
+  .header-main-row .header-mobile-actions .pill-btn { display: inline-flex; }
+  .booking-preview-notice { font-size: .75rem; padding: 7px 10px; column-gap: 5px; }
+  .booking-preview-notice strong { font-size: .67rem; }
+  .hero-band { padding-block: 34px 38px; }
+  .hero-copy h1 { font-size: clamp(2.3rem,8.7vw,3.1rem); }
+  .hero-lead { margin-block: 14px 20px; font-size: 1.13rem; }
+  .hero-actions { gap: 9px; }
+  .hero-trust-strip { gap: 6px 11px; font-size: .8rem; }
+  .hero-carousel-wrap { display: grid; grid-template-columns: minmax(0,1fr); margin-top: 26px; }
+  .hero-carousel-frame { grid-area: 1/1; width: 100%; aspect-ratio: 4 / 3; border-radius: 17px; }
+  .hero-carousel-wrap > .sky-circle-btn {
+    position: absolute; top: 36%; z-index: 5;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px -8px rgba(0,52,64,.6);
+  }
+  .hero-carousel-wrap > .sky-circle-btn:hover { transform: translateY(-50%) scale(1.04); }
+  .hero-carousel-wrap > [data-hero-prev] { left: 8px; }
+  .hero-carousel-wrap > [data-hero-next] { right: 8px; }
+  .hero-slide-caption {
+    display: block; inset: auto 7px 7px; max-width: none;
+    border-radius: 10px; padding: 7px 9px;
+    background: rgba(255,253,247,.98);
+  }
+  .hero-slide-caption strong { font-size: .83rem; line-height: 1.24; }
+  .hero-slide-caption span { font-size: .74rem; line-height: 1.32; }
+  .patient-journey-strip { padding-block: 11px; margin-bottom: 14px; }
+  .patient-journey-grid { gap: 8px; width: calc(100% - 24px); }
+  .journey-card { padding: 10px; min-height: 82px; }
+  .journey-kicker { font-size: .72rem; }
+  .journey-card strong { font-size: .81rem; }
+  .pill-btn, .studio-tab-btn, .ba-case-btn, .stage-trigger {
+    white-space: normal; max-width: 100%; overflow-wrap: anywhere; text-align: center;
+  }
+  .pill-btn { padding-block: 7px; padding-inline: 17px; }
+  .header-mobile-actions .pill-btn { padding-block: 4px; padding-inline: 9px; white-space: nowrap; }
+  .stage-trigger { text-align: left; padding: 17px 16px; }
+  .stage-panel { padding-inline: 16px; }
+  .stage-trigger h3 { font-size: 1.26rem; }
+  .story-card { padding: 22px; }
+  .story-photo-card { min-height: 224px; }
+  .peeking-mascot--top { width: 60px; }
+  .peeking-mascot--bottom { width: 64px; }
+  .story-card:has(.peeking-mascot--bottom) .story-link { max-width: calc(100% - 46px); }
+  .studio-shell { padding: 16px; }
+  .storybook-room-card, .kids-cert-card { padding: 17px; }
+  .trust-stat-card { padding: 20px; }
+  .stepper { flex-wrap: wrap; gap: 8px; }
+  .stepper-controls { flex-wrap: wrap; }
+  .butter-card { padding: 20px; }
+  .field-input, .dark-field, .concierge-form input { font-size: 16px; }
+  .modal-dialog { border-radius: 18px; padding: 18px 16px; }
+  .modal-backdrop { padding: 12px; }
+  .booking-page-hero { padding-block: 30px; }
+  .booking-page-section { padding-block: 26px 38px; }
+  .booking-page-layout .story-card { padding: 20px; }
+  .concierge-panel {
+    right: 10px; left: 10px; bottom: max(12px,env(safe-area-inset-bottom));
+    width: auto; max-width: none; max-height: min(84dvh,660px);
+  }
+  .concierge-log { padding: 10px; }
+  .concierge-form { padding-inline: 10px; }
+  .concierge-fab { display: none; } /* drawer and visible hero/quick links remain available on mobile */
+  .mobile-drawer-nav { gap: 4px; margin-block: 16px; }
+  .mobile-drawer-nav a { font-size: clamp(1.35rem,5vw,1.75rem); }
+}
+@media (max-width: 420px) {
+  .crest-wordmark span { display: none; }
+  .header-main-row, .header-mobile-actions { gap: 4px; }
+  .header-mobile-call, .header-mobile-book, .header-mobile-actions .pill-btn {
+    padding-inline: 6px; font-size: .74rem; min-width: 44px;
+  }
+  .crest-badge { width: 34px; height: 34px; }
+  .crest-badge img { width: 25px; height: 25px; }
+  .crest-brand { gap: 5px; }
+  .crest-wordmark strong { font-size: .84rem; }
+}
+@media (max-width: 350px) {
+  .header-shell { width: calc(100% - 16px); }
+  .crest-wordmark strong { font-size: .78rem; }
+  .crest-badge { width: 31px; height: 31px; }
+  .crest-badge img { width: 23px; height: 23px; }
+  .story-card { padding: 18px; }
+  .journey-card { padding-inline: 8px; }
+  .hero-slide-caption span { font-size: .71rem; }
+}
+/* Keep mobile CTA geometry stable while the self-hosted typefaces load. */
+@media (max-width: 680px) {
+  .subpage-action-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; align-items:center; justify-items:stretch; }
+  .subpage-action-row > .pill-btn { grid-column:1/-1; width:100%; justify-content:center; }
+  .subpage-action-row > .subpage-text-action { width:100%; justify-content:center; text-align:center; white-space:normal; }
+  .booking-page-hero h1 { font-size:clamp(1.62rem,7.5vw,2rem); white-space:nowrap; }
+  .booking-page-hero p { min-height:5.1em; line-height:1.7; max-width:none; }
+}
+
+/* Final creative-direction polish: above-the-fold framing, grid symmetry & mobile ergonomics. */
+html { scroll-padding-top: 108px; }
+.crest-brand { padding: 6px 0; }
+.crest-badge { width: 46px; height: 46px; }
+.crest-badge img { width: 32px; height: 32px; }
+.header-utility { padding: 2px 0; }
+.header-main-row { padding: 2px 0; }
+.nav-links { gap: clamp(10px, 1.15vw, 17px); }
+.nav-links a { font-size: 0.9rem; }
+.booking-preview-notice { padding: 5px 14px; }
+.booking-preview-notice strong::after { content: "·"; margin-left: 8px; font-weight: 400; }
+
+.hero-band { padding: clamp(18px, 2.2vw, 30px) 0 clamp(34px, 4vw, 52px); }
+.hero-copy h1 { margin-top: 8px; font-size: clamp(2.3rem, 4.3vw, 3.9rem); }
+.hero-lead { margin: 10px auto 16px; font-size: clamp(1.05rem, 1.5vw, 1.24rem); }
+.hero-trust-strip { margin-top: 12px; }
+.hero-carousel-wrap { margin-top: clamp(16px, 2.1vw, 24px); }
+.hero-carousel-frame { aspect-ratio: 16 / 7.8; }
+.hero-slide img { object-position: center 22%; }
+
+.stages-grid { align-items: start; }
+.tier-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tour-card img { height: auto; }
+.tour-portrait-hygienist { object-position: 35% 16%; }
+.tour-portrait-pediatric { object-position: 26% 18%; }
+.tour-portrait-concierge { object-position: 54% 26%; }
+.footer { padding-bottom: 40px; }
+
+@media (max-width: 1080px) {
+  .tier-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .booking-preview-notice strong::after { content: none; }
+  .hero-band { padding-block: 24px 30px; }
+  .hero-carousel-wrap {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-rows: auto auto;
+    gap: 10px 8px;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .hero-carousel-frame {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-carousel-wrap > .sky-circle-btn {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    grid-row: 2;
+    width: 44px;
+    height: 44px;
+  }
+  .hero-carousel-wrap > .sky-circle-btn:hover { transform: scale(1.04); }
+  .hero-carousel-wrap > [data-hero-prev] { grid-column: 1; justify-self: start; }
+  .hero-carousel-wrap > [data-hero-next] { grid-column: 3; justify-self: end; }
+  .tier-row { grid-template-columns: 1fr; }
+  .section-paper, .section-oatmeal, .section-teal, .section-teal-dark, .sheet-overlap { padding-block: 44px; }
+  .section-head-center { margin-bottom: 24px; }
+}
+

@@ -1,0 +1,232 @@
+{
+  "browser": {
+    "counts": {
+      "layouts": 55,
+      "flows": 68,
+      "accessibility": 20,
+      "performance": 0
+    },
+    "failures": {
+      "layouts": 0,
+      "flows": 0,
+      "performance": 0,
+      "accessibility": 0,
+      "engines": 0
+    },
+    "engines": {
+      "chrome": {
+        "version": "158.0.8127.37",
+        "status": "tested"
+      },
+      "edge": {
+        "version": "158.0.4370.45",
+        "status": "tested"
+      },
+      "firefox": {
+        "version": "142.0.1",
+        "status": "tested"
+      },
+      "webkit": {
+        "version": "26.0",
+        "status": "tested"
+      }
+    }
+  },
+  "performance": [
+    {
+      "file": "index.html",
+      "median": {
+        "load_ms": 2102,
+        "dom_ms": 1962,
+        "lcp_ms": 1228,
+        "cls": 0.002337073793548335,
+        "resource_bytes": 308184,
+        "decoded_bytes": 308184,
+        "transfer_bytes": 311184,
+        "image_bytes": 29244,
+        "requests": 10
+      },
+      "pass": true
+    },
+    {
+      "file": "services.html",
+      "median": {
+        "load_ms": 2002,
+        "dom_ms": 1242,
+        "lcp_ms": 1260,
+        "cls": 0.015953672134727852,
+        "resource_bytes": 297472,
+        "decoded_bytes": 297472,
+        "transfer_bytes": 300472,
+        "image_bytes": 18532,
+        "requests": 10
+      },
+      "pass": true
+    },
+    {
+      "file": "team.html",
+      "median": {
+        "load_ms": 2200,
+        "dom_ms": 1288,
+        "lcp_ms": 1300,
+        "cls": 0.0004071410371520784,
+        "resource_bytes": 333772,
+        "decoded_bytes": 333772,
+        "transfer_bytes": 337372,
+        "image_bytes": 54832,
+        "requests": 12
+      },
+      "pass": true
+    },
+    {
+      "file": "new-patients.html",
+      "median": {
+        "load_ms": 2044,
+        "dom_ms": 1313,
+        "lcp_ms": 1320,
+        "cls": 0.0004209770114942528,
+        "resource_bytes": 305966,
+        "decoded_bytes": 305966,
+        "transfer_bytes": 308966,
+        "image_bytes": 27026,
+        "requests": 10
+      },
+      "pass": true
+    },
+    {
+      "file": "book.html",
+      "median": {
+        "load_ms": 2147,
+        "dom_ms": 1173,
+        "lcp_ms": 1200,
+        "cls": 0.004206323381017092,
+        "resource_bytes": 325726,
+        "decoded_bytes": 325726,
+        "transfer_bytes": 328726,
+        "image_bytes": 46786,
+        "requests": 10
+      },
+      "pass": true
+    }
+  ],
+  "bilingual_intent_cases": 53,
+  "preview_only": true,
+  "public": {
+    "url": "https://d2ktbsptq6xkwr.cloudfront.net/",
+    "deploy_commit": "d31bbf6008d883baf92712a65a32fc627226f9e6",
+    "verified_objects": 76,
+    "all_object_checksums_match": true,
+    "other_refs_unchanged": true,
+    "lifecycle_preserved": true,
+    "browser": {
+      "counts": {
+        "layouts": 55,
+        "flows": 68,
+        "accessibility": 20,
+        "performance": 0
+      },
+      "failures": {
+        "layouts": 0,
+        "flows": 0,
+        "performance": 0,
+        "accessibility": 0,
+        "engines": 0
+      },
+      "engines": {
+        "chrome": {
+          "version": "158.0.8127.37",
+          "status": "tested"
+        },
+        "edge": {
+          "version": "158.0.4370.45",
+          "status": "tested"
+        },
+        "firefox": {
+          "version": "142.0.1",
+          "status": "tested"
+        },
+        "webkit": {
+          "version": "26.0",
+          "status": "tested"
+        }
+      }
+    },
+    "performance": [
+      {
+        "file": "index.html",
+        "median": {
+          "load_ms": 1500,
+          "dom_ms": 852,
+          "lcp_ms": 912,
+          "cls": 0.002337073793548335,
+          "resource_bytes": 203254,
+          "decoded_bytes": 308172,
+          "transfer_bytes": 206254,
+          "image_bytes": 29238,
+          "requests": 10
+        },
+        "pass": true
+      },
+      {
+        "file": "services.html",
+        "median": {
+          "load_ms": 1508,
+          "dom_ms": 725,
+          "lcp_ms": 768,
+          "cls": 0.015953672134727852,
+          "resource_bytes": 192542,
+          "decoded_bytes": 297460,
+          "transfer_bytes": 195542,
+          "image_bytes": 18526,
+          "requests": 10
+        },
+        "pass": true
+      },
+      {
+        "file": "team.html",
+        "median": {
+          "load_ms": 1647,
+          "dom_ms": 726,
+          "lcp_ms": 776,
+          "cls": 0.0004071410371520784,
+          "resource_bytes": 228842,
+          "decoded_bytes": 333760,
+          "transfer_bytes": 232442,
+          "image_bytes": 54826,
+          "requests": 12
+        },
+        "pass": true
+      },
+      {
+        "file": "new-patients.html",
+        "median": {
+          "load_ms": 1508,
+          "dom_ms": 793,
+          "lcp_ms": 820,
+          "cls": 0.0004209770114942528,
+          "resource_bytes": 201036,
+          "decoded_bytes": 305954,
+          "transfer_bytes": 204036,
+          "image_bytes": 27020,
+          "requests": 10
+        },
+        "pass": true
+      },
+      {
+        "file": "book.html",
+        "median": {
+          "load_ms": 1696,
+          "dom_ms": 717,
+          "lcp_ms": 728,
+          "cls": 0.004206323381017092,
+          "resource_bytes": 220796,
+          "decoded_bytes": 325714,
+          "transfer_bytes": 223796,
+          "image_bytes": 46780,
+          "requests": 10
+        },
+        "pass": true
+      }
+    ]
+  }
+}
