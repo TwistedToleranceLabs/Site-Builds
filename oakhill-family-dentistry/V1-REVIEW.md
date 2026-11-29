@@ -29,3 +29,14 @@ Scope: V1 patient experience and public frontend only; V2/V3 and the shared API 
 - Live Chromium regression: 20/20 viewport checks, 9/9 functional scenarios; no broken images, horizontal overflow or severe browser console errors in the tested layouts.
 - Candidate handler: 6/6 local unit tests; not deployed. Live booking demonstration used no personal data and created no remote booking.
 - No production sign-off. See approval gates above.
+
+## Client presentation refinement (follow-up)
+
+The practice is the intended reviewer, not a real booking recipient. The restrained preview notice remains so the concept is not mistaken for a live practice site.
+
+- Pre-filled sample contact details; clear visit, day, time and language preferences; a call-first message when urgent care is selected.
+- Branded receipt with visit summary, stable local DEMO reference for identical preferences, editable request, and official scheduling link.
+- Appointment card first on the booking page, including narrow screens; visual polish to interior hero photography, mobile brand lockup, and Korean navigation consistency.
+- No microphone capture, no live patient intake, no legacy API usage; all preview input is local. The current official site remains available as the actual care destination.
+- All three linked practice forms returned HTTP 200 with PDF content type. Official homepage/booking URLs were confirmed via indexed public practice pages; direct automated requests encountered 403, so browser access to those external pages may depend on the practice site's protections.
+- Regression runner committed under tests/client_presentation_audit.py. Release and live verification recorded below on completion.

@@ -191,7 +191,8 @@
         if(requested) requested.checked=true;
         const lang=modal.querySelector('select[name="language"]'); if(lang && languagePreset) lang.value=languagePreset;
         setOpen(modal,true);
-        (modal.querySelector('[data-demo-fill]') || focusables(modal)[0])?.focus();
+        modal.querySelector('[data-booking-form]')?.dispatchEvent(new Event('oak:booking-open'));
+        (modal.querySelector('input[name="visitType"]:checked') || focusables(modal)[0])?.focus();
       };
       function closeModal() {
         if(!isOpen(modal)) return;

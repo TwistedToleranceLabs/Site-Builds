@@ -9,29 +9,14 @@
   <meta property="og:title" content="New Patient Guide &amp; Insurance | Oak Hill Family Dentistry">
   <meta property="og:description" content="Prepare for a first visit: patient forms in English and Korean, insurance information, payment options and Oak Hill Smiles membership.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="media/office-interior.webp">
+  <meta property="og:image" content="https://d3i4ib07ulepol.cloudfront.net/media/office-interior.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Dentist",
-    "name": "Oak Hill Family Dentistry",
-    "telephone": "+1-770-251-8767",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "65 Oak Hill Blvd",
-      "addressLocality": "Newnan",
-      "addressRegion": "GA",
-      "postalCode": "30265",
-      "addressCountry": "US"
-    }
-  }
-  </script>
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Oak Hill Family Dentistry","url":"https://www.oakhillfamilydmd.com/","telephone":"+1-770-251-8767","address":{"@type":"PostalAddress","streetAddress":"65 Oak Hill Blvd","addressLocality":"Newnan","addressRegion":"GA","postalCode":"30265","addressCountry":"US"},"openingHours":["Mo 09:00-18:00","Tu-We 08:00-17:00","Th 07:00-15:00"]}</script>
 </head>
 <body>
@@ -60,6 +45,7 @@
         <a class="nav-link is-current" href="new-patients.html" aria-current="page">New Patients</a>
         <a class="nav-link" href="index.html#technology">Technology</a>
         <a class="nav-link" href="book.html">Book Visit</a>
+        <a class="nav-link nav-link--ko" href="index.html#korean-care" lang="ko">한국어</a>
       </nav>
       <div class="header-actions">
         <button class="btn btn--primary btn--sm" type="button" data-open-booking>Request Visit</button>
@@ -67,7 +53,7 @@
       </div>
     </div>
   </header>
-<div class="preview-note"><span class="preview-note-label">Website concept</span><span>This is a demonstration. For actual dental care, <a href="https://www.oakhillfamilydmd.com/book-an-appointment/" target="_blank" rel="noopener">visit the practice’s current booking page</a> or <a href="tel:7702518767">call 770-251-8767</a>.</span></div>
+<div class="preview-note"><span class="preview-note-label">Design preview</span><span>Exploring a new website experience. For actual appointments, <a href="https://www.oakhillfamilydmd.com/book-an-appointment/" target="_blank" rel="noopener">visit the current practice site</a> or <a href="tel:7702518767">call the office</a>.</span></div>
 
   <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile menu" aria-hidden="true" inert>
     <div class="mobile-nav-panel">
@@ -81,15 +67,16 @@
         <a href="team.html">Meet Our Team &amp; Office <span>→</span></a>
         <a href="new-patients.html">New Patients &amp; Insurance <span>→</span></a>
         <a href="book.html">Hours &amp; Booking <span>→</span></a>
-      </div>
+      <a href="index.html#korean-care" lang="ko">한국어 안내 <span>→</span></a>
+        </div>
       <a class="btn btn--primary" href="tel:7702518767">Call 770-251-8767</a>
     </div>
   </div>
 
   <main id="main">
     <section class="hero-kulik hero-kulik--compact">
-      <div class="container">
-        <div class="hero-content" style="max-width:780px;">
+      <div class="container interior-hero-grid">
+        <div class="hero-content">
           <span class="eyebrow">New Patients · English &amp; 한국어</span>
           <h1>Your first visit, <span class="accent-tone">made simple.</span></h1>
           <p class="lede">Find patient forms, learn what to expect, and explore insurance, payment and membership options before your first visit.</p>
@@ -98,6 +85,7 @@
             <a class="btn btn--ghost" href="#forms">Patient Forms PDF</a>
           </div>
         </div>
+      <figure class="interior-hero-photo"><img src="media/office-interior.webp" alt="A welcoming waiting area with chairs and warm lighting" fetchpriority="high"><figcaption><span>A warm welcome</span><strong>Get ready for your first visit.</strong></figcaption></figure>
       </div>
     </section>
 
@@ -224,19 +212,23 @@
         <button class="icon-close" id="modal-close" type="button" aria-label="Close appointment drawer">×</button>
       </div>
       <form class="booking-form" data-booking-form>
-<div class="demo-guidance"><strong>Try the appointment experience</strong><p>This preview uses sample details only. No appointment is scheduled, no message is sent to the practice, and no patient information is collected.</p><button class="btn btn--ghost btn--sm" type="button" data-demo-fill>Use sample details</button></div>
-<div class="field"><span class="field-label">Visit type</span><div class="form-chips" role="radiogroup" aria-label="Visit type"><label class="form-chip"><input type="radio" name="visitType" value="Family Cleaning &amp; Exam" checked /><span>Cleaning &amp; exam</span></label><label class="form-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain" /><span>Urgent care</span></label><label class="form-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling" /><span>Restorative care</span></label><label class="form-chip"><input type="radio" name="visitType" value="$49 3D Implant Consult" /><span>$49 implant consult</span></label><label class="form-chip"><input type="radio" name="visitType" value="$449 GLO Whitening" /><span>Whitening</span></label><label class="form-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces" /><span>Aligners / braces</span></label><label class="form-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership" /><span>Membership</span></label></div></div>
-        <div class="form-row-2">
-          <div class="field"><label for="np-name">Full Name *</label><input id="np-name" name="fullName" type="text" required readonly autocomplete="off" data-demo-contact /></div>
-          <div class="field"><label for="np-phone">Phone *</label><input id="np-phone" name="phone" type="tel" required readonly autocomplete="off" data-demo-contact /></div>
-        </div>
-        <div class="field"><label for="np-email">Email (Optional)</label><input id="np-email" name="email" type="email" placeholder="name@example.com" readonly autocomplete="off" data-demo-contact /></div>
-        <div class="form-row-2">
+<div class="demo-guidance"><span class="demo-guidance-tag">Appointment preview</span><p>Choose your visit preferences. Sample contact details are already filled in; nothing will be sent to the practice.</p></div>
+<div class="field"><span class="field-label">01 · What brings you in?</span><div class="form-chips" role="radiogroup" aria-label="Visit type"><label class="form-chip"><input type="radio" name="visitType" value="Family Cleaning &amp; Exam" checked /><span>Cleaning &amp; exam</span></label><label class="form-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain" /><span>Urgent care</span></label><label class="form-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling" /><span>Restorative care</span></label><label class="form-chip"><input type="radio" name="visitType" value="$49 3D Implant Consult" /><span>$49 implant consult</span></label><label class="form-chip"><input type="radio" name="visitType" value="$449 GLO Whitening" /><span>Whitening</span></label><label class="form-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces" /><span>Aligners / braces</span></label><label class="form-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership" /><span>Membership</span></label></div></div>
+
+        <div data-urgent-guidance class="urgent-guidance" hidden><strong>Need urgent dental care?</strong><p>Call <a href="tel:7702518767">770-251-8767</a> during office hours instead of waiting for an online request.</p></div>
+<div class="booking-step-label">02 · When works for you?</div>
+<div class="form-row-2">
           <div class="field"><label for="np-day">Preferred Day</label><select id="np-day" name="preferredDay"><option value="Monday (9 AM – 6 PM)">Monday (9 AM – 6 PM)</option><option value="Tuesday (8 AM – 5 PM)">Tuesday (8 AM – 5 PM)</option><option value="Wednesday (8 AM – 5 PM)">Wednesday (8 AM – 5 PM)</option><option value="Thursday (7 AM – 3 PM)">Thursday (7 AM – 3 PM)</option></select></div>
           <div class="field"><label for="np-lang">Language / 언어</label><select id="np-lang" name="language"><option value="English">English</option><option value="Korean (한국어)">Korean (한국어)</option></select></div>
         </div>
-        <div class="field"><span class="field-label">Sample preference (optional)</span><select name="preference" aria-label="Sample visit preference"><option value="">No preference</option><option>Insurance questions</option><option>Comfort options</option><option>Korean-language forms</option></select></div>
-        <button class="btn btn--primary" type="submit">Submit demonstration</button>
+        <div class="field"><span class="field-label">Preferred time</span><select name="preferredTime" aria-label="Preferred time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></div>
+<div class="field"><span class="field-label">Anything we should know? (optional)</span><select name="preference" aria-label="Sample visit preference"><option value="">No preference</option><option>Insurance questions</option><option>Comfort options</option><option>Korean-language forms</option></select></div>
+        <details class="sample-contact"><summary><span><small>03 · Contact details</small><strong>Sample Patient</strong></span><span class="sample-contact-state">Pre-filled <span aria-hidden="true">+</span></span></summary><div class="sample-contact-body"><div class="form-row-2">
+          <div class="field"><label for="np-name">Sample name</label><input id="np-name" name="fullName" type="text" required readonly autocomplete="off" data-demo-contact value="Sample Patient" /></div>
+          <div class="field"><label for="np-phone">Sample phone</label><input id="np-phone" name="phone" type="tel" required readonly autocomplete="off" data-demo-contact value="770-555-0100" /></div>
+        </div>
+        <div class="field"><label for="np-email">Sample email</label><input id="np-email" name="email" type="email" placeholder="name@example.com" readonly autocomplete="off" data-demo-contact value="preview@example.invalid" /></div><button class="sample-reset" type="button" data-demo-fill>Reset sample details</button></div></details>
+<button class="btn btn--primary booking-submit" type="submit" disabled>Preview appointment request <span aria-hidden="true">→</span></button><p class="booking-fineprint">No appointment is scheduled. Actual appointment times must be confirmed by the office.</p><noscript><p>JavaScript is required to try this preview. <a href="https://www.oakhillfamilydmd.com/book-an-appointment/">Visit the official booking page</a> for actual care.</p></noscript>
       </form>
       <div class="form-confirm" data-form-confirm aria-live="polite"></div>
     </div>
@@ -289,7 +281,7 @@
         <span>© 2026 Oak Hill Family Dentistry · Serving Newnan, SummerGrove, Sharpsburg &amp; Peachtree City</span>
         <span>4.9 ★ as published by the practice · Mon 9–6 · Tue–Wed 8–5 · Thu 7–3</span>
       </div>
-    <div class="preview-privacy"><strong>About this website concept:</strong> Appointment demonstrations use synthetic sample information only and do not contact the office. For actual care, forms and the practice’s privacy information, use the <a href="https://www.oakhillfamilydmd.com/" target="_blank" rel="noopener">official Oak Hill website</a>. Do not enter personal health information into the concierge.</div></div>
+    <div class="preview-privacy"><strong>Website design preview.</strong> Appointment requests use sample details and are not sent to the practice. For actual care and privacy information, visit the <a href="https://www.oakhillfamilydmd.com/" target="_blank" rel="noopener">current Oak Hill website</a>. Please do not share personal health information here.</div></div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
