@@ -1,35 +1,51 @@
-# Oak Hill Family Dentistry — Concept v3 (Nova Flow × Ivy Kids Family Warmth)
+# Oak Hill Family Dentistry — V3 concept patient experience
 
-Concept v3 blends the clean section flow of Concept v2 (`Nova` editorial rhythm) with the warm, tactile **"familiar fun" family aesthetic** inspired by **Ivy Kids** (`https://www.awwwards.com/sites/ivy-kids`), tailored in Oak Hill Family Dentistry's brand palette for **Dr. Mike Jin, DMD** (**65 Oak Hill Blvd, Newnan, GA 30265**).
+A distinct warm, editorial family-dentistry design for Oak Hill, Newnan, Georgia. The Fraunces / Plus Jakarta Sans typography, cream and deep-teal palette, Oak Leaf Tooth and Sparkle Brush mascots, custom SVG illustrations, photo-led storytelling, warm lighter accents and tactile rounded cards are retained. No WebGL or external animation framework.
 
-Both **Concept v1 (`../oakhill-family-dentistry/` · `https://d3i4ib07ulepol.cloudfront.net`)** and **Concept v2 (`../oakhill-family-dentistry-v2/` · `https://d2yrb9b9ik0xr6.cloudfront.net`)** remain completely independent on their own hosting.
+## Preview and scope
 
-## Live 7-Day Preview (`noindex, nofollow`)
+- V3 live preview: https://d2ktbsptq6xkwr.cloudfront.net/
+- Baseline: 12ccd7eda43143a7cf451f1ee859f6e109696ee1, with 27 originally served objects verified byte-for-byte.
+- Revision branch: `pf/oakhill-v3-patient-experience`.
+- Temporary hosting: existing V3-only CloudFront / S3 preview, noindex/nofollow. Originally planned for Nov 28–Dec 5, 2026, with existing 8-day object-expiration rule.
+- V1, V2 and the shared booking API are outside this release.
 
-- **Live Concept v3 URL:** https://d2ktbsptq6xkwr.cloudfront.net/
-- **Testing Window:** `2026-11-28` through `2026-12-05` (automated 8-day S3 object expiration lifecycle rule `expire-7-day-test-preview`)
-- **Live Booking Endpoint:** Connected to the `oakhill-booking` AWS Lambda Function URL (`us-east-2`), returning live `OH-...` reference codes with Copy Receipt support.
+## Approved improvements
 
-## Dedicated Concept v3 AWS Hosting Inventory
+1. **Safe demonstration.** All appointment actions open a sample-only preview with visit categories, preferred office day/time, language preference, fixed readonly synthetic contacts, local DEMO receipt and edit flow. No request is made to the live booking endpoint, no patient data is collected, no appointment is scheduled or confirmed; real enquiries go to the dental office.
+2. **Professional copy.** Clear, empathetic, natural text across five pages and interactive states; no fabricated testimonials, outcomes, insurance savings or false confirmations.
+3. **Korean-language experience.** Locally matched Korean/English concierge with localized replies, buttons and appointment preview, plus official patient forms. Korean consultations with Dr. Mike Jin by arrangement; full Korean website translation and native clinical review remain potential production steps.
+4. **Concierge.** Preset topic matching, urgent-first emergency routing, no microphone, no query transmission, no free-text echo or persistent storage. Optional on-device reads only if a suitable local voice is available.
+5. **Clinical trust.** Educational information, individually variable outcomes, transparent sample/team roles and sourced offers and services. Emergency concerns are routed to professional care instead of demo scheduling.
+6. **Storybook Smile Studio.** The four-station Explorer and local sample certificate, clinical comparison and bridge example, and nonpredictive clear-aligner stages are educational, not diagnosis or promised treatment results.
+7. **Bespoke visual design.** Retains V3's storybook palette, original illustrative system and bespoke typography with refined composition, spacing, patient pathways and photo-led interior page design.
+8. **Responsive experience.** Mobile navigation, tap targets, contact and appointment preview links, responsive galleries and layout.
+9. **Accessibility.** Semantic navigation, labels, contrast, keyboard tabs and comparisons, dialog and drawer focus handling, status announcements and reduced-motion support.
+10. **Patient journey.** Clear real vs demonstration actions, new patient guidance, office contact and official forms.
+11. **Membership and insurance.** Exact published plan pricing and benefits, searchable practice-listed insurers, eligibility and coverage verification guidance. No fabricated calculations; plans and offers must be confirmed.
+12. **Performance.** Self-hosted OFL WOFF2 typefaces, responsive WebP photos, intrinsic image dimensions, lazy and deferred images, lightweight native interaction. Original source imagery retained.
+13. **Release validation.** Static syntax, browser layouts, keyboard/touch and patient journeys, axe scans, cold-cache mobile network lab, exact live-file checksum verification and scoped deploy.
 
-| Resource | Identifier / Value | Region / Scope | Cleanup Note |
-| :--- | :--- | :--- | :--- |
-| **S3 Origin Bucket** | `oakhill-v3-site-builds-350769147372` | `us-east-2` | Private OAC-only bucket; 8-day lifecycle rule (`expire-7-day-test-preview`) |
-| **CloudFront Distribution** | `E3D6PNJI8BNFG1` (`d2ktbsptq6xkwr.cloudfront.net`) | Global | Dedicated v3 preview distribution; disable & delete after 7 days |
-| **Origin Access Control** | `E27NCHZV4BZR3W` (`oakhill-v3-oac`) | Global | Scoped SigV4 OAC for `oakhill-v3-site-builds-350769147372` |
+## Official practice information reviewed
 
-## Creative Direction & Interactive Experience (Zero WebGL)
+- https://www.oakhillfamilydmd.com/
+- https://www.oakhillfamilydmd.com/service/dental-implants/
+- https://www.oakhillfamilydmd.com/service/clear-aligner-therapy/
+- https://www.oakhillfamilydmd.com/service/emergency-dentistry/
+- https://www.oakhillfamilydmd.com/service/sedation-dentistry/
+- https://www.oakhillfamilydmd.com/in-house-membership/
+- https://www.oakhillfamilydmd.com/insurance-financing/
+- https://www.oakhillfamilydmd.com/payment-options/
+- https://www.oakhillfamilydmd.com/patient-forms/
+- https://www.oakhillfamilydmd.com/doctor/dr-mike-jin/
+- https://www.oakhillfamilydmd.com/blog/korean-speaking-dentist-newnan-ga/
 
-- **Typography:** `Fraunces` (soft expressive editorial serif display & accents) + `Plus Jakarta Sans` (friendly geometric sans UI, eyebrows & proportional tabular copy — zero monospace fonts).
-- **Color Palette:** Warm Storybook Paper (`#FFFDF7`), Oatmeal (`#F4EFE4`), Deep Oak Hill Teal (`#004A59` / `#003440`), Olive-Gold (`#7E7429` / `#E0C86B`), plus tactile pastel stickers (`#DCEBFF` Sky, `#FCE8B6` Buttercream, `#DDEFD4` Mint, `#FBE2DA` Blush).
-- **Signature Interactions & Custom Assets:**
-  - Two-tier Oak Hill Crest header collapsing into a clean off-canvas mobile drawer.
-  - Full-width Family & Office Photo Carousel with pastel sky-blue prev/next controls and rounded-sheet overlaps (`28px`) above deep teal trust & review bands.
-  - Asymmetric Bento cards with custom edge-peeking SVG illustrations (**Oak Leaf Tooth Mascot** & **Sparkle Brush Buddy**).
-  - **Interactive Storybook Smile Studio** (3 zero-WebGL tabs): 4-station Kids' Visit Explorer + downloadable **Brave Smile Explorer Certificate PNG**, real clinical Before/After drag-compare + 3D bridge toggle, and Month 1 -> Month 6 **SureSmile SVG Arch Scrubber**.
-  - Ages & Stages expandable accordions, 4-step horizontal hairline journey timeline, buttercream Oak Hill Smiles calculator & PPO/Medicare/VA directory, `01 / 05` Team showcase slider, 3-step live booking modal, and bottom-right EN / 한국어 Virtual Concierge.
+## Baseline and production boundaries
 
-## QA & Verification Summary
+Cold-cache Chrome mobile at 375×812, 1.6 Mb/s down, 0.75 Mb/s up, 150 ms latency, reduced motion: homepage median 11,242 ms load, 1,056 ms LCP, CLS 0.179, 2,011,157 encoded resource-body bytes. Services 6,220 ms, Team 5,562 ms, New Patients 1,417 ms, Book 1,723 ms. All five pages originally fit the sampled viewports but seven functional checks failed and six of ten automated axe states contained flagged nodes.
 
-- **Static HTML/Accessibility/SEO QA (`qa_audit.py`):** `10.0 / 10 PASS` across all 5 HTML pages (`index.html`, `services.html`, `team.html`, `new-patients.html`, `book.html`).
-- **Isolated Blind Red-Team QA (`https://d2ktbsptq6xkwr.cloudfront.net/`):** `PASS` (`9.2 / 10`: Gate 3 `9.5`, Gate 4 `9.4`, Gate 5 `8.8`), live booking ref `OH-20261128-FB27`, zero console/4xx/5xx errors across all 5 pages, zero broken images, and zero horizontal overflow across `1440×900`, `900×900`, and `375×812`.
+This is a client-review concept, not a production clinical portal. Oak Hill must approve final wording, current pricing/eligibility, Korean translations, clinical and staff image permissions, and secure scheduling/privacy workflow prior to public use. Automated checks do not certify WCAG/ADA compliance, and Safari-engine testing does not replace testing on physical Apple devices.
+
+## Final pre-deployment checks
+
+55 layouts, 68 functional journeys, 20 automated WCAG-tagged axe states, and 53 bilingual intent tests: all passed. Local cold-mobile performance: all five pages meet LCP <= 2.5 s and CLS <= 0.10. Details: tests/release-evidence.json. Validation on the public preview follows the V3-only deployment.

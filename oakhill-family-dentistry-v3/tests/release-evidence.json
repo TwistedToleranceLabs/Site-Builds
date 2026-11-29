@@ -1,0 +1,114 @@
+{
+  "browser": {
+    "counts": {
+      "layouts": 55,
+      "flows": 68,
+      "accessibility": 20,
+      "performance": 0
+    },
+    "failures": {
+      "layouts": 0,
+      "flows": 0,
+      "performance": 0,
+      "accessibility": 0,
+      "engines": 0
+    },
+    "engines": {
+      "chrome": {
+        "version": "158.0.8127.37",
+        "status": "tested"
+      },
+      "edge": {
+        "version": "158.0.4370.45",
+        "status": "tested"
+      },
+      "firefox": {
+        "version": "142.0.1",
+        "status": "tested"
+      },
+      "webkit": {
+        "version": "26.0",
+        "status": "tested"
+      }
+    }
+  },
+  "performance": [
+    {
+      "file": "index.html",
+      "median": {
+        "load_ms": 2102,
+        "dom_ms": 1962,
+        "lcp_ms": 1228,
+        "cls": 0.002337073793548335,
+        "resource_bytes": 308184,
+        "decoded_bytes": 308184,
+        "transfer_bytes": 311184,
+        "image_bytes": 29244,
+        "requests": 10
+      },
+      "pass": true
+    },
+    {
+      "file": "services.html",
+      "median": {
+        "load_ms": 2002,
+        "dom_ms": 1242,
+        "lcp_ms": 1260,
+        "cls": 0.015953672134727852,
+        "resource_bytes": 297472,
+        "decoded_bytes": 297472,
+        "transfer_bytes": 300472,
+        "image_bytes": 18532,
+        "requests": 10
+      },
+      "pass": true
+    },
+    {
+      "file": "team.html",
+      "median": {
+        "load_ms": 2200,
+        "dom_ms": 1288,
+        "lcp_ms": 1300,
+        "cls": 0.0004071410371520784,
+        "resource_bytes": 333772,
+        "decoded_bytes": 333772,
+        "transfer_bytes": 337372,
+        "image_bytes": 54832,
+        "requests": 12
+      },
+      "pass": true
+    },
+    {
+      "file": "new-patients.html",
+      "median": {
+        "load_ms": 2044,
+        "dom_ms": 1313,
+        "lcp_ms": 1320,
+        "cls": 0.0004209770114942528,
+        "resource_bytes": 305966,
+        "decoded_bytes": 305966,
+        "transfer_bytes": 308966,
+        "image_bytes": 27026,
+        "requests": 10
+      },
+      "pass": true
+    },
+    {
+      "file": "book.html",
+      "median": {
+        "load_ms": 2147,
+        "dom_ms": 1173,
+        "lcp_ms": 1200,
+        "cls": 0.004206323381017092,
+        "resource_bytes": 325726,
+        "decoded_bytes": 325726,
+        "transfer_bytes": 328726,
+        "image_bytes": 46786,
+        "requests": 10
+      },
+      "pass": true
+    }
+  ],
+  "bilingual_intent_cases": 53,
+  "preview_only": true
+}
