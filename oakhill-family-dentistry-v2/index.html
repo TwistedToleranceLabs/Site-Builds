@@ -5,30 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Oak Hill Family Dentistry | Dr. Mike Jin, DMD — Newnan, GA</title>
-  <meta name="description" content="Oak Hill Family Dentistry in Newnan, GA led by Dr. Mike Jin, DMD. Calm, honest family, pediatric, 3D implant, cosmetic & emergency care. 4.9★ across 534 Google reviews.">
+  <meta name="description" content="Oak Hill Family Dentistry in Newnan, GA led by Dr. Mike Jin, DMD. Family, preventive, restorative, implant, cosmetic and urgent dental care, with Korean-language consultations available on request.">
   <meta property="og:title" content="Oak Hill Family Dentistry | Dr. Mike Jin, DMD — Newnan, GA">
-  <meta property="og:description" content="Gentle, zero-upsell family dentistry at 65 Oak Hill Blvd in Newnan, GA. 4.9★ (534 reviews). PPO, Medicare Advantage, VA & Korean care.">
+  <meta property="og:description" content="Thoughtful dental care for every generation at 65 Oak Hill Blvd in Newnan, GA.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="media/about-office.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+
+
+  <link rel="preload" href="fonts/oak-v2-ca72d2bcea8f4daa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
-    }
-  }
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Dentist",
     "name": "Oak Hill Family Dentistry",
-    "description": "Family, pediatric, emergency, implant, cosmetic, and clear-aligner dentistry in Newnan, Georgia led by Dr. Mike Jin, DMD.",
+    "description": "Family, preventive, urgent, implant, cosmetic, and clear-aligner dentistry in Newnan, Georgia led by Dr. Mike Jin, DMD.",
     "telephone": "+1-770-251-8767",
     "email": "oakhillfamilydentistryfd@gmail.com",
     "address": {
@@ -38,11 +33,6 @@
       "addressRegion": "GA",
       "postalCode": "30265",
       "addressCountry": "US"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "534"
     }
   }
   </script>
@@ -61,39 +51,43 @@
       <nav class="nav-center" aria-label="Primary navigation">
         <a class="nav-item roll-link" href="#about"><span class="roll-text"><span>About</span></span></a>
         <a class="nav-item roll-link" href="#services"><span class="roll-text"><span>Services</span></span></a>
-        <a class="nav-item roll-link" href="#why-us"><span class="roll-text"><span>Why Us?</span></span></a>
-        <a class="nav-item roll-link" href="#proof"><span class="roll-text"><span>Patients</span></span></a>
         <a class="nav-item roll-link" href="team.html"><span class="roll-text"><span>Team &amp; Office</span></span></a>
-        <a class="nav-item roll-link" href="new-patients.html"><span class="roll-text"><span>New Patients</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html"><span class="roll-text"><span>First Visit</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html#insurance"><span class="roll-text"><span>Insurance</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html#korean-care" lang="ko" aria-label="한국어 안내"><span class="roll-text"><span>한국어</span></span></a>
       </nav>
 
       <div class="header-right">
-        <button class="paren-btn roll-link" type="button" data-open-booking style="color:var(--white);">
-          <span class="roll-text"><span>( Book an Appointment )</span></span>
-        </button>
-        <button class="menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <button class="paren-btn header-visit-action" type="button" data-open-booking aria-controls="booking-modal">Request visit</button>
+        <button class="menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
       </div>
     </div>
+    <p class="preview-notice">
+      <strong>DESIGN PREVIEW</strong>
+      <span>New website concept. For real appointments, visit <a href="https://www.oakhillfamilydmd.com/">the practice website</a> or <a href="tel:7702518767">call the office</a>.</span>
+    </p>
   </header>
 
   <!-- Nova Full-Screen Italic Serif Mobile Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" inert aria-hidden="true">
     <div class="mobile-drawer-top">
       <span class="brand-wordmark">Oak Hill Family Dentistry</span>
       <button class="menu-btn" type="button" data-mobile-close aria-label="Close navigation menu" style="display:inline-flex;">×</button>
     </div>
     <nav class="mobile-drawer-nav" aria-label="Mobile links">
-      <a href="#about">About</a>
-      <a href="services.html">Services</a>
-      <a href="team.html">Team &amp; Office</a>
-      <a href="new-patients.html">New Patients</a>
-      <a href="#kids-adventure">Kids &amp; Comfort</a>
-      <a href="book.html">Hours &amp; Booking</a>
+        <a href="#about">About</a>
+        <a href="services.html">Services</a>
+        <a href="team.html">Team &amp; Office</a>
+        <a href="new-patients.html">First Visit</a>
+        <a href="new-patients.html#insurance">Insurance &amp; Payment</a>
+        <a href="new-patients.html#korean-care" lang="ko" aria-label="한국어 안내">한국어 안내</a>
+        <a href="index.html#kids-adventure">Kids &amp; Comfort</a>
+        <a href="book.html">Hours &amp; Booking</a>
     </nav>
     <div class="mobile-drawer-foot">
-      <button class="paren-btn" type="button" data-open-booking style="color:var(--cream);font-size:1.05rem;">( Book an Appointment )</button>
-      <button class="paren-btn" type="button" data-open-concierge style="color:var(--muted-on-teal);font-size:0.9rem;">( Ask Concierge · EN / 한국어 )</button>
-      <a href="tel:7702518767" style="font-size:0.92rem;color:var(--muted-on-teal);">770-251-8767 · 65 Oak Hill Blvd, Newnan</a>
+      <button class="paren-btn" type="button" data-open-booking aria-controls="booking-modal">Request visit</button>
+      <button class="paren-btn" type="button" data-open-concierge aria-controls="concierge-panel">Ask a question · EN / <span lang="ko">한국어</span></button>
+      <a class="drawer-call" href="tel:7702518767">Call 770-251-8767</a>
     </div>
   </div>
 
@@ -101,7 +95,7 @@
     <!-- 1. NOVA FULL-BLEED HERO -->
     <section class="nova-hero">
       <div class="nova-hero-media">
-        <img src="media/about-office.jpg" alt="Dr. Mike Jin and the welcoming Oak Hill Family Dentistry team outside 65 Oak Hill Blvd in Newnan">
+        <img src="media/about-office-1024.webp" srcset="media/about-office-640.webp 640w, media/about-office-1024.webp 1024w" sizes="100vw" alt="Dr. Mike Jin and the welcoming Oak Hill Family Dentistry team outside 65 Oak Hill Blvd in Newnan" width="1024" height="563" fetchpriority="high" decoding="async">
         <div class="nova-hero-veil" aria-hidden="true"></div>
       </div>
 
@@ -109,18 +103,18 @@
         <div class="nova-hero-grid">
           <div>
             <h1>
-              Your Smile,<br>
-              Our Commitment<br>
-              <span class="serif-italic">to Gentle Care</span>
+              Your smile.<br>
+              Our commitment<br>
+              <span class="serif-italic">to gentle care</span>
             </h1>
           </div>
 
           <div class="nova-hero-sub">
             <p>
-              Unhurried family, pediatric, implant, and cosmetic dentistry in Newnan — led by Dr. Mike Jin, DMD with 3D digital precision and zero upsell pressure.
+              Dr. Mike Jin and the Oak Hill team welcome Newnan families with thoughtful dental care, modern technology, and clear recommendations at every stage of life.
             </p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <button class="paren-pill paren-pill--light" type="button" data-open-booking>( Book an Appointment )</button>
+            <div class="hero-ctas" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button class="paren-pill paren-pill--light" type="button" data-open-booking aria-controls="booking-modal">( Book an Appointment )</button>
               <a class="paren-btn roll-link" href="tel:7702518767" style="color:var(--white);"><span class="roll-text"><span>770-251-8767</span></span></a>
             </div>
             <div class="hero-meta-strip">
@@ -128,14 +122,31 @@
               <span>·</span>
               <span>4.9 ★ (534 Google Reviews)</span>
               <span>·</span>
-              <span>PPO, Medicare Advantage &amp; VA</span>
+              <span>PPO &amp; select Medicare Advantage / VA</span>
               <span>·</span>
-              <span>English &amp; 한국어</span>
+              <span>English &amp; <span lang="ko">한국어</span></span>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+        <nav class="patient-actions" aria-label="Quick patient resources">
+      <div class="container patient-actions-inner">
+        <a class="patient-actions-item" href="new-patients.html#forms">
+          <strong>New patients →</strong><span>Prepare for your first visit</span>
+        </a>
+        <a class="patient-actions-item" href="tel:7702518767">
+          <strong>Dental pain? Call →</strong><span>770-251-8767 for office guidance</span>
+        </a>
+        <a class="patient-actions-item" href="new-patients.html#insurance">
+          <strong>Insurance &amp; payment →</strong><span>Explore coverage and membership</span>
+        </a>
+        <button type="button" class="patient-actions-item" data-open-concierge aria-controls="concierge-panel">
+          <strong>Have a question? →</strong><span>Office information · English / <span lang="ko">한국어</span></span>
+        </button>
+      </div>
+    </nav>
 
     <!-- 2. NOVA ASYMMETRIC INTRO / ABOUT -->
     <section class="band band-white" id="about">
@@ -143,22 +154,22 @@
         <div class="intro-top" data-reveal>
           <span class="caption-dot">About</span>
           <h2 class="intro-statement">
-            At Oak Hill Family Dentistry, we are dedicated to delivering <span class="serif-italic">honest dental care in a warm,</span> living-room environment — uniting architectural precision with <span class="serif-italic">zero-pressure explanations</span> for every generation.
+            At Oak Hill Family Dentistry, we believe <span class="serif-italic">honest dental care and a warm welcome</span> belong together — with thoughtful planning, clear explanations, and respect for <span class="serif-italic">every generation.</span>
           </h2>
         </div>
 
         <div class="intro-bottom">
           <div class="intro-thumb">
-            <img src="media/office-interior.webp" alt="Oak Hill Family Dentistry sage-walled waiting room with leather chairs and kids corner">
+            <img src="media/office-interior.webp" alt="Oak Hill Family Dentistry sage-walled waiting room with leather chairs and kids corner" width="669" height="672" loading="lazy" decoding="async">
           </div>
           <div class="intro-note-col" data-reveal>
             <span class="dot-badge" aria-hidden="true"></span>
             <p style="margin:0;font-size:1.05rem;color:var(--muted);">
-              Before earning his DMD from the Dental College of Georgia (2021), Dr. Mike Jin studied architecture. Today he brings that same calm, structural discipline to 65 Oak Hill Blvd in Newnan — welcoming families in both English and Korean.
+              Before earning his DMD from the Dental College of Georgia (2021), Dr. Mike Jin studied architecture. Today, his attention to detail informs a patient-centered approach to care. Korean-language consultations with Dr. Jin are available on request.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
               <a class="paren-pill paren-pill--outline" href="team.html">( Tour Office &amp; Team )</a>
-              <a class="paren-btn roll-link" href="new-patients.html#forms"><span class="roll-text"><span>( Forms: EN &amp; 한국어 )</span></span></a>
+              <a class="paren-btn roll-link" href="new-patients.html#forms"><span class="roll-text"><span>( Forms: EN &amp; <span lang="ko">한국어</span> )</span></span></a>
             </div>
           </div>
         </div>
@@ -172,19 +183,19 @@
           <span class="caption-dot">Services</span>
           <div>
             <h2>Transforming Smiles with <span class="serif-italic">Modern Treatments</span></h2>
-            <p>Hover or tap any card to preview our clinical focus and start an instant visit request — or view all 26 treatment guides.</p>
+            <p>Explore the care that fits your needs, from routine dental visits to more advanced treatment. Select a service to learn more or preview a visit request.</p>
           </div>
         </div>
 
         <div class="services-bento">
           <!-- Row 1 -->
-          <article class="service-card is-active" data-service-card data-service-preset="Family Cleaning & Exam" tabindex="0">
+          <article class="service-card is-active" data-service-card data-service-preset="Family Cleaning & Exam">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="Family Cleaning &amp; Exam" aria-label="Request visit: Family Cleaning &amp; Exam" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(01)</span>
@@ -195,76 +206,76 @@
 
           <div class="service-empty" aria-hidden="true"></div>
 
-          <article class="service-card" data-service-card data-service-preset="Family Cleaning & Exam" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="Children&#x27;s Visit">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="Children&#x27;s Visit" aria-label="Request visit: Children’s visit" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(02)</span>
               <h3>Children's <span class="serif-italic">dentistry</span></h3>
-              <p class="service-desc">Tell-Show-Do gentle visits, living-room play nook &amp; protective cavity sealants.</p>
+              <p class="service-desc">A welcoming first visit, age-appropriate explanations and preventive care.</p>
             </div>
           </article>
 
-          <article class="service-card" data-service-card data-service-preset="Emergency / Tooth Pain" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="Emergency / Tooth Pain">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="Emergency / Tooth Pain" aria-label="Request visit: Emergency / Tooth Pain" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(03)</span>
               <h3>Emergency <span class="serif-italic">&amp; pain relief</span></h3>
-              <p class="service-desc">Same-week urgent care, root canal therapy, gentle extractions &amp; sedation.</p>
+              <p class="service-desc">Urgent evaluations during office hours, root canal therapy and extractions. Call for availability.</p>
             </div>
           </article>
 
           <!-- Row 2 -->
-          <article class="service-card" data-service-card data-service-preset="$49 3D Implant Consult" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="$49 Implant Consult">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="$49 Implant Consult" aria-label="Request visit: $49 Implant Consult" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(04)</span>
               <h3>3D dental <span class="serif-italic">implants</span></h3>
-              <p class="service-desc">$49 Implant Consult with 3D CBCT scan, bridges, implant dentures &amp; All-on-X.</p>
+              <p class="service-desc">$49 implant consultation with initial exam and X-rays; bridges, implant dentures and other replacement options.</p>
             </div>
           </article>
 
-          <article class="service-card" data-service-card data-service-preset="Clear Aligners / Braces" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="Clear Aligners / Braces">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12c4-5 12-5 16 0-4 5-12 5-16 0z"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="Clear Aligners / Braces" aria-label="Request visit: Clear Aligners / Braces" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(05)</span>
               <h3>Clear <span class="serif-italic">aligners</span></h3>
-              <p class="service-desc">Putty-free 3D intraoral scanning for SureSmile &amp; OrthoFX plus traditional braces.</p>
+              <p class="service-desc">Digital impressions and clear aligner evaluations for eligible teens and adults.</p>
             </div>
           </article>
 
           <div class="service-empty" aria-hidden="true"></div>
 
-          <article class="service-card" data-service-card data-service-preset="Restorative / Crown / Filling" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="Restorative / Crown / Filling">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="Restorative / Crown / Filling" aria-label="Request visit: Restorative / Crown / Filling" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(06)</span>
@@ -274,48 +285,48 @@
           </article>
 
           <!-- Row 3 -->
-          <article class="service-card" data-service-card data-service-preset="$449 GLO Whitening" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="$449 GLO Whitening">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="$449 GLO Whitening" aria-label="Request visit: $449 GLO Whitening" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(07)</span>
               <h3>$449 GLO <span class="serif-italic">whitening</span></h3>
-              <p class="service-desc">Brighter enamel in a single Newnan visit with minimal sensitivity.</p>
+              <p class="service-desc">Professional in-office whitening; suitability, sensitivity and results vary.</p>
             </div>
           </article>
 
-          <article class="service-card" data-service-card data-service-preset="Restorative / Crown / Filling" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="Cosmetic / Veneers">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h12l-2 16H8L6 4z"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="Cosmetic / Veneers" aria-label="Request visit: Cosmetic dentistry" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(08)</span>
               <h3>Porcelain <span class="serif-italic">veneers</span></h3>
-              <p class="service-desc">Conservative smile balancing designed around natural facial harmony.</p>
+              <p class="service-desc">Custom ceramic veneers planned around your oral health, smile and goals.</p>
             </div>
           </article>
 
-          <article class="service-card" data-service-card data-service-preset="Emergency / Tooth Pain" tabindex="0">
+          <article class="service-card" data-service-card data-service-preset="Sedation / Dental Anxiety">
             <div class="service-card-bg" aria-hidden="true"></div>
             <div class="service-card-top">
               <div class="service-icon-tile" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>
               </div>
-              <span class="service-top-action"><span class="service-top-action-label">Book an Appointment </span>( + )</span>
+              <button class="service-top-action" type="button" data-open-booking data-service="Sedation / Dental Anxiety" aria-label="Request visit: Comfort &amp; sedation options" aria-controls="booking-modal"><span class="service-top-action-label">Request visit</span> ( + )</button>
             </div>
             <div class="service-card-bottom">
               <span class="service-num">(09)</span>
               <h3>Sedation <span class="serif-italic">dentistry</span></h3>
-              <p class="service-desc">Nitrous oxide &amp; oral conscious sedation so anxious patients feel at ease.</p>
+              <p class="service-desc">Nitrous oxide and oral conscious sedation options for eligible patients.</p>
             </div>
           </article>
 
@@ -323,7 +334,8 @@
         </div>
 
         <div style="margin-top:30px;display:flex;justify-content:flex-end;">
-          <a class="paren-pill" href="services.html">( Explore All 26 Services &amp; Stages )</a>
+          <a class="paren-pill" href="services.html">( Explore All Services )</a>
+          <p style="color:var(--muted);font-size:0.88rem;margin:12px 0 0;">The $49 implant consultation includes an exam and initial X-rays. Additional imaging or treatment is separate. Please confirm offer details and suitability with the office. <a href="https://www.oakhillfamilydmd.com/service/dental-implants/" style="text-decoration:underline;" target="_blank" rel="noopener">Implant information</a>.</p>
         </div>
       </div>
     </section>
@@ -335,78 +347,74 @@
           <span class="caption-dot">Why us?</span>
           <div>
             <h2><span class="serif-italic">Honest Solutions</span> with Warm Hospitality</h2>
-            <p>Why Coweta County families rate Dr. Mike Jin and Oak Hill 4.9 stars across 534 Google reviews.</p>
+            <p>Care grounded in honest communication, thoughtful planning and a welcoming Newnan practice.</p>
           </div>
         </div>
 
         <div class="why-stack">
           <article class="why-card" data-reveal>
-            <div class="why-watermark" aria-hidden="true">Honest Plans</div>
             <div class="why-left">
               <div>
-                <h3>Zero-Pressure Transparency</h3>
-                <p>See your digital X-rays and 3D scans alongside Dr. Jin. Conservative options first — never high-pressure corporate upsells.</p>
+                <h3>Clear, Honest Recommendations</h3>
+                <p>Review your findings with Dr. Jin, ask questions and understand the options before deciding how to proceed.</p>
               </div>
               <span class="why-index">(01)</span>
             </div>
             <div class="why-right">
               <span class="why-tag">(Integrity &amp; Trust)</span>
               <div class="why-photo">
-                <img src="media/office-suite.jpg" alt="Oak Hill chairside digital consultation suite">
+                <img src="media/office-suite.jpg" alt="Oak Hill chairside digital consultation suite" width="900" height="600" loading="lazy" decoding="async">
                 <span class="dot-badge" aria-hidden="true"></span>
               </div>
             </div>
           </article>
 
           <article class="why-card" data-reveal>
-            <div class="why-watermark" aria-hidden="true">3D Precision</div>
             <div class="why-left">
               <div>
-                <h3>State-of-the-Art Digital Imaging</h3>
-                <p>On-site 3D CBCT scanning ($49 Implant Consult), putty-free 3D intraoral scanning for SureSmile &amp; OrthoFX, and single-visit GLO whitening.</p>
+                <h3>Modern Digital Imaging</h3>
+                <p>On-site 3D CBCT imaging and digital impressions support treatment planning when clinically appropriate.</p>
               </div>
               <span class="why-index">(02)</span>
             </div>
             <div class="why-right">
               <span class="why-tag">(Cutting-Edge Clarity)</span>
               <div class="why-photo">
-                <img src="media/office-3d-scan.jpg" alt="Modern 3D CBCT dental imaging room">
+                <img src="media/office-3d-scan.jpg" alt="Modern 3D CBCT dental imaging room" width="900" height="600" loading="lazy" decoding="async">
                 <span class="dot-badge" aria-hidden="true"></span>
               </div>
             </div>
           </article>
 
           <article class="why-card" data-reveal>
-            <div class="why-watermark" aria-hidden="true">Comfort First</div>
             <div class="why-left">
               <div>
                 <h3>Living-Room Warmth for Kids &amp; Adults</h3>
-                <p>Sage walls, leather armchairs, a sunny kids' nook, friendly welcome puppy vibes, and gentle nitrous oxide when nerves run high.</p>
+                <p>A welcoming lounge, a children’s area and a team ready to listen to your concerns. Ask about appropriate comfort options before your visit.</p>
               </div>
               <span class="why-index">(03)</span>
             </div>
             <div class="why-right">
               <span class="why-tag">(Smiles with Ease)</span>
               <div class="why-photo">
-                <img src="media/office-puppy.jpg" alt="Oak Hill Family Dentistry welcome puppy at the front entrance">
+                <img src="media/office-puppy.jpg" alt="A puppy pictured at the Oak Hill office" width="669" height="672" loading="lazy" decoding="async">
                 <span class="dot-badge" aria-hidden="true"></span>
               </div>
             </div>
           </article>
 
           <article class="why-card" data-reveal>
-            <div class="why-watermark" aria-hidden="true">Every Family</div>
             <div class="why-left">
               <div>
-                <h3>PPO, Medicare, VA &amp; Bilingual Care</h3>
-                <p>Accepting 40+ PPOs, Medicare Advantage, VA Community Care (VACCN), Oak Hill Smiles ($299–$399/yr), and fluent Korean care.</p>
+                <h3>Insurance, Payment &amp; Language Support</h3>
+                <p>Explore listed insurance plans, Oak Hill Smiles membership ($299–$399 per year), and Korean-language consultations. Confirm eligibility with the office.</p>
               </div>
               <span class="why-index">(04)</span>
             </div>
             <div class="why-right">
-              <span class="why-tag">(Accessible to All)</span>
+              <span class="why-tag">(Care for Every Generation)</span>
               <div class="why-photo">
-                <img src="media/office-exterior.jpg" alt="Oak Hill Family Dentistry red brick pavilion and front parking">
+                <img src="media/office-exterior.jpg" alt="Oak Hill Family Dentistry red brick pavilion and front parking" width="669" height="672" loading="lazy" decoding="async">
                 <span class="dot-badge" aria-hidden="true"></span>
               </div>
             </div>
@@ -422,28 +430,28 @@
           <span class="caption-dot">Technology</span>
           <div>
             <h2>Precision <span class="serif-italic">Architectural Scan</span> Studio</h2>
-            <p>Inspect how Dr. Jin pairs architectural discipline with digital dentistry — switch clinical modes below and scrub SureSmile alignment from Month 1 to Month 6.</p>
+            <p>Explore the tools that support modern dentistry. Switch modes or slide through an illustrated clear-aligner example; these are educational diagrams, not patient scans or predicted outcomes.</p>
           </div>
         </div>
 
         <div class="tech3d-grid">
           <div>
             <div class="scan-stage-wrap" id="arch-scan-stage" data-mode="cbct">
-              <img class="scan-bg-photo" src="media/office-3d-scan.jpg" alt="Oak Hill Family Dentistry 3D digital diagnostic suite">
+              <img class="scan-bg-photo" src="media/office-3d-scan.jpg" alt="Oak Hill Family Dentistry 3D digital diagnostic suite" width="900" height="600" loading="lazy" decoding="async">
               <div class="scan-grid-overlay" aria-hidden="true"></div>
               <div class="scan-beam" aria-hidden="true"></div>
 
               <div class="scan-top-bar">
-                <span class="scan-pill" id="scan-symmetry-metric">99% Arch Symmetry</span>
-                <div class="scan-hotspots" role="group" aria-label="Diagnostic hotspots">
-                  <button class="scan-hotspot is-active" type="button" data-scan-hotspot="cbct">CBCT</button>
-                  <button class="scan-hotspot" type="button" data-scan-hotspot="scanner">Optical</button>
-                  <button class="scan-hotspot" type="button" data-scan-hotspot="glo">GLO</button>
-                  <button class="scan-hotspot" type="button" data-scan-hotspot="sedation">Comfort</button>
+                <span class="scan-pill" id="scan-symmetry-metric">Illustrative model</span>
+                <div class="scan-hotspots" role="group" aria-label="Technology modes">
+                  <button class="scan-hotspot is-active" type="button" data-scan-hotspot="cbct" aria-pressed="true">CBCT</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="scanner" aria-pressed="false">Optical</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="glo" aria-pressed="false">GLO</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="sedation" aria-pressed="false">Comfort</button>
                 </div>
               </div>
 
-              <svg class="scan-svg" id="arch-scan-svg" viewBox="0 0 600 320" role="img" aria-label="Interactive vector dental arch alignment and diagnostic diagram">
+              <svg class="scan-svg" id="arch-scan-svg" viewBox="0 0 600 320" role="img" aria-label="Illustrative dental arch and digital technology diagram (not a diagnostic image)">
                 <path d="M 96 230 C 122 104, 215 76, 300 76 C 385 76, 478 104, 504 230" fill="none" stroke="rgba(246, 244, 239, 0.24)" stroke-width="1.5" stroke-dasharray="5 5"/>
                 <g data-layer="cbct">
                   <circle cx="300" cy="148" r="108" fill="none" stroke="rgba(140, 163, 154, 0.42)" stroke-width="1.2"/>
@@ -466,35 +474,36 @@
 
               <div class="tech3d-hud">
                 <span id="tech-hud-badge">3D CBCT Diagnostics</span>
-                <strong id="tech-hud-title">360° Cone-Beam Bone &amp; Nerve Mapping ($49 Implant Consult)</strong>
-                <p id="scan-stage-note" style="margin:4px 0 0;font-size:0.84rem;color:var(--sage-mid);">Low-dose panoramic cone-beam slice plotting exact implant axis &amp; sinus clearance.</p>
+                <strong id="tech-hud-title">Three-dimensional imaging for treatment planning</strong>
+                <p id="scan-stage-note" style="margin:4px 0 0;font-size:0.84rem;color:var(--sage-mid);">Illustrates how selected imaging can help assess the jaw, bone and nearby structures.</p>
               </div>
             </div>
             <div class="aligner-scrub-box">
               <div class="aligner-scrub-head">
-                <label for="aligner-progress"><strong>SureSmile Aligner Progression</strong></label>
-                <span id="aligner-month-label">Month 6 · Balanced Smile Arch</span>
+                <label for="aligner-progress"><strong>Explore Aligner Movement</strong></label>
+                <span id="aligner-month-label">Illustrative starting position</span>
               </div>
-              <input class="aligner-range" id="aligner-progress" type="range" min="0" max="100" value="100">
+              <input class="aligner-range" id="aligner-progress" type="range" min="0" max="100" value="0" aria-valuetext="Illustrative starting position" aria-describedby="aligner-education">
+              <p id="aligner-education" style="font-size:0.78rem;color:var(--muted);margin:6px 0 0;">Illustrative tooth movement only. Treatment, duration and results vary.</p>
             </div>
           </div>
 
           <div class="tech-modes">
             <button class="tech-mode-btn is-active" type="button" data-tech-mode="cbct" aria-pressed="true">
               <strong>3D CBCT Cone-Beam Imaging</strong>
-              <span>Pinpoint 3D scans for implants ($49 consult), root canals, and wisdom teeth.</span>
+              <span>3D imaging when appropriate for implants, selected root canals and extractions.</span>
             </button>
             <button class="tech-mode-btn" type="button" data-tech-mode="scanner" aria-pressed="false">
               <strong>3D Optical Intraoral Scanner</strong>
-              <span>Zero-putty digital models for SureSmile &amp; OrthoFX clear aligners.</span>
+              <span>Digital models of teeth and bite that can support aligner planning.</span>
             </button>
             <button class="tech-mode-btn" type="button" data-tech-mode="glo" aria-pressed="false">
               <strong>GLO Light Whitening ($449)</strong>
-              <span>Single-visit brightening engineered for sensitive enamel.</span>
+              <span>Professional whitening for eligible patients. Sensitivity and results vary.</span>
             </button>
             <button class="tech-mode-btn" type="button" data-tech-mode="sedation" aria-pressed="false">
               <strong>Nitrous &amp; Oral Sedation</strong>
-              <span>Relaxed appointments tailored for nervous children and adults.</span>
+              <span>Comfort options for eligible patients after individual evaluation.</span>
             </button>
           </div>
         </div>
@@ -507,20 +516,20 @@
         <div class="global-heading">
           <span class="caption-dot">Results</span>
           <div>
-            <h2>Real Newnan Smiles, <span class="serif-italic">Conservatively</span> Restored</h2>
-            <p>Drag the handle left or right to compare Dr. Mike Jin's documented clinical cases.</p>
+            <h2>Real Smiles, <span class="serif-italic">Thoughtfully</span> Restored</h2>
+            <p>Compare two documented cases from Dr. Jin’s practice. Each case is unique; individual results and treatment needs vary.</p>
           </div>
         </div>
 
         <div class="ba-case-tabs">
-          <button class="ba-case-btn is-active" type="button" data-ba-case="case1">Case 01 · Crowns &amp; Veneers (#7–#10)</button>
-          <button class="ba-case-btn" type="button" data-ba-case="case2">Case 02 · Youth 3D Maryland Bridge</button>
+          <button class="ba-case-btn is-active" type="button" data-ba-case="case1" aria-pressed="true">Case 01 · Crowns &amp; Veneers (#7–#10)</button>
+          <button class="ba-case-btn" type="button" data-ba-case="case2" aria-pressed="false">Case 02 · Youth 3D Maryland Bridge</button>
         </div>
 
         <div class="ba-layout">
           <div class="ba-stage" data-ba-stage>
-            <img class="ba-img ba-img--after" data-ba-after-img src="media/case1-after.jpg" alt="After conservative restoration by Dr. Mike Jin">
-            <img class="ba-img ba-img--before" data-ba-before-img src="media/case1-before.jpg" alt="Before conservative restoration by Dr. Mike Jin">
+            <img class="ba-img ba-img--after" data-ba-after-img src="media/case1-after.jpg" alt="After conservative restoration by Dr. Mike Jin" width="2560" height="1035" loading="lazy" decoding="async">
+            <img class="ba-img ba-img--before" data-ba-before-img src="media/case1-before.jpg" alt="Before conservative restoration by Dr. Mike Jin" width="2475" height="1181" loading="lazy" decoding="async">
             <div class="ba-divider"><div class="ba-handle" aria-hidden="true">↔</div></div>
             <span class="ba-label ba-label--before">Before</span>
             <span class="ba-label ba-label--after">After</span>
@@ -530,12 +539,13 @@
           <div class="nova-card-white">
             <span class="caption-dot">Documented Case</span>
             <h3 data-ba-title style="margin-top:10px;font-size:1.65rem;">Conservative Front-Tooth Restoration</h3>
-            <p data-ba-caption style="color:var(--muted);"></p>
+            <p data-ba-caption style="color:var(--muted);">This case combines crowns and veneers to improve the appearance of four front teeth.</p>
+            <p style="font-size:0.85rem;color:var(--muted);">Individual results vary. <a href="https://www.oakhillfamilydmd.com/before-after-gallery/" target="_blank" rel="noopener" style="text-decoration:underline;">View the practice gallery</a>.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
               <button class="paren-pill paren-pill--outline" type="button" data-ba-bridge-btn style="display:none;">Inspect 3D-Printed Bridge</button>
-              <button class="paren-pill" type="button" data-open-booking data-service="Restorative / Crown / Filling">( Schedule Smile Evaluation )</button>
+              <button class="paren-pill" type="button" data-open-booking data-service="Cosmetic / Veneers" aria-controls="booking-modal">( Schedule Smile Evaluation )</button>
             </div>
-            <img data-ba-bridge-img src="media/case2-bridge.jpg" alt="Custom 3D-printed Maryland bridge" style="display:none;border-radius:10px;margin-top:12px;max-height:190px;object-fit:cover;">
+            <img data-ba-bridge-img src="media/case2-bridge.jpg" alt="Custom 3D-printed Maryland bridge" style="display:none;border-radius:10px;margin-top:12px;max-height:190px;object-fit:cover;" width="2076" height="2059" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -550,7 +560,7 @@
               <span class="caption-dot">Little Smiles Adventure</span>
               <h2 style="margin-top:8px;font-size:clamp(1.9rem,3.3vw,3rem);">Brave visits for kids, <span class="serif-italic">peace of mind</span> for parents.</h2>
             </div>
-            <span class="caption-dot" data-kid-count>0 of 5 smiles shined</span>
+            <span class="caption-dot" data-kid-count aria-live="polite">0 of 5 smiles shined</span>
           </div>
 
           <div class="kids-trail-wrap" aria-hidden="true">
@@ -590,24 +600,24 @@
               <span class="sparkle-burst" aria-hidden="true">✦</span>
               <svg width="40" height="40" viewBox="0 0 56 56" fill="none" aria-hidden="true"><path d="M18 14C13 14 10 19 11 27C12 36 16 46 20 46C23 46 25 38 28 38C31 38 33 46 36 46C40 46 44 36 45 27C46 19 43 14 38 14C34 14 31 16 28 16C25 16 22 14 18 14Z" fill="#F6F4EF" stroke="#004A59" stroke-width="2"/><circle cx="23" cy="25" r="2" fill="#004A59"/><circle cx="33" cy="25" r="2" fill="#004A59"/></svg>
               <strong>Sunny Smile</strong>
-              <span style="font-size:0.78rem;color:var(--muted);">Calm Laughing Air</span>
+              <span style="font-size:0.78rem;color:var(--muted);">Comfort Options</span>
             </button>
             <button class="smile-tooth-btn" type="button" data-smile-index="4" aria-pressed="false">
               <span class="sparkle-burst" aria-hidden="true">✦</span>
               <svg width="40" height="40" viewBox="0 0 56 56" fill="none" aria-hidden="true"><path d="M18 14C13 14 10 19 11 27C12 36 16 46 20 46C23 46 25 38 28 38C31 38 33 46 36 46C40 46 44 36 45 27C46 19 43 14 38 14C34 14 31 16 28 16C25 16 22 14 18 14Z" fill="#F6F4EF" stroke="#004A59" stroke-width="2"/><circle cx="23" cy="25" r="2" fill="#004A59"/><circle cx="33" cy="25" r="2" fill="#004A59"/></svg>
               <strong>Super Star</strong>
-              <span style="font-size:0.78rem;color:var(--muted);">Cavity Shields</span>
+              <span style="font-size:0.78rem;color:var(--muted);">Protecting Teeth</span>
             </button>
           </div>
 
           <div class="kids-story-bar" aria-live="polite">
             <div style="max-width:600px;">
               <h3 data-kid-story-title style="font-size:1.35rem;">1. Front Giggle — Living-Room Welcome</h3>
-              <p data-kid-story-text style="margin:4px 0 0;color:var(--muted);font-size:0.94rem;">Kids start in our cozy sage living room with pink children's chairs and natural daylight — zero harsh buzzers.</p>
+              <p data-kid-story-text style="margin:4px 0 0;color:var(--muted);font-size:0.94rem;">Start with a warm welcome in the waiting area and get comfortable before your visit.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <button class="paren-pill paren-pill--outline" type="button" data-cert-toggle>Brave Certificate</button>
-              <button class="paren-pill" type="button" data-open-booking data-service="Family Cleaning & Exam">( Book Child's Visit )</button>
+              <button class="paren-pill" type="button" data-open-booking data-service="Children&#x27;s Visit" aria-controls="booking-modal">( Book Child's Visit )</button>
             </div>
           </div>
 
@@ -619,8 +629,8 @@
           <div class="cert-box" data-cert-box>
             <strong style="font-size:1.15rem;">Download Printable Brave Smile Explorer Certificate (PNG)</strong>
             <div class="cert-controls">
-              <label class="sr-only" for="kid-cert-name">Child's first name</label>
-              <input id="kid-cert-name" type="text" placeholder="Child's first name (e.g., Maya)">
+              <label class="sr-only" for="kid-cert-name">Sample certificate name</label>
+              <input id="kid-cert-name" type="text" value="Brave Explorer" readonly autocomplete="off" aria-label="Sample certificate name">
               <button class="paren-pill" type="button" data-kid-cert-btn>Download Certificate (PNG)</button>
             </div>
             <img class="cert-preview" data-cert-preview src="favicon.svg" alt="Preview of child's personalized Brave Smile Explorer Certificate">
@@ -636,14 +646,14 @@
           <span class="caption-dot">Patients &amp; Coverage</span>
           <div>
             <h2>Behind Every Smile <span class="serif-italic">There’s Trust</span></h2>
-            <p>Check your insurance network, calculate uninsured family savings, or explore our bilingual Korean care.</p>
+            <p>Explore listed insurance networks, estimate annual membership fees, and learn about Korean-language consultations.</p>
           </div>
         </div>
 
         <div class="bento-4">
           <!-- Wide photo spanning 2 cols -->
           <div class="bento-photo bento-span-2">
-            <img src="media/office-interior.webp" alt="Oak Hill Family Dentistry living-room waiting lounge with kids' seating">
+            <img src="media/office-interior.webp" alt="Oak Hill Family Dentistry living-room waiting lounge with kids' seating" width="669" height="672" loading="lazy" decoding="async">
           </div>
 
           <!-- Google Proof Card -->
@@ -651,7 +661,7 @@
             <div>
               <div class="stars" aria-hidden="true">★★★★★</div>
               <h3 style="margin-top:10px;font-size:2.1rem;">4.9 / 5.0</h3>
-              <p style="margin:6px 0 0;color:var(--muted);">Across <strong>534 Google Reviews</strong> in Newnan — praised for honest plans, gentle staff, and low-stress care.</p>
+              <p style="margin:6px 0 0;color:var(--muted);"><strong>534 Google reviews</strong> as listed on the practice’s website. Read patient experiences directly on Google.</p>
             </div>
             <a class="paren-btn roll-link" href="https://maps.app.goo.gl/odX9vrdHjM4uw9Lb7" target="_blank" rel="noopener"><span class="roll-text"><span>( Read Google Reviews )</span></span></a>
           </article>
@@ -659,13 +669,13 @@
           <!-- Korean Care Card -->
           <article class="bento-card" id="korean-care">
             <div>
-              <span class="caption-dot">뉴난 한인 치과</span>
-              <h3 style="margin-top:10px;">English &amp; <span class="serif-italic">한국어</span></h3>
-              <p style="margin:8px 0 0;color:var(--muted);font-size:0.94rem;">Dr. Jin provides bilingual consultations and Korean-language intake forms.</p>
+              <span class="caption-dot"><span lang="ko">뉴난 한인 치과</span></span>
+              <h3 style="margin-top:10px;">English &amp; <span class="serif-italic"><span lang="ko">한국어</span></span></h3>
+              <p style="margin:8px 0 0;color:var(--muted);font-size:0.94rem;"><span lang="ko">한국어 상담을 원하시면 예약 시 말씀해 주세요.</span> Korean-language consultations with Dr. Jin are available by request.</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button class="paren-pill" type="button" data-open-booking data-lang="Korean (한국어)" style="min-height:40px;font-size:0.84rem;">한국어 예약</button>
-              <a class="paren-btn" href="https://www.oakhillfamilydmd.com/wp-content/uploads/2025/01/New-Patient-Form-Korean.pdf" target="_blank" rel="noopener" style="font-size:0.84rem;">한국어 PDF</a>
+              <button class="paren-pill" type="button" data-open-booking data-lang="Korean (한국어)" style="min-height:40px;font-size:0.84rem;" lang="ko" aria-controls="booking-modal">한국어 상담 요청</button>
+              <a class="paren-btn" href="https://www.oakhillfamilydmd.com/wp-content/uploads/2025/01/New-Patient-Form-Korean.pdf" target="_blank" rel="noopener" style="font-size:0.84rem;"><span lang="ko">한국어</span> PDF</a>
             </div>
           </article>
 
@@ -673,7 +683,7 @@
           <article class="bento-card bento-span-2" id="membership-calc">
             <div>
               <span class="caption-dot">Oak Hill Smiles Membership</span>
-              <h3 style="margin-top:8px;">Calculate Uninsured Family Savings</h3>
+              <h3 style="margin-top:8px;">Estimate Annual Membership Fees</h3>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
                 <div class="stepper-row">
                   <span><strong>Adult (18+)</strong> · $399/yr</span>
@@ -701,22 +711,24 @@
                 </div>
               </div>
             </div>
-            <div class="calc-total-bar">
+            <p style="font-size:0.84rem;color:var(--muted);margin:10px 0 0;">For patients without dental insurance; not insurance. Adult and child plans include listed preventive benefits. Periodontal benefits differ; ask the office about age 17, eligibility, exclusions and current terms.</p>
+            <div class="calc-total-bar" aria-live="polite">
               <span>Annual Total: <strong data-calc-total>$1,396/yr</strong></span>
-              <span>Est. Savings*: <strong data-calc-savings>~$834/yr</strong></span>
+              <span><a href="https://www.oakhillfamilydmd.com/in-house-membership/" target="_blank" rel="noopener" style="text-decoration:underline;">Official plan details</a></span>
             </div>
           </article>
 
           <article class="bento-card bento-span-2" id="insurance">
             <div>
-              <span class="caption-dot">Live Insurance Lookup</span>
-              <h3 style="margin-top:8px;">40+ PPOs, Medicare Advantage &amp; VA</h3>
+              <span class="caption-dot">Insurance Plan Directory</span>
+              <h3 style="margin-top:8px;">PPO, Medicare Advantage &amp; VA</h3>
               <label class="sr-only" for="insurer-search">Search dental insurance</label>
-              <input class="search-input" id="insurer-search" type="search" placeholder="Search Aetna, Anthem, Cigna, MetLife, Medicare, VA..." style="margin-top:10px;">
-              <p id="insurer-status" style="margin:6px 0 8px;font-size:0.78rem;color:var(--muted);"></p>
-              <div class="insurer-chips" id="insurer-list" aria-live="polite"></div>
+              <input class="search-input" id="insurer-search" type="search" placeholder="Search Aetna, Cigna, Medicare Advantage, VA…" style="margin-top:10px;" aria-controls="insurer-list" aria-describedby="insurer-status">
+              <p id="insurer-status" style="margin:6px 0 8px;font-size:0.78rem;color:var(--muted);" role="status" aria-live="polite" aria-atomic="true"></p>
+              <div class="insurer-chips" id="insurer-list" role="region" tabindex="0" aria-label="Listed insurance plans"></div>
+              <p style="color:var(--muted);font-size:0.84rem;margin:10px 0 0;">Network listings are not coverage verification. Exact benefits, participation and costs vary; Original Medicare generally does not cover routine dental care. <a href="https://www.oakhillfamilydmd.com/insurance-financing/" target="_blank" rel="noopener" style="text-decoration:underline;">Official insurance information</a>.</p>
             </div>
-            <div style="font-size:0.84rem;color:var(--muted);">Also accepting <strong>CareCredit</strong>, <strong>Cherry</strong> &amp; <strong>Sunbit</strong>.</div>
+            <div style="font-size:0.84rem;color:var(--muted);">Financing options include <strong>CareCredit</strong>, <strong>Cherry</strong> &amp; <strong>Sunbit</strong>, subject to provider approval. <a href="https://www.oakhillfamilydmd.com/payment-options/" style="text-decoration:underline;" target="_blank" rel="noopener">Payment options</a>.</div>
           </article>
         </div>
       </div>
@@ -728,12 +740,13 @@
         <div class="intro-top">
           <span class="caption-dot">Team</span>
           <h2 class="intro-statement" style="font-size:clamp(1.75rem,3vw,2.65rem);">
-            Our team of <span class="serif-italic">caring professionals</span> is dedicated to giving Coweta County families <span class="serif-italic">personalized, unhurried</span> dental care.
+            Meet Dr. Mike Jin and discover the <span class="serif-italic">care experience</span> behind Oak Hill’s <span class="serif-italic">family-centered dentistry.</span>
           </h2>
         </div>
 
+        <p style="color:var(--muted);font-size:0.9rem;margin:0 0 18px;">Dr. Jin’s portrait and office photos depict the real practice. Additional portraits illustrate care roles, not actual staff members.</p>
         <div class="team-showcase">
-          <div class="team-col-left">
+          <div class="team-col-left" aria-live="polite" aria-atomic="true">
             <div>
               <div class="serif-italic" data-team-prefix style="font-size:3rem;color:var(--teal);">Dr.</div>
               <h3 data-team-name style="font-size:2.1rem;margin-top:2px;">Mike Jin, DMD</h3>
@@ -747,7 +760,7 @@
           </div>
 
           <div class="team-portrait-box">
-            <img data-team-photo src="media/dr-mike-jin.jpg" alt="Dr. Mike Jin, DMD portrait">
+            <img data-team-photo src="media/dr-mike-jin.jpg" alt="Dr. Mike Jin, DMD portrait" width="1875" height="2560" loading="lazy" decoding="async">
           </div>
 
           <div class="team-col-right">
@@ -772,7 +785,7 @@
 
     <!-- 7. NOVA FULL-BLEED FINAL CTA BANNER -->
     <section class="nova-cta-banner">
-      <img src="media/office-exterior.jpg" alt="Oak Hill Family Dentistry red brick pavilion at 65 Oak Hill Blvd, Newnan">
+      <img src="media/office-exterior.jpg" alt="Oak Hill Family Dentistry red brick pavilion at 65 Oak Hill Blvd, Newnan" width="669" height="672" loading="lazy" decoding="async">
       <div class="nova-hero-veil" aria-hidden="true"></div>
       <div class="container">
         <div class="nova-hero-grid">
@@ -785,7 +798,7 @@
           <div class="nova-hero-sub">
             <p>Mon 9 AM – 6 PM · Tue–Wed 8 AM – 5 PM · Thu 7 AM – 3 PM<br>65 Oak Hill Blvd, Newnan, GA 30265 (Near Hwy 34 &amp; SummerGrove)</p>
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <button class="paren-pill paren-pill--light" type="button" data-open-booking>( Book an Appointment )</button>
+              <button class="paren-pill paren-pill--light" type="button" data-open-booking aria-controls="booking-modal">( Book an Appointment )</button>
               <a class="paren-btn roll-link" href="book.html" style="color:var(--white);"><span class="roll-text"><span>( Hours &amp; Directions )</span></span></a>
             </div>
           </div>
@@ -827,76 +840,69 @@
 
       <div class="footer-bottom">
         <span>© 2026 Oak Hill Family Dentistry · Dr. Mike Jin, DMD · 4.9 ★ (534 Google Reviews)</span>
-        <span>Mon 9–6 · Tue–Wed 8–5 · Thu 7–3 · Closed Dec 24 – Jan 4</span>
+        <span>Mon 9–6 · Tue–Wed 8–5 · Thu 7–3 · Holiday hours may vary</span>
       </div>
     </div>
   </footer>
 
-  <!-- NOVA 3-STEP DEEP TEAL BOOKING MODAL (Wired Live to AWS Lambda) -->
-  <div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+  <!-- Three-step local appointment demonstration -->
+  <div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" inert aria-hidden="true">
     <div class="booking-box">
       <button class="modal-close" type="button" data-modal-close aria-label="Close booking modal">×</button>
 
       <aside class="step-rail" aria-label="Booking progress">
-        <div class="step-node is-active" data-step-node="1">Service</div>
-        <div class="step-node" data-step-node="2">Contact details</div>
-        <div class="step-node" data-step-node="3">Confirmation</div>
+        <div class="step-node is-active" data-step-node="1">Visit details</div>
+        <div class="step-node" data-step-node="2">Sample contact</div>
+        <div class="step-node" data-step-node="3">Preview receipt</div>
       </aside>
 
       <div>
-        <h2 id="modal-heading" style="color:var(--white);font-size:2.35rem;">Book an <span class="serif-italic">Appointment</span></h2>
+        <h2 id="modal-heading" style="color:var(--white);font-size:2.35rem;">Preview a <span class="serif-italic">visit request</span></h2>
 
-        <form data-modal-form>
+        <form data-modal-form method="dialog" autocomplete="off" aria-describedby="m-preview-note">
+          <p id="m-preview-note" data-booking-sample>This is a design preview using fixed sample contact details. No real appointment is scheduled or sent. To arrange a visit, <a href="https://www.oakhillfamilydmd.com/book-an-appointment/" target="_blank" rel="noopener">use the official practice booking page</a> or call <a href="tel:7702518767">770-251-8767</a>.</p>
           <div class="modal-step-pane is-active" data-step-pane="1">
-            <p style="margin:8px 0 0;color:var(--muted-on-teal);">1. Select your treatment focus, preferred Mon–Thu window, and language:</p>
-            <div class="treatment-pick-grid">
-              <label class="pick-chip"><input type="radio" name="visitType" value="Family Cleaning & Exam" checked><span>Family Cleaning</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain"><span>Emergency</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="$49 3D Implant Consult"><span>$49 Implant</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="$449 GLO Whitening"><span>$449 GLO</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces"><span>Clear Aligners</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling"><span>Crowns &amp; Fillings</span></label>
+            <p data-step-heading tabindex="-1" style="margin:8px 0;color:var(--cream);font-weight:600;">1. Choose your sample visit</p>
+            <fieldset style="border:0;padding:0;margin:0;min-width:0;">
+              <legend class="sr-only">Type of visit</legend>
+              <div class="treatment-pick-grid"><label class="pick-chip"><input type="radio" name="visitType" value="Family Cleaning &amp; Exam" checked><span>Family cleaning &amp; exam</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Children&#x27;s Visit"><span>Children’s visit</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain"><span>Urgent dental concern</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="$49 Implant Consult"><span>$49 implant consultation</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="$449 GLO Whitening"><span>$449 whitening</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces"><span>Clear aligners / braces</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling"><span>Crowns &amp; fillings</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Cosmetic / Veneers"><span>Cosmetic / veneers</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Sedation / Dental Anxiety"><span>Comfort &amp; sedation options</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership"><span>Oak Hill Smiles membership</span></label></div>
+            </fieldset>
+            <div data-booking-urgent hidden role="status">
+      <strong>Dental pain or an urgent concern?</strong> Call <a href="tel:7702518767">770-251-8767</a> during office hours to ask about availability. This concept does not send a request or schedule care. For a life-threatening emergency, call 911.
+    </div>
+            <div class="light-form-grid" style="margin-bottom:16px;">
+              <div class="modal-field"><label for="m-day">Preferred day</label><select id="m-day" name="preferredDay"><option value="Monday (9 AM – 6 PM)">Monday (9 AM – 6 PM)</option><option value="Tuesday (8 AM – 5 PM)">Tuesday (8 AM – 5 PM)</option><option value="Wednesday (8 AM – 5 PM)">Wednesday (8 AM – 5 PM)</option><option value="Thursday (7 AM – 3 PM)">Thursday (7 AM – 3 PM)</option></select></div>
+              <div class="modal-field"><label for="m-time">Preferred time</label><select id="m-time" name="preferredTime"><option value="Any available time">Any available time</option><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option></select></div>
+              <div class="modal-field"><label for="m-lang">Language / 언어</label><select id="m-lang" name="language"><option value="English">English</option><option value="Korean (한국어)" lang="ko">Korean (한국어)</option></select></div>
             </div>
-            <div class="light-form-grid" style="margin-bottom:18px;">
-              <div class="modal-field">
-                <label for="m-day">Preferred Window</label>
-                <select id="m-day" name="preferredDay">
-                  <option value="Monday (9 AM – 6 PM)">Monday (9 AM – 6 PM)</option>
-                  <option value="Tuesday (8 AM – 5 PM)">Tuesday (8 AM – 5 PM)</option>
-                  <option value="Wednesday (8 AM – 5 PM)">Wednesday (8 AM – 5 PM)</option>
-                  <option value="Thursday (7 AM – 3 PM)">Thursday (7 AM – 3 PM)</option>
-                </select>
-              </div>
-              <div class="modal-field">
-                <label for="m-lang">Language / 언어</label>
-                <select id="m-lang" name="language">
-                  <option value="English">English</option>
-                  <option value="Korean (한국어)">Korean (한국어)</option>
-                </select>
-              </div>
-            </div>
-            <button class="paren-pill paren-pill--light" type="button" data-step-next>( Next: Contact Details )</button>
+            <button class="paren-pill paren-pill--light" type="button" data-step-next>( Next: sample contact )</button>
           </div>
-
-          <div class="modal-step-pane" data-step-pane="2">
-            <p style="margin:8px 0 0;color:var(--muted-on-teal);">2. Enter your contact details for an instant confirmation reference:</p>
-            <div class="modal-inputs-3">
-              <div class="modal-field"><label for="m-name">Name *</label><input id="m-name" name="fullName" type="text" required placeholder="Full name"></div>
-              <div class="modal-field"><label for="m-phone">Phone *</label><input id="m-phone" name="phone" type="tel" required placeholder="(770) 000-0000"></div>
-              <div class="modal-field"><label for="m-email">Email (Optional)</label><input id="m-email" name="email" type="email" placeholder="name@example.com"></div>
-            </div>
-            <div class="modal-field" style="margin-bottom:18px;">
-              <label for="m-notes">Notes (Kids' ages, insurance, or anxiety comfort)</label>
-              <textarea id="m-notes" name="notes" rows="2" placeholder="Optional notes..."></textarea>
-            </div>
+          <div class="modal-step-pane" data-step-pane="2" hidden inert>
+            <p data-step-heading tabindex="-1" style="margin:8px 0;color:var(--cream);font-weight:600;">2. Review the fixed sample contact</p>
+            <p style="color:var(--muted-on-teal);font-size:.9rem;">No personal information is needed for this demonstration.</p>
+            <div class="modal-inputs-3"><div class="modal-field"><label for="m-name">Sample name</label><input id="m-name" name="fullName" type="text" value="Sample Patient" readonly autocomplete="off" data-demo-contact></div>
+<div class="modal-field"><label for="m-phone">Sample phone</label><input id="m-phone" name="phone" type="tel" value="770-555-0100" readonly autocomplete="off" data-demo-contact></div>
+<div class="modal-field"><label for="m-email">Sample email</label><input id="m-email" name="email" type="email" value="patient@example.com" readonly autocomplete="off" data-demo-contact></div></div>
+            <div data-sample-guard hidden role="alert">
+      <strong>Restore the sample contact details</strong><p>This preview only accepts the provided example contact. Do not enter personal information.</p>
+      <button class="paren-pill" type="button" data-restore-sample style="color:var(--cream);border-color:var(--cream);">Restore sample details</button>
+    </div>
             <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <button class="paren-pill" type="button" data-step-back style="border-color:var(--cream);">( Back )</button>
-              <button class="paren-pill paren-pill--light" type="submit">( Submit Request )</button>
+              <button class="paren-pill" type="button" data-step-back style="border-color:var(--cream);color:var(--cream);">( Back )</button>
+              <button class="paren-pill paren-pill--light" type="submit" disabled>( Preview request )</button>
             </div>
           </div>
-
-          <div class="modal-step-pane" data-step-pane="3">
-            <div data-modal-confirm></div>
+          <div class="modal-step-pane" data-step-pane="3" hidden inert>
+            <div data-modal-confirm hidden></div>
           </div>
         </form>
       </div>
@@ -905,40 +911,38 @@
 
   <!-- Bilingual Voice & Chat Concierge -->
   <button class="concierge-fab" id="concierge-fab" type="button" aria-expanded="false" aria-controls="concierge-panel">
-    Ask Oak Hill · EN / 한국어
+    Ask Oak Hill · EN / <span lang="ko">한국어</span>
   </button>
 
-  <section class="concierge-panel" id="concierge-panel" role="dialog" aria-label="Oak Hill Virtual Concierge">
+  <section class="concierge-panel" id="concierge-panel" role="dialog" aria-label="Oak Hill Virtual Concierge" inert aria-hidden="true">
     <div class="concierge-head">
       <div>
         <strong style="font-size:1rem;">Oak Hill Virtual Concierge</strong>
-        <div style="font-size:0.74rem;color:var(--muted-on-teal);">Office info only (not medical advice)</div>
+        <div style="font-size:0.74rem;color:var(--muted-on-teal);">Office info only · Do not enter personal or medical details.</div>
       </div>
       <button id="concierge-close" type="button" aria-label="Close concierge" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:transparent;color:var(--white);cursor:pointer;">×</button>
     </div>
     <div class="concierge-tools">
-      <button class="concierge-lang-btn is-active" type="button" data-concierge-lang="en">English</button>
-      <button class="concierge-lang-btn" type="button" data-concierge-lang="ko">한국어</button>
+      <button class="concierge-lang-btn is-active" type="button" data-concierge-lang="en" aria-pressed="true" lang="en">English</button>
+      <button class="concierge-lang-btn" type="button" data-concierge-lang="ko" aria-pressed="false" lang="ko">한국어</button>
       <button class="concierge-lang-btn" id="concierge-speak" type="button" aria-pressed="false" style="margin-left:auto;">Voice Off</button>
     </div>
-    <div class="concierge-log" id="concierge-log" aria-live="polite"></div>
+    <div class="concierge-log" id="concierge-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Office information conversation"></div>
     <div class="concierge-chips">
       <button class="concierge-chip" type="button" data-concierge-q="Do you take Medicare Advantage & VA?">Medicare &amp; VA?</button>
       <button class="concierge-chip" type="button" data-concierge-q="How do you help nervous kids?">Kids comfort?</button>
       <button class="concierge-chip" type="button" data-concierge-q="Tell me about the $49 Implant Consult">$49 Implant?</button>
-      <button class="concierge-chip" type="button" data-concierge-q="한국어 진료 안내">한국어 안내</button>
+      <button class="concierge-chip" type="button" data-concierge-q="한국어 진료 안내"><span lang="ko">한국어 안내</span></button>
     </div>
     <form class="concierge-form" id="concierge-form">
       <label class="sr-only" for="concierge-input">Ask Oak Hill Family Dentistry</label>
-      <input id="concierge-input" type="text" placeholder="Ask hours, insurance, kids...">
-      <button class="concierge-lang-btn" id="concierge-mic" type="button" aria-label="Ask by voice">Mic</button>
+      <input id="concierge-input" type="text" placeholder="Ask about hours or care" maxlength="180" autocomplete="off">
       <button class="paren-pill" type="submit" style="min-height:40px;padding:0 16px;">Ask</button>
     </form>
   </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+
+
   <script src="scan-studio.js" defer></script>
   <script src="concierge.js" defer></script>
   <script src="app.js" defer></script>

@@ -1,12 +1,11 @@
 /* ==========================================================================
    Oak Hill Family Dentistry v2 — Nova Flow Interactive Engine
-   Lenis + GSAP ScrollTrigger + Services Wipe + Team 01/05 Slider +
-   3-Step Deep Teal Lambda Booking Modal + Before/After + Kids + Membership + Insurance
+   Native motion + Services Wipe + Team 01/05 Slider +
+   3-Step Deep Teal Local Booking Preview + Before/After + Kids + Membership + Insurance
    ========================================================================== */
 
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const BOOKING_API_URL = "https://g3rxwuwlkzxxknvkm77t3wsqb40xnhyv.lambda-url.us-east-2.on.aws/";
 
   function escapeHtml(str) {
     return String(str || "")
@@ -28,90 +27,126 @@
       onScroll();
     }
 
-    if (prefersReduced) return;
+    if (prefersReduced || typeof IntersectionObserver !== "function") return;
 
-    if (window.Lenis) {
-      const lenis = new window.Lenis({
-        duration: 1.05,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true
-      });
-      if (window.gsap && window.ScrollTrigger) {
-        lenis.on("scroll", window.ScrollTrigger.update);
-        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-        window.gsap.ticker.lagSmoothing(0);
-      }
-    }
-
-    if (window.gsap && window.ScrollTrigger) {
-      const { gsap, ScrollTrigger } = window;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const heroImg = document.querySelector(".nova-hero-media img");
-      if (heroImg) {
-        gsap.fromTo(heroImg, { scale: 1.08 }, { scale: 1, duration: 1.25, ease: "power2.out" });
-      }
-
-      const introThumb = document.querySelector(".intro-thumb img");
-      if (introThumb) {
-        gsap.from(introThumb, {
-          scale: 0.9,
-          duration: 0.9,
-          ease: "power2.out",
-          scrollTrigger: { trigger: ".intro-thumb", start: "top 88%", once: true }
-        });
-      }
-
-      gsap.utils.toArray("[data-reveal]").forEach((el) => {
-        gsap.from(el, {
-          y: 20,
-          duration: 0.65,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: el, start: "top 92%", once: true }
-        });
-      });
-
-      const oakley = document.getElementById("oakley-buddy");
-      const kidsTrail = document.getElementById("kids-adventure");
-      if (oakley && kidsTrail) {
-        gsap.to(oakley, {
-          x: () => Math.max(0, kidsTrail.clientWidth - 125),
-          y: -8,
-          rotation: 7,
-          ease: "none",
-          scrollTrigger: {
-            trigger: kidsTrail,
-            start: "top 85%",
-            end: "bottom 25%",
-            scrub: 0.7
+    // No animation library or continuous animation loop on startup. A short
+    // native reveal only runs once, after the critical page has rendered.
+    const startMotion = () => {
+      const observer = new IntersectionObserver((entries, self) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          self.unobserve(target);
+          if (typeof target.animate === "function") {
+            target.animate([{ transform: "translateY(12px)" }, { transform: "translateY(0)" }],
+              { duration: 360, easing: "cubic-bezier(.2,.7,.2,1)" });
           }
-        });
+        }
+      }, { threshold: 0.12 });
+      for (const el of document.querySelectorAll("[data-reveal]")) {
+        // The first screen must not shift after the site paints.
+        if (el.getBoundingClientRect().top > window.innerHeight) observer.observe(el);
       }
-    }
+    };
+    const deferMotion = () => {
+      if (typeof requestIdleCallback === "function") requestIdleCallback(startMotion, { timeout: 1800 });
+      else setTimeout(startMotion, 500);
+    };
+    if (document.readyState === "complete") deferMotion();
+    else window.addEventListener("load", deferMotion, { once: true });
   }
 
   /* ------------------------------------------------------------------------
-     2. Mobile Full-Screen Overlay Drawer
+     2. Shared keyboard-safe mobile drawer & booking overlay
      ------------------------------------------------------------------------ */
+  let activeOverlay = null;
+  function isVisible(el) {
+    return el instanceof HTMLElement && !el.closest("[hidden], [inert]") &&
+      el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
+  }
+
+  function focusable(root) {
+    return Array.from(root.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]"))
+      .filter(el => el.tabIndex >= 0 && isVisible(el));
+  }
+
+  function focusSafely(el) {
+    if (isVisible(el)) el.focus({ preventScroll: true });
+  }
+
+  function closeOverlay(root, restoreFocus = true) {
+    if (!activeOverlay || activeOverlay.root !== root) return null;
+    const state = activeOverlay;
+    activeOverlay = null;
+    root.classList.remove("is-open");
+    root.inert = true;
+    root.setAttribute("aria-hidden", "true");
+    if (state.trigger) state.trigger.setAttribute("aria-expanded", "false");
+    for (const [element, wasInert] of state.inertStates) element.inert = wasInert;
+    root.inert = true;
+    document.body.style.overflow = state.overflow;
+    if (restoreFocus) focusSafely(state.returnFocus);
+    return state.returnFocus;
+  }
+
+  function openOverlay(root, trigger) {
+    if (activeOverlay?.root === root) return;
+    const returnFocus = activeOverlay
+      ? closeOverlay(activeOverlay.root, false)
+      : (isVisible(trigger) ? trigger : document.activeElement);
+    const inertStates = Array.from(document.body.children)
+      .filter(el => el !== root && !["SCRIPT", "STYLE"].includes(el.tagName))
+      .map(el => [el, el.inert]);
+    activeOverlay = { root, trigger, returnFocus, inertStates, overflow: document.body.style.overflow };
+    root.inert = false;
+    root.removeAttribute("aria-hidden");
+    root.classList.add("is-open");
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+    for (const [el] of inertStates) el.inert = true;
+    document.body.style.overflow = "hidden";
+    focusSafely(focusable(root)[0] || root);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (!activeOverlay) return;
+    const { root } = activeOverlay;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeOverlay(root);
+    } else if (event.key === "Tab") {
+      const stops = focusable(root);
+      if (!stops.length) { event.preventDefault(); focusSafely(root); return; }
+      const current = document.activeElement;
+      const first = stops[0], last = stops[stops.length - 1];
+      if (event.shiftKey && (current === first || !root.contains(current))) {
+        event.preventDefault();
+        focusSafely(last);
+      } else if (!event.shiftKey && (current === last || !root.contains(current))) {
+        event.preventDefault();
+        focusSafely(first);
+      }
+    }
+  }, true);
+
+  document.addEventListener("focusin", (event) => {
+    if (activeOverlay && !activeOverlay.root.contains(event.target)) {
+      focusSafely(focusable(activeOverlay.root)[0] || activeOverlay.root);
+    }
+  });
+
   function initMobileDrawer() {
     const btn = document.querySelector("[data-mobile-open]");
     const drawer = document.getElementById("mobile-drawer");
     const closeBtn = document.querySelector("[data-mobile-close]");
     if (!btn || !drawer) return;
-
-    const setOpen = (open) => {
-      drawer.classList.toggle("is-open", open);
-      btn.setAttribute("aria-expanded", String(open));
-      document.body.style.overflow = open ? "hidden" : "";
-    };
-
-    btn.addEventListener("click", () => setOpen(true));
-    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+    drawer.inert = true;
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.tabIndex = -1;
+    btn.addEventListener("click", () => openOverlay(drawer, btn));
+    if (closeBtn) closeBtn.addEventListener("click", () => closeOverlay(drawer));
     drawer.addEventListener("click", (e) => {
-      if (e.target.closest("a") || e.target.closest("[data-open-booking]") || e.target.closest("[data-open-concierge]")) {
-        setOpen(false);
-      }
+      if (e.target.closest("a") && !e.target.closest("[data-open-booking]")) closeOverlay(drawer);
+      if (e.target.closest("[data-open-concierge]")) closeOverlay(drawer);
     });
   }
 
@@ -129,14 +164,7 @@
       };
       card.addEventListener("mouseenter", activate);
       card.addEventListener("focusin", activate);
-      card.addEventListener("click", (e) => {
-        const preset = card.getAttribute("data-service-preset");
-        if (e.target.closest("[data-open-booking]") || card.classList.contains("is-active")) {
-          if (window.openBookingModal && preset) window.openBookingModal(preset);
-        } else {
-          activate();
-        }
-      });
+
     });
   }
 
@@ -151,43 +179,43 @@
       specs: ["Family & Kids", "3D Implants", "Cosmetics & Crowns"],
       photo: "media/dr-mike-jin.jpg",
       alt: "Dr. Mike Jin, DMD portrait at Oak Hill Family Dentistry",
-      bio: "Born in South Korea and raised in Georgia, Dr. Jin studied architecture before graduating from the Dental College of Georgia (2021). Fluent in English and Korean, he leads calm, zero-upsell care in Newnan."
+      bio: "Born in South Korea and raised in Georgia, Dr. Jin studied architecture before earning his DMD from the Dental College of Georgia in 2021. He brings a thoughtful approach to family dentistry and welcomes patients in English and Korean."
     },
     {
       prefix: "Care",
       name: "Preventive Hygiene",
-      role: "Gentle Cleanings & Gum Wellness (Concept Role)",
+      role: "Illustrative Care Role · Preventive Hygiene",
       specs: ["Adult Prophylaxis", "Periodontal Care", "Digital X-Rays"],
       photo: "media/team-hygienist.jpg",
-      alt: "Concept portrait representing Oak Hill preventive dental hygienist",
-      bio: "Unhurried preventive visits designed to keep gums healthy, polish away stains gently, and teach children lifelong brushing confidence."
+      alt: "Illustrative concept portrait for preventive hygiene",
+      bio: "Routine preventive visits may include cleaning, gum-health checks and guidance to support healthy habits between visits. This profile illustrates a care role, not an actual staff introduction."
     },
     {
       prefix: "Kids",
-      name: "Pediatric & Comfort",
-      role: "Child-Friendly Care Specialist (Concept Role)",
+      name: "Children’s Care",
+      role: "Illustrative Care Role · Child-Friendly Dentistry",
       specs: ["Tell-Show-Do", "Sealants & Fluoride", "Nitrous Support"],
       photo: "media/team-pediatric.jpg",
-      alt: "Concept portrait representing Oak Hill pediatric comfort specialist",
-      bio: "Turns first checkups into calm milestones using kid-friendly language, parent chairside welcome, and gentle relaxation support."
+      alt: "Illustrative concept portrait for child-friendly family dentistry",
+      bio: "Child-friendly explanations and gradual introductions help younger patients get comfortable with their dental visits. Appropriate comfort options can be discussed with the dentist; this portrait represents a concept role."
     },
     {
       prefix: "3D",
       name: "Implant & Scan Guide",
-      role: "Digital Diagnostics Coordinator (Concept Role)",
-      specs: ["3D CBCT Scans", "SureSmile Aligners", "Restorative Plans"],
+      role: "Illustrative Care Role · Digital Diagnostics",
+      specs: ["3D CBCT Scans", "Clear Aligners", "Restorative Plans"],
       photo: "media/team-implant-coord.jpg",
-      alt: "Concept portrait representing 3D dental imaging coordinator",
-      bio: "Captures putty-free 3D intraoral scans and 3D CBCT evaluations so patients see clear visuals before deciding on implants or aligners."
+      alt: "Illustrative concept portrait for digital dental imaging",
+      bio: "Digital intraoral scans and 3D imaging, when clinically appropriate, can help the dentist explain options for implants or aligners. This profile illustrates a care role."
     },
     {
       prefix: "Desk",
       name: "Patient Concierge",
-      role: "Insurance, VA & Scheduling (Concept Role)",
+      role: "Illustrative Care Role · Patient Support",
       specs: ["PPO & Medicare", "VA Community Care", "Oak Hill Smiles"],
       photo: "media/team-concierge.jpg",
-      alt: "Concept portrait representing Oak Hill patient concierge",
-      bio: "Verifies PPO, Medicare Advantage, VACCN, and uninsured membership savings upfront — in English or with Korean forms."
+      alt: "Illustrative concept portrait for patient support",
+      bio: "A helpful starting point for questions about listed insurance networks, payment options and available membership plans. The office must confirm individual benefits and eligibility."
     }
   ];
 
@@ -214,7 +242,7 @@
       if (roleEl) roleEl.textContent = s.role;
       if (specsEl) specsEl.innerHTML = s.specs.map((item) => `<span>${item}</span>`).join("");
       if (photoEl) {
-        photoEl.src = s.photo;
+        if (photoEl.getAttribute("src") !== s.photo) photoEl.src = s.photo;
         photoEl.alt = s.alt;
       }
       if (bioEl) bioEl.textContent = s.bio;
@@ -237,197 +265,240 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Nova 3-Step Deep Teal Booking Modal -> Live AWS Lambda POST
+     5. Local-only appointment demonstration. No data transmission.
      ------------------------------------------------------------------------ */
-  function initMultiStepBookingModal() {
+  const SAMPLE_CONTACT = Object.freeze({
+    fullName: "Sample Patient", phone: "770-555-0100", email: "patient@example.com"
+  });
+  const DEFAULT_VISIT = "Family Cleaning & Exam";
+  const URGENT_VISIT = "Emergency / Tooth Pain";
+
+  function formSelection(form) {
+    const value = (name, fallback) => {
+      const field = form.elements.namedItem(name);
+      return field?.value || fallback;
+    };
+    // Only accept a predefined choice from the control's actual options.
+    const allowed = (name, fallback) => {
+      const v = value(name, fallback);
+      const controls = Array.from(form.querySelectorAll(`[name="${name}"]`));
+      const options = controls.flatMap(el => el instanceof HTMLSelectElement
+        ? Array.from(el.options).map(option => option.value) : [el.value]);
+      return options.includes(v) ? v : fallback;
+    };
+    return {
+      visitType: allowed("visitType", DEFAULT_VISIT),
+      preferredDay: allowed("preferredDay", "Monday (9 AM – 6 PM)"),
+      preferredTime: allowed("preferredTime", "Any available time"),
+      language: allowed("language", "English")
+    };
+  }
+
+  function choose(form, name, value) {
+    if (!value) return;
+    const options = Array.from(form.querySelectorAll(`[name="${name}"]`));
+    if (options[0] instanceof HTMLSelectElement) {
+      if (Array.from(options[0].options).some(o => o.value === value)) options[0].value = value;
+    } else {
+      const radio = options.find(o => o.value === value);
+      if (radio) radio.checked = true;
+    }
+  }
+
+  function updateUrgent(form) {
+    const urgent = formSelection(form).visitType === URGENT_VISIT;
+    form.querySelectorAll("[data-booking-urgent]").forEach(el => { el.hidden = !urgent; });
+  }
+
+  function sampleIsIntact(form) {
+    const fields = Array.from(form.querySelectorAll("[data-demo-contact]"));
+    return fields.length === Object.keys(SAMPLE_CONTACT).length &&
+      fields.every(field => field.readOnly && SAMPLE_CONTACT[field.name] === field.value);
+  }
+
+  function restoreSample(form) {
+    for (const field of form.querySelectorAll("[data-demo-contact]")) {
+      if (Object.hasOwn(SAMPLE_CONTACT, field.name)) {
+        field.value = SAMPLE_CONTACT[field.name];
+        field.readOnly = true;
+      }
+    }
+    form.querySelectorAll("[data-sample-guard]").forEach(el => { el.hidden = true; });
+  }
+
+  function guardSample(form) {
+    if (sampleIsIntact(form)) return true;
+    const guard = form.querySelector("[data-sample-guard]");
+    if (guard) {
+      guard.hidden = false;
+      focusSafely(guard.querySelector("button"));
+    }
+    return false;
+  }
+
+  function receiptReference(selection) {
+    const chars = JSON.stringify(selection);
+    let hash = 2166136261;
+    for (const ch of chars) {
+      hash ^= ch.charCodeAt(0);
+      hash = Math.imul(hash, 16777619);
+    }
+    return "DEMO-" + (hash >>> 0).toString(16).toUpperCase().padStart(8, "0");
+  }
+
+  function renderReceipt(container, selection, onEdit, isModal = false) {
+    const ref = receiptReference(selection);
+    const snapshot = [
+      ["Visit type", selection.visitType],
+      ["Preferred day", selection.preferredDay],
+      ["Preferred time", selection.preferredTime],
+      ["Language", selection.language],
+      ["Contact", `${SAMPLE_CONTACT.fullName} · ${SAMPLE_CONTACT.phone}`],
+      ["Preview reference", ref]
+    ];
+    const summary = ["Oak Hill Family Dentistry — Design Preview", ...snapshot.map(([k, v]) => `${k}: ${v}`),
+      "No appointment has been scheduled, and nothing has been sent."].join("\n");
+    container.innerHTML = `
+      <div data-booking-receipt>
+        <span class="caption-dot">Appointment request · Design preview</span>
+        <h3 data-receipt-heading tabindex="-1" style="margin:10px 0;font-size:clamp(1.5rem,4vw,2rem);">Your request preview is ready.</h3>
+        <p style="margin:8px 0 16px;">Here’s how an appointment request would look. <strong>No appointment has been scheduled, and nothing has been sent.</strong></p>
+        <dl style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px;">
+          ${snapshot.map(([k, v]) => `<div><dt style="font-size:.8rem;">${escapeHtml(k)}</dt><dd style="margin:3px 0 0;font-weight:600;overflow-wrap:anywhere;">${escapeHtml(v)}</dd></div>`).join("")}
+        </dl>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="paren-pill ${isModal ? "paren-pill--light" : ""}" href="https://www.oakhillfamilydmd.com/book-an-appointment/" target="_blank" rel="noopener">Open official practice booking</a>
+          <button class="paren-pill" type="button" data-edit-request ${isModal ? 'style="border-color:var(--cream);color:var(--cream);"' : ""}>Edit request</button>
+          <button class="paren-pill" type="button" data-copy-v2 ${isModal ? 'style="border-color:var(--cream);color:var(--cream);"' : ""}>Copy example</button>
+        </div>
+        <p style="margin:16px 0 0;font-size:.88rem;">For urgent concerns or real scheduling, call <a href="tel:7702518767" style="text-decoration:underline;color:inherit;">770-251-8767</a>.</p>
+      </div>`;
+    container.querySelector("[data-edit-request]").addEventListener("click", onEdit);
+    const copy = container.querySelector("[data-copy-v2]");
+    if (!navigator.clipboard?.writeText) copy.hidden = true;
+    else copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(summary); copy.textContent = "Copied"; }
+      catch { copy.textContent = "Copy unavailable"; }
+    });
+    container.hidden = false;
+    container.style.display = "";
+  }
+
+  function initBooking() {
     const modal = document.getElementById("booking-modal");
-    if (!modal) return;
+    const inlineForm = document.querySelector("[data-inline-booking]");
+    const form = modal?.querySelector("[data-modal-form]");
 
-    const closeBtn = modal.querySelector("[data-modal-close]");
-    const stepNodes = modal.querySelectorAll("[data-step-node]");
-    const panes = modal.querySelectorAll("[data-step-pane]");
-    const nextBtn = modal.querySelector("[data-step-next]");
-    const backBtn = modal.querySelector("[data-step-back]");
-    const form = modal.querySelector("[data-modal-form]");
-    const confirmBox = modal.querySelector("[data-modal-confirm]");
-
-    let step = 1;
-
-    function goToStep(n) {
-      step = n;
-      panes.forEach((p) => p.classList.toggle("is-active", Number(p.getAttribute("data-step-pane")) === step));
-      stepNodes.forEach((node) => {
-        const idx = Number(node.getAttribute("data-step-node"));
-        node.classList.toggle("is-active", idx === step);
-        node.classList.toggle("is-done", idx < step);
-      });
+    function activateForm(el) {
+      restoreSample(el);
+      updateUrgent(el);
+      el.addEventListener("change", () => updateUrgent(el));
+      el.querySelectorAll("[data-restore-sample]").forEach(btn => btn.addEventListener("click", () => {
+        restoreSample(el);
+        focusSafely(el.querySelector("[data-demo-contact]"));
+      }));
     }
 
-    window.openBookingModal = (presetService, presetLang) => {
-      if (presetService) {
-        const radio = modal.querySelector(`input[name="visitType"][value="${presetService}"]`);
-        if (radio) radio.checked = true;
-      }
-      if (presetLang) {
-        const sel = modal.querySelector('select[name="language"]');
-        if (sel) sel.value = presetLang;
-      }
-      goToStep(1);
-      modal.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-    };
-
-    const closeModal = () => {
-      modal.classList.remove("is-open");
-      document.body.style.overflow = "";
-    };
-
-    document.querySelectorAll("[data-open-booking]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        window.openBookingModal(
-          btn.getAttribute("data-service") || "",
-          btn.getAttribute("data-lang") || ""
-        );
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
-
-    if (nextBtn) nextBtn.addEventListener("click", () => goToStep(2));
-    if (backBtn) backBtn.addEventListener("click", () => goToStep(1));
-
-    if (form) {
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
-        const fd = new FormData(form);
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const origText = submitBtn ? submitBtn.textContent : "Submit Request";
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Submitting...";
-        }
-
-        const payload = {
-          fullName: String(fd.get("fullName") || "Patient").trim(),
-          phone: String(fd.get("phone") || "").trim(),
-          email: String(fd.get("email") || "").trim(),
-          visitType: String(fd.get("visitType") || "Family Cleaning & Exam"),
-          preferredDay: String(fd.get("preferredDay") || "Monday (9 AM – 6 PM)"),
-          language: String(fd.get("language") || "English"),
-          notes: String(fd.get("notes") || "").trim(),
-          pageSource: `v2:${window.location.pathname || "/index.html"}`
-        };
-
-        let receipt = null;
-        try {
-          const res = await fetch(BOOKING_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+    // Book.html has no modal. Initialize its form independently.
+    if (inlineForm) {
+      const out = inlineForm.parentElement.querySelector("[data-inline-confirm]");
+      if (out) {
+        inlineForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!guardSample(inlineForm)) return;
+          renderReceipt(out, formSelection(inlineForm), () => {
+            out.hidden = true;
+            out.style.display = "none";
+            inlineForm.hidden = false;
+            inlineForm.style.display = "flex";
+            focusSafely(inlineForm.querySelector("[name=visitType]"));
           });
-          if (res.ok) receipt = await res.json();
-        } catch {
-          receipt = null;
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = origText;
-          }
-        }
+          inlineForm.hidden = true;
+          inlineForm.style.display = "none";
+          focusSafely(out.querySelector("[data-receipt-heading]"));
+        });
+        activateForm(inlineForm);
+        const submit = inlineForm.querySelector('button[type="submit"]');
+        if (submit) submit.disabled = false;
+      }
+    }
 
-        const summaryText = `Reference: ${receipt?.ref || "LOCAL"}\nOak Hill Family Dentistry (v2)\nName: ${payload.fullName}\nPhone: ${payload.phone}\nEmail: ${payload.email || "None"}\nVisit: ${payload.visitType}\nDay: ${payload.preferredDay}\nLanguage: ${payload.language}`;
+    if (modal && form) {
+      const closeBtn = modal.querySelector("[data-modal-close]");
+      const stepNodes = modal.querySelectorAll("[data-step-node]");
+      const panes = modal.querySelectorAll("[data-step-pane]");
+      const nextBtn = modal.querySelector("[data-step-next]");
+      const backBtn = modal.querySelector("[data-step-back]");
+      const confirmBox = modal.querySelector("[data-modal-confirm]");
+      const submit = form.querySelector('button[type="submit"]');
+      let step = 1;
 
-        if (confirmBox) {
-          confirmBox.innerHTML = `
-            <span class="caption-dot" style="color:var(--muted-on-teal);">Confirmed</span>
-            <h3 style="margin-top:10px;font-size:2rem;color:var(--white);">
-              Request Received — <span class="serif-italic">#${escapeHtml(receipt?.ref || "LOCAL-SUMMARY")}</span>
-            </h3>
-            <p style="margin:10px 0 0;color:var(--muted-on-teal);">
-              Thank you, ${escapeHtml(payload.fullName)}. ${escapeHtml(payload.visitType)} &middot; ${escapeHtml(payload.preferredDay)} (${escapeHtml(payload.language)}).
-            </p>
-            <p style="margin:8px 0 18px;font-size:0.88rem;color:var(--muted-on-teal);">
-              Confirmed for our Newnan front desk. Our team follows up during Mon–Thu hours — call 770-251-8767 anytime for immediate assistance.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button class="paren-pill paren-pill--light" type="button" data-copy-v2>Copy Receipt</button>
-              <a class="paren-pill" style="border-color:var(--cream);" href="tel:7702518767">Call 770-251-8767</a>
-            </div>
-          `;
-          const copyBtn = confirmBox.querySelector("[data-copy-v2]");
-          if (copyBtn && navigator.clipboard) {
-            copyBtn.addEventListener("click", () => {
-              navigator.clipboard.writeText(summaryText).then(() => {
-                copyBtn.textContent = "Copied!";
-              });
-            });
-          }
-        }
+      function goToStep(n, focus = true) {
+        step = n;
+        panes.forEach(p => {
+          const shown = Number(p.getAttribute("data-step-pane")) === step;
+          p.classList.toggle("is-active", shown);
+          p.hidden = !shown;
+          p.inert = !shown;
+          if (shown && focus) focusSafely(p.querySelector("[data-step-heading]") || p.querySelector("[data-receipt-heading]") || p);
+        });
+        stepNodes.forEach(node => {
+          const idx = Number(node.getAttribute("data-step-node"));
+          node.classList.toggle("is-active", idx === step);
+          node.classList.toggle("is-done", idx < step);
+          if (idx === step) node.setAttribute("aria-current", "step");
+          else node.removeAttribute("aria-current");
+        });
+      }
+
+      window.openBookingModal = (presetService, presetLang, trigger) => {
+        form.reset();
+        restoreSample(form);
+        choose(form, "visitType", presetService);
+        choose(form, "language", presetLang);
+        updateUrgent(form);
+        goToStep(1, false);
+        openOverlay(modal, trigger);
+        if (presetService === URGENT_VISIT) focusSafely(form.querySelector("[data-booking-urgent] a"));
+      };
+
+      modal.inert = true;
+      modal.tabIndex = -1;
+      modal.setAttribute("aria-hidden", "true");
+      closeBtn?.addEventListener("click", () => closeOverlay(modal));
+      modal.addEventListener("click", e => { if (e.target === modal) closeOverlay(modal); });
+      nextBtn?.addEventListener("click", () => goToStep(2));
+      backBtn?.addEventListener("click", () => goToStep(1));
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        if (step === 1) { goToStep(2); return; }
+        if (step !== 2 || !guardSample(form) || !confirmBox) return;
+        renderReceipt(confirmBox, formSelection(form), () => goToStep(1), true);
         goToStep(3);
       });
-    }
-
-    // Inline page booking forms (book.html)
-    document.querySelectorAll("[data-inline-booking]").forEach((inlineForm) => {
-      inlineForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!inlineForm.checkValidity()) {
-          inlineForm.reportValidity();
-          return;
-        }
-        const fd = new FormData(inlineForm);
-        const submitBtn = inlineForm.querySelector('button[type="submit"]');
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "Submitting...";
-        }
-        const payload = {
-          fullName: String(fd.get("fullName") || "").trim(),
-          phone: String(fd.get("phone") || "").trim(),
-          email: String(fd.get("email") || "").trim(),
-          visitType: String(fd.get("visitType") || "Family Cleaning & Exam"),
-          preferredDay: String(fd.get("preferredDay") || "Monday (9 AM – 6 PM)"),
-          language: String(fd.get("language") || "English"),
-          notes: String(fd.get("notes") || "").trim(),
-          pageSource: "v2:/book.html"
-        };
-        let receipt = null;
-        try {
-          const r = await fetch(BOOKING_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (r.ok) receipt = await r.json();
-        } catch {
-          receipt = null;
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "( Submit Request )";
-          }
-        }
+      activateForm(form);
+      goToStep(1, false);
+      if (submit) submit.disabled = false;
+    } else {
+      window.openBookingModal = (presetService, presetLang) => {
+        if (!inlineForm) { location.href = "book.html#booking-demo"; return; }
+        inlineForm.hidden = false;
+        inlineForm.style.display = "flex";
         const out = inlineForm.parentElement.querySelector("[data-inline-confirm]");
-        if (out) {
-          out.innerHTML = `<strong>Request Received — Reference #${escapeHtml(
-            receipt?.ref || "LOCAL"
-          )}</strong><p style="margin:6px 0 0;">${escapeHtml(payload.fullName)} · ${escapeHtml(
-            payload.visitType
-          )} · ${escapeHtml(payload.preferredDay)}</p>`;
-          out.style.display = "block";
-        }
-      });
+        if (out) { out.hidden = true; out.style.display = "none"; }
+        choose(inlineForm, "visitType", presetService);
+        choose(inlineForm, "language", presetLang);
+        updateUrgent(inlineForm);
+        inlineForm.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        focusSafely(inlineForm.querySelector("[name=visitType]"));
+      };
+    }
+    document.addEventListener("click", e => {
+      const source = e.target.closest("[data-open-booking]");
+      if (!source) return;
+      e.preventDefault();
+      window.openBookingModal(source.getAttribute("data-service") || "", source.getAttribute("data-lang") || "", source);
     });
   }
 
@@ -440,7 +511,7 @@
       after: "media/case1-after.jpg",
       title: "Conservative Front-Tooth Restoration (Crowns & Veneers)",
       caption:
-        "Dr. Mike Jin replaced an older protruding crown and balanced four malaligned upper front teeth using minimally prepared crowns on #8–#9 and ceramic veneers on #7 and #10.",
+        "In this documented case, Dr. Jin replaced an older crown and used crowns on teeth #8–#9 and veneers on #7 and #10 to improve the patient's smile. Every case is unique; results vary.",
       hasBridgeToggle: false
     },
     case2: {
@@ -448,7 +519,7 @@
       after: "media/case2-after.jpg",
       title: "Youth Front-Tooth Replacement (3D-Printed Maryland Bridge)",
       caption:
-        "To restore a front tooth lost in a skateboarding accident without grinding healthy adjacent teeth, Dr. Jin fabricated a custom 3D-printed Maryland bridge preserving space for a future implant.",
+        "In this documented case, Dr. Jin made a custom 3D-printed Maryland bridge after a young patient lost a front tooth in a skateboarding accident. Individual results and treatment options vary.",
       hasBridgeToggle: true
     }
   };
@@ -473,14 +544,19 @@
         const data = CLINICAL_CASES[key];
         if (!data) return;
         showingBridge = false;
-        beforeImg.src = data.before;
-        afterImg.src = data.after;
+        if (beforeImg.getAttribute("src") !== data.before) beforeImg.src = data.before;
+        if (afterImg.getAttribute("src") !== data.after) afterImg.src = data.after;
         if (titleEl) titleEl.textContent = data.title;
         if (capEl) capEl.textContent = data.caption;
-        caseBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-ba-case") === key));
+        caseBtns.forEach(b => {
+          const active = b.getAttribute("data-ba-case") === key;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
         if (bridgeBtn) {
           bridgeBtn.style.display = data.hasBridgeToggle ? "inline-flex" : "none";
           bridgeBtn.textContent = "Inspect 3D-Printed Bridge";
+          bridgeBtn.setAttribute("aria-pressed", "false");
         }
         if (bridgeImg) bridgeImg.style.display = "none";
         range.value = "50";
@@ -494,6 +570,7 @@
           showingBridge = !showingBridge;
           bridgeImg.style.display = showingBridge ? "block" : "none";
           bridgeBtn.textContent = showingBridge ? "Hide 3D Bridge Detail" : "Inspect 3D-Printed Bridge";
+          bridgeBtn.setAttribute("aria-pressed", String(showingBridge));
         });
       }
       selectCase("case1");
@@ -503,28 +580,28 @@
   const KID_MILESTONES = [
     {
       title: "1. Front Giggle — Living-Room Welcome",
-      story: "Kids start in our cozy sage living room with pink children's chairs and natural daylight — zero harsh buzzers."
+      story: "A friendly welcome and a comfortable waiting area can help children settle in before their visit."
     },
     {
       title: "2. Sparkle Canine — Tell, Show & Do",
-      story: "Curious little hands touch the tiny tooth mirror and 'Mr. Thirsty' straw before anything starts."
+      story: "Young patients can learn what the dental mirror and other tools do through age-appropriate explanations, when suitable."
     },
     {
-      title: "3. Crunchy Molar — Parents Always Welcome",
-      story: "Moms and dads stay right beside the chair so children feel safe and proud."
+      title: "3. Crunchy Molar — Family Support",
+      story: "Parents and caregivers can ask the team how to support their child during a visit."
     },
     {
-      title: "4. Sunny Smile — Calm Laughing Air",
-      story: "Gentle nitrous oxide helps nervous kids relax comfortably without feeling rushed."
+      title: "4. Sunny Smile — Comfort Options",
+      story: "The dentist can discuss suitable comfort options, including nitrous oxide for eligible children."
     },
     {
       title: "5. Super Star — Protective Cavity Shields",
-      story: "Painless sealants & fluoride keep growing teeth strong — covered in our $299/yr Child Plan!"
+      story: "Sealants and fluoride may help protect teeth. The child membership lists preventive care including fluoride; ask about individual recommendations and coverage."
     }
   ];
 
-  function drawBraveCertificate(childName) {
-    const name = (childName || "").trim() || "Brave Explorer";
+  function drawBraveCertificate() {
+    const name = "Brave Explorer";
     const c = document.createElement("canvas");
     c.width = 1200;
     c.height = 850;
@@ -565,7 +642,7 @@
 
     ctx.fillStyle = "#12282D";
     ctx.font = '400 24px "DM Sans", sans-serif';
-    ctx.fillText("For shining all five smiles ahead of your calm visit with Dr. Mike Jin, DMD.", 600, 555);
+    ctx.fillText("For completing five smile activities in this interactive design preview.", 600, 555);
     ctx.fillStyle = "#004A59";
     ctx.font = "38px serif";
     ctx.fillText("★   ★   ★   ★   ★", 600, 635);
@@ -586,7 +663,6 @@
     const resetBtn = root.querySelector("[data-kid-reset]");
     const certBox = root.querySelector("[data-cert-box]");
     const certToggle = root.querySelector("[data-cert-toggle]");
-    const certInput = root.querySelector("#kid-cert-name");
     const certBtn = root.querySelector("[data-kid-cert-btn]");
     const certPreview = root.querySelector("[data-cert-preview]");
 
@@ -617,7 +693,7 @@
     if (certToggle && certBox) certToggle.addEventListener("click", () => certBox.classList.toggle("is-visible"));
     if (certBtn) {
       certBtn.addEventListener("click", () => {
-        const url = drawBraveCertificate(certInput ? certInput.value : "");
+        const url = drawBraveCertificate();
         if (certPreview) {
           certPreview.src = url;
           certPreview.classList.add("is-visible");
@@ -637,37 +713,43 @@
           b.classList.remove("is-shined");
           b.setAttribute("aria-pressed", "false");
         });
+        if (certBox) certBox.classList.remove("is-visible");
+        if (certPreview) certPreview.classList.remove("is-visible");
         update(0);
       });
     }
   }
 
   /* ------------------------------------------------------------------------
-     7. Oak Hill Smiles Calculator & 42-Network Insurance Search
+     7. Oak Hill Smiles Calculator & Listed Insurance Directory
      ------------------------------------------------------------------------ */
   function initMembershipAndInsurance() {
     const calc = document.getElementById("membership-calc");
     if (calc) {
       const state = { adult: 2, child: 2, perio: 0 };
       const PRICES = { adult: 399, child: 299, perio: 299 };
-      const EST_RETAIL = { adult: 620, child: 495, perio: 640 };
       const totalEl = calc.querySelector("[data-calc-total]");
-      const saveEl = calc.querySelector("[data-calc-savings]");
-
       const update = () => {
         const total = state.adult * PRICES.adult + state.child * PRICES.child + state.perio * PRICES.perio;
-        const retail = state.adult * EST_RETAIL.adult + state.child * EST_RETAIL.child + state.perio * EST_RETAIL.perio;
         Object.keys(state).forEach((k) => {
           const n = calc.querySelector(`[data-count="${k}"]`);
           if (n) n.textContent = state[k];
         });
-        if (totalEl) totalEl.textContent = `$${total.toLocaleString()}/yr`;
-        if (saveEl) saveEl.textContent = `~$${Math.max(0, retail - total).toLocaleString()}/yr`;
+        if (totalEl) {
+          totalEl.textContent = `$${total.toLocaleString("en-US")}/yr`;
+          totalEl.setAttribute("aria-live", "polite");
+        }
+        calc.querySelectorAll("[data-step]").forEach(btn => {
+          const plan = btn.getAttribute("data-plan");
+          const delta = Number(btn.getAttribute("data-step"));
+          btn.disabled = !Object.hasOwn(state, plan) || state[plan] + delta < 0 || state[plan] + delta > 8;
+        });
       };
 
       calc.querySelectorAll("[data-step]").forEach((btn) =>
         btn.addEventListener("click", () => {
           const p = btn.getAttribute("data-plan");
+          if (!Object.hasOwn(state, p)) return;
           state[p] = Math.max(0, Math.min(8, state[p] + Number(btn.getAttribute("data-step"))));
           update();
         })
@@ -679,65 +761,78 @@
     const list = document.getElementById("insurer-list");
     const status = document.getElementById("insurer-status");
     if (input && list) {
+      // Directory of networks listed by the practice; not a live eligibility check.
       const PLANS = [
-        { name: "Medicare Advantage (Many Plans)", priority: true },
-        { name: "VA Community Care Network (VACCN)", priority: true },
-        { name: "Anthem / BCBS of Georgia", priority: true },
-        { name: "Delta / DenteMax", priority: false },
-        { name: "Aetna", priority: false },
-        { name: "Cigna", priority: false },
-        { name: "MetLife", priority: false },
-        { name: "Guardian", priority: false },
-        { name: "Humana", priority: false },
-        { name: "UnitedHealthcare (UHC)", priority: false },
-        { name: "United Concordia", priority: false },
-        { name: "Ameritas", priority: false },
-        { name: "Principal", priority: false },
-        { name: "GEHA", priority: false },
-        { name: "Connection Dental", priority: false },
-        { name: "Always Care / Starmount", priority: false },
-        { name: "DNOA / Dearborn National", priority: false },
-        { name: "Sun Life Financial", priority: false },
-        { name: "Lincoln Financial", priority: false },
-        { name: "Kaiser Permanente", priority: false },
-        { name: "Capital BlueCross", priority: false },
-        { name: "Careington International", priority: false },
-        { name: "Altus Dental", priority: false },
-        { name: "Best Life and Health", priority: false },
-        { name: "Dominion National", priority: false },
-        { name: "FCE Benefit Administrators", priority: false },
-        { name: "Foundation for Medical Care", priority: false },
-        { name: "GeoBlue", priority: false },
-        { name: "Luminare Health", priority: false },
-        { name: "Med-Pay Inc.", priority: false },
-        { name: "Merchants Benefit Admin", priority: false },
-        { name: "NRECA", priority: false },
-        { name: "NovaNet Inc.", priority: false },
-        { name: "Pequot Plus", priority: false },
-        { name: "Personify Health", priority: false },
-        { name: "Point C", priority: false },
-        { name: "Preferred Health Professionals", priority: false },
-        { name: "Solstice Benefits", priority: false },
-        { name: "TransWestern Insurance", priority: false },
-        { name: "TriStar Benefit Admin", priority: false },
-        { name: "UMR", priority: false }
+        { name: "Medicare Advantage (many plans)", priority: true },
+        { name: "Veterans Affairs Community Care Network (VACCN)", priority: true },
+        { name: "Anthem / BCBS (participating plans, including Georgia)", priority: true },
+        { name: "Aetna" },
+        { name: "Always Care (Unum / Starmount)" },
+        { name: "Ameritas" },
+        { name: "Connection Dental" },
+        { name: "Cigna" },
+        { name: "DNOA (BCBS of TX / IL / NM / OK / MT / Dearborn National)" },
+        { name: "GEHA" },
+        { name: "GeoBlue" },
+        { name: "Guardian" },
+        { name: "Humana" },
+        { name: "Lincoln Financial" },
+        { name: "MetLife" },
+        { name: "Principal" },
+        { name: "United Concordia" },
+        { name: "UnitedHealthcare (UHC)" },
+        { name: "Altus Dental, Inc." },
+        { name: "Best Life and Health Insurance Co." },
+        { name: "Careington International Corporation" },
+        { name: "Capital BlueCross" },
+        { name: "Community Care of Oklahoma Medicare Advantage" },
+        { name: "DenteMax & Associated Brands" },
+        { name: "Dominion National & Sub-networks" },
+        { name: "FCE Benefit Administrators" },
+        { name: "Foundation for Medical Care" },
+        { name: "Kaiser Permanente" },
+        { name: "Luminare Health (Coresource / Trustmark)" },
+        { name: "Med-Pay Inc." },
+        { name: "Merchants Benefit Administration" },
+        { name: "National Rural Electric Cooperative Assoc (NRECA)" },
+        { name: "NovaNet Inc. & associated carriers" },
+        { name: "Pequot Plus Health Benefit Services" },
+        { name: "Personify Health" },
+        { name: "Point C (Mid America Benefits)" },
+        { name: "Preferred Health Professionals" },
+        { name: "Solstice Benefits, Inc." },
+        { name: "Starmount" },
+        { name: "Sun Life Financial Inc." },
+        { name: "TransWestern Insurance Administrators" },
+        { name: "TriStar Benefit Administrators" },
+        { name: "United Medical Resources (UMR)" }
       ];
 
       const render = (q) => {
         const term = (q || "").trim().toLowerCase();
-        const hits = term ? PLANS.filter((p) => p.name.toLowerCase().includes(term)) : PLANS;
-        list.innerHTML = hits.length
-          ? hits
-              .map((p) => `<span class="insurer-chip ${p.priority || term ? "is-highlight" : ""}">${p.name}</span>`)
-              .join("")
-          : '<span class="insurer-chip">No exact match — call 770-251-8767 to verify your PPO plan.</span>';
+        const hits = term ? PLANS.filter(p => p.name.toLowerCase().includes(term)) : PLANS;
+        const fragment = document.createDocumentFragment();
+        for (const p of hits) {
+          const chip = document.createElement("span");
+          chip.className = "insurer-chip" + (p.priority || term ? " is-highlight" : "");
+          chip.textContent = p.name;
+          fragment.appendChild(chip);
+        }
+        if (!hits.length) {
+          const empty = document.createElement("span");
+          empty.className = "insurer-chip";
+          empty.textContent = "No listed match — call 770-251-8767 to confirm your specific coverage.";
+          fragment.appendChild(empty);
+        }
+        list.replaceChildren(fragment);
         if (status) {
           status.textContent = term
-            ? `Showing ${hits.length} verified match${hits.length === 1 ? "" : "es"}`
-            : `Showing ${PLANS.length} listed networks + Medicare Advantage & VACCN`;
+            ? (hits.length ? `Showing ${hits.length} listed match${hits.length === 1 ? "" : "es"}. Confirm your exact plan with the office.` : "No listed matches. Call the office to confirm your exact coverage.")
+            : `Showing ${PLANS.length} listed networks and categories. Confirm your plan benefits with the office.`;
         }
       };
 
+      if (status) { status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite"); }
       input.addEventListener("input", (e) => render(e.target.value));
       render("");
     }
@@ -748,7 +843,7 @@
     initMobileDrawer();
     initServicesGrid();
     initTeamSlider();
-    initMultiStepBookingModal();
+    initBooking();
     initBeforeAfterGallery();
     initKidsInteractive();
     initMembershipAndInsurance();

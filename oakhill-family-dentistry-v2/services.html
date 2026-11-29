@@ -5,20 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Services &amp; 5-Stage Care Journey | Oak Hill Family Dentistry — Newnan, GA</title>
-  <meta name="description" content="Explore all 26 preventive, pediatric, implant, cosmetic & emergency treatments at Oak Hill Family Dentistry in Newnan, GA, plus our 5-stage patient journey & 3D technology.">
+  <meta name="description" content="Explore family, restorative, implant, cosmetic, urgent and clear aligner dental care in Newnan, GA, with a focus on individual treatment needs.">
   <meta property="og:title" content="Services & 5-Stage Care Journey | Oak Hill Family Dentistry">
-  <meta property="og:description" content="Dark teal Nova-style clinical journey, 26 treatments, 3D SureSmile studio, and documented Before & After smiles.">
+  <meta property="og:description" content="Explore treatment options, digital dental technology and documented cases at Oak Hill Family Dentistry in Newnan, GA.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="media/office-3d-scan.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+
+
+  <link rel="preload" href="fonts/oak-v2-ca72d2bcea8f4daa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
-  <script type="importmap">
-  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,33 +38,42 @@
         <span>Oak Hill Family Dentistry</span>
       </a>
       <nav class="nav-center" aria-label="Primary navigation">
-        <a class="nav-item" href="index.html">Home</a>
-        <a class="nav-item" href="services.html">Services</a>
-        <a class="nav-item" href="team.html">Team &amp; Office</a>
-        <a class="nav-item" href="new-patients.html">New Patients</a>
-        <a class="nav-item" href="book.html">Book Visit</a>
+        <a class="nav-item roll-link" href="index.html"><span class="roll-text"><span>Home</span></span></a>
+        <a class="nav-item roll-link" href="services.html" aria-current="page"><span class="roll-text"><span>Services</span></span></a>
+        <a class="nav-item roll-link" href="team.html"><span class="roll-text"><span>Team &amp; Office</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html"><span class="roll-text"><span>First Visit</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html#insurance"><span class="roll-text"><span>Insurance</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html#korean-care" lang="ko" aria-label="한국어 안내"><span class="roll-text"><span>한국어</span></span></a>
       </nav>
       <div class="header-right">
-        <button class="paren-btn" type="button" data-open-booking style="color:var(--white);">( Book an Appointment )</button>
-        <button class="menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <button class="paren-btn header-visit-action" type="button" data-open-booking aria-controls="booking-modal">Request visit</button>
+        <button class="menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
       </div>
     </div>
+    <p class="preview-notice">
+      <strong>DESIGN PREVIEW</strong>
+      <span>New website concept. For real appointments, visit <a href="https://www.oakhillfamilydmd.com/">the practice website</a> or <a href="tel:7702518767">call the office</a>.</span>
+    </p>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" inert aria-hidden="true">
     <div class="mobile-drawer-top">
       <span class="brand-wordmark">Oak Hill Family Dentistry</span>
       <button class="menu-btn" type="button" data-mobile-close aria-label="Close navigation menu" style="display:inline-flex;">×</button>
     </div>
     <nav class="mobile-drawer-nav" aria-label="Mobile links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="team.html">Team &amp; Office</a>
-      <a href="new-patients.html">New Patients</a>
-      <a href="book.html">Booking</a>
+        <a href="index.html">Home</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="team.html">Team &amp; Office</a>
+        <a href="new-patients.html">First Visit</a>
+        <a href="new-patients.html#insurance">Insurance &amp; Payment</a>
+        <a href="new-patients.html#korean-care" lang="ko" aria-label="한국어 안내">한국어 안내</a>
+        <a href="index.html#kids-adventure">Kids &amp; Comfort</a>
+        <a href="book.html">Hours &amp; Booking</a>
     </nav>
     <div class="mobile-drawer-foot">
-      <button class="paren-btn" type="button" data-open-booking style="color:var(--cream);">( Book an Appointment )</button>
+      <button class="paren-btn" type="button" data-open-booking aria-controls="booking-modal">Request visit</button>
+      <a class="drawer-call" href="tel:7702518767">Call 770-251-8767</a>
     </div>
   </div>
 
@@ -77,14 +85,14 @@
         <circle cx="600" cy="250" r="390" stroke="#8CA39A" stroke-width="1"/>
       </svg>
       <div class="container" style="position:relative;z-index:2;">
-        <span class="caption-dot" style="color:var(--muted-on-teal);margin-bottom:14px;">26 Treatments Under One Roof</span>
+        <span class="caption-dot" style="color:var(--muted-on-teal);margin-bottom:14px;">Care for Every Stage of Life</span>
         <h1 style="font-size:clamp(2.8rem,6vw,5.4rem);color:var(--white);">
           Comprehensive <span class="serif-italic">dentistry</span>
         </h1>
         <p style="margin:18px auto 28px;max-width:56ch;color:var(--muted-on-teal);font-size:1.08rem;">
-          From children's preventive visits and same-week pain relief to 3D CBCT dental implants, SureSmile clear aligners, and conservative porcelain veneers.
+          From children’s preventive care to restorative, implant and cosmetic dentistry, we help you understand the options that suit your health and goals.
         </p>
-        <button class="paren-pill paren-pill--light" type="button" data-open-booking>( Book an Appointment )</button>
+        <button class="paren-pill paren-pill--light" type="button" data-open-booking aria-controls="booking-modal">( Book an Appointment )</button>
       </div>
     </section>
 
@@ -94,8 +102,8 @@
         <div class="global-heading">
           <span class="caption-dot">Our 5 Stages</span>
           <div>
-            <h2>From First Scan to <span class="serif-italic">Confident Smile</span></h2>
-            <p>Every procedure follows a calm, predictable rhythm — never rushed, never pushed.</p>
+            <h2>From First Visit to <span class="serif-italic">Ongoing Care</span></h2>
+            <p>Your care may follow these five steps. Each visit is tailored to your oral health and individual needs.</p>
           </div>
         </div>
 
@@ -103,27 +111,27 @@
           <article class="nova-card-white">
             <span class="service-num">(01)</span>
             <h3 style="margin-top:8px;">Calm Consultation</h3>
-            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">Listen to your goals, review health history (in English or 한국어), and answer every concern first.</p>
+            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">Discuss your goals, health history and concerns. Korean-language consultations are available by request.</p>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(02)</span>
-            <h3 style="margin-top:8px;">3D Digital Scan</h3>
-            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">Low-dose 3D CBCT or putty-free optical scanner creates an exact digital view of your smile.</p>
+            <h3 style="margin-top:8px;">Examination &amp; Imaging</h3>
+            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">An examination, X-rays or digital scans may help us understand your needs when clinically appropriate.</p>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(03)</span>
             <h3 style="margin-top:8px;">Clear Plan &amp; Price</h3>
-            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">Verify PPO, Medicare, VACCN, or Oak Hill Smiles pricing before treatment begins.</p>
+            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">Review recommended treatment, estimated costs, insurance benefits and membership options before you decide.</p>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(04)</span>
             <h3 style="margin-top:8px;">Gentle Treatment</h3>
-            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">Conservative care with nitrous oxide or oral conscious sedation available anytime.</p>
+            <p style="color:var(--muted);margin:8px 0 0;font-size:0.92rem;">Care tailored to your needs, with comfort options such as nitrous oxide or oral conscious sedation for eligible patients.</p>
           </article>
           <article class="nova-card-white" style="background:var(--teal);color:var(--cream);">
             <span class="service-num" style="color:var(--muted-on-teal);">(05)</span>
-            <h3 style="margin-top:8px;color:var(--white);">Final <span class="serif-italic">Confidence</span></h3>
-            <p style="color:var(--muted-on-teal);margin:8px 0 0;font-size:0.92rem;">Lasting comfort, preventive checkups, and a steady Newnan team that knows your family.</p>
+            <h3 style="margin-top:8px;color:var(--white);">Follow-Up &amp; <span class="serif-italic">Prevention</span></h3>
+            <p style="color:var(--muted-on-teal);margin:8px 0 0;font-size:0.92rem;">Personalized aftercare, preventive visits, and ongoing support for your oral health.</p>
           </article>
         </div>
       </div>
@@ -137,67 +145,126 @@
             <span class="service-num">(01)</span>
             <h3 style="margin-top:8px;">Family &amp; Preventive</h3>
             <p style="color:var(--muted);">General Dentistry · Exams &amp; Cleanings · Children's Care · Sealants · Oral Cancer Screening · Custom Mouth Guards</p>
-            <button class="paren-pill" type="button" data-open-booking data-service="Family Cleaning & Exam">( Request Visit )</button>
+            <button class="paren-pill" type="button" data-open-booking data-service="Family Cleaning & Exam" aria-controls="booking-modal">( Request Visit )</button>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(02)</span>
             <h3 style="margin-top:8px;">Emergency &amp; Sedation</h3>
-            <p style="color:var(--muted);">Same-Week Emergency Care · Root Canal Therapy (Front, Premolar, Molar) · Extractions · Nitrous &amp; Oral Sedation</p>
-            <button class="paren-pill" type="button" data-open-booking data-service="Emergency / Tooth Pain">( Request Relief )</button>
+            <p style="color:var(--muted);">Urgent evaluations during office hours · Root canal treatment · Extractions · Sedation for eligible patients</p>
+            <button class="paren-pill" type="button" data-open-booking data-service="Emergency / Tooth Pain" aria-controls="booking-modal">( Preview Urgent Visit )</button>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(03)</span>
             <h3 style="margin-top:8px;">Restorative Repair</h3>
             <p style="color:var(--muted);">Tooth-Colored Fillings · Custom Porcelain Crowns · Conservative Bonding · Bridges</p>
-            <button class="paren-pill" type="button" data-open-booking data-service="Restorative / Crown / Filling">( Request Repair )</button>
+            <button class="paren-pill" type="button" data-open-booking data-service="Restorative / Crown / Filling" aria-controls="booking-modal">( Request Repair )</button>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(04)</span>
             <h3 style="margin-top:8px;">Dental Implants</h3>
-            <p style="color:var(--muted);">$49 3D CBCT Implant Consult · Single Implants · Bridges · Full &amp; Partial Dentures · Implant Dentures · All-on-X</p>
-            <button class="paren-pill" type="button" data-open-booking data-service="$49 3D Implant Consult">( Claim $49 Consult )</button>
+            <p style="color:var(--muted);">$49 implant consultation · Single implants · Bridges · Dentures · Implant-supported restorations</p>
+            <button class="paren-pill" type="button" data-open-booking data-service="$49 Implant Consult" aria-controls="booking-modal">( $49 Consultation )</button>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(05)</span>
             <h3 style="margin-top:8px;">Cosmetic Dentistry</h3>
-            <p style="color:var(--muted);">$449 One-Visit GLO Teeth Whitening · Porcelain Veneers · Enamel-Safe Bonding</p>
-            <button class="paren-pill" type="button" data-open-booking data-service="$449 GLO Whitening">( Book $449 GLO )</button>
+            <p style="color:var(--muted);">$449 GLO in-office whitening · Porcelain veneers · Dental bonding</p>
+            <button class="paren-pill" type="button" data-open-booking data-service="$449 GLO Whitening" aria-controls="booking-modal">( Book $449 GLO )</button>
           </article>
           <article class="nova-card-white">
             <span class="service-num">(06)</span>
             <h3 style="margin-top:8px;">Aligners &amp; Braces</h3>
-            <p style="color:var(--muted);">SureSmile Clear Aligners · OrthoFX Clear Aligners · 3D Intraoral Modeling · Traditional Braces</p>
-            <button class="paren-pill" type="button" data-open-booking data-service="Clear Aligners / Braces">( Explore Aligners )</button>
+            <p style="color:var(--muted);">Clear aligner evaluations · Digital impressions · Retainers · Orthodontic referral when appropriate</p>
+            <button class="paren-pill" type="button" data-open-booking data-service="Clear Aligners / Braces" aria-controls="booking-modal">( Explore Aligners )</button>
           </article>
         </div>
+        <p style="margin:20px 0 0;color:var(--muted);font-size:0.9rem;">The $49 implant consultation includes an exam and initial X-rays. Additional imaging or treatment is separate. Whitening suitability and results vary. Confirm offer terms with the office. <a href="https://www.oakhillfamilydmd.com/service/dental-implants/" target="_blank" rel="noopener" style="text-decoration:underline;">Implant information</a></p>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:0.9rem;">Urgent pain, swelling or a damaged tooth? Call <a href="tel:7702518767" style="text-decoration:underline;">770-251-8767</a> during office hours. Same-day evaluations depend on availability. For life-threatening symptoms, call 911.</p>
       </div>
     </section>
 
     <!-- 3D Studio -->
     <section class="band band-cream" id="technology">
       <div class="container">
+        <div class="global-heading">
+          <span class="caption-dot">Technology</span>
+          <div>
+            <h2>Precision <span class="serif-italic">Architectural Scan</span> Studio</h2>
+            <p>Explore the tools that support modern dentistry. Switch modes or slide through an illustrated clear-aligner example; these are educational diagrams, not patient scans or predicted outcomes.</p>
+          </div>
+        </div>
+
         <div class="tech3d-grid">
           <div>
-            <div class="tech3d-canvas-wrap">
-              <canvas id="tech-3d-canvas" aria-label="Interactive 3D dental technology showcase"></canvas>
+            <div class="scan-stage-wrap" id="arch-scan-stage" data-mode="cbct">
+              <img class="scan-bg-photo" src="media/office-3d-scan.jpg" alt="Oak Hill Family Dentistry 3D digital diagnostic suite" width="900" height="600" loading="lazy" decoding="async">
+              <div class="scan-grid-overlay" aria-hidden="true"></div>
+              <div class="scan-beam" aria-hidden="true"></div>
+
+              <div class="scan-top-bar">
+                <span class="scan-pill" id="scan-symmetry-metric">Illustrative model</span>
+                <div class="scan-hotspots" role="group" aria-label="Technology modes">
+                  <button class="scan-hotspot is-active" type="button" data-scan-hotspot="cbct" aria-pressed="true">CBCT</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="scanner" aria-pressed="false">Optical</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="glo" aria-pressed="false">GLO</button>
+                  <button class="scan-hotspot" type="button" data-scan-hotspot="sedation" aria-pressed="false">Comfort</button>
+                </div>
+              </div>
+
+              <svg class="scan-svg" id="arch-scan-svg" viewBox="0 0 600 320" role="img" aria-label="Illustrative dental arch and digital technology diagram (not a diagnostic image)">
+                <path d="M 96 230 C 122 104, 215 76, 300 76 C 385 76, 478 104, 504 230" fill="none" stroke="rgba(246, 244, 239, 0.24)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <g data-layer="cbct">
+                  <circle cx="300" cy="148" r="108" fill="none" stroke="rgba(140, 163, 154, 0.42)" stroke-width="1.2"/>
+                  <circle cx="300" cy="148" r="144" fill="none" stroke="rgba(140, 163, 154, 0.26)" stroke-width="1" stroke-dasharray="4 6"/>
+                  <line x1="176" y1="148" x2="424" y2="148" stroke="rgba(140, 163, 154, 0.35)" stroke-width="1"/>
+                  <line x1="300" y1="54" x2="300" y2="236" stroke="rgba(140, 163, 154, 0.35)" stroke-width="1"/>
+                </g>
+                <g data-layer="scanner">
+                  <path d="M 102 222 C 134 118, 224 92, 300 92 C 376 92, 466 118, 498 222" fill="none" stroke="rgba(246, 244, 239, 0.52)" stroke-width="2"/>
+                </g>
+                <g data-layer="glo" style="opacity:0;">
+                  <ellipse cx="300" cy="134" rx="145" ry="52" fill="rgba(255, 228, 178, 0.18)" stroke="rgba(255, 228, 178, 0.55)" stroke-width="1.5"/>
+                </g>
+                <g data-layer="sedation" style="opacity:0;">
+                  <circle class="sedation-ring" cx="300" cy="156" r="76" fill="none" stroke="rgba(176, 210, 196, 0.55)" stroke-width="1.5"/>
+                  <circle class="sedation-ring sedation-ring--delay" cx="300" cy="156" r="118" fill="none" stroke="rgba(176, 210, 196, 0.35)" stroke-width="1.2"/>
+                </g>
+                <g data-arch-teeth></g>
+              </svg>
+
               <div class="tech3d-hud">
                 <span id="tech-hud-badge">3D CBCT Diagnostics</span>
-                <strong id="tech-hud-title">360° Cone-Beam Bone &amp; Nerve Mapping ($49 Implant Consult)</strong>
+                <strong id="tech-hud-title">Three-dimensional imaging for treatment planning</strong>
+                <p id="scan-stage-note" style="margin:4px 0 0;font-size:0.84rem;color:var(--sage-mid);">Illustrates how selected imaging can help assess the jaw, bone and nearby structures.</p>
               </div>
             </div>
             <div class="aligner-scrub-box">
               <div class="aligner-scrub-head">
-                <label for="aligner-progress"><strong>SureSmile Aligner Progression</strong></label>
-                <span id="aligner-month-label">Month 6 · Balanced Smile Arch</span>
+                <label for="aligner-progress"><strong>Explore Aligner Movement</strong></label>
+                <span id="aligner-month-label">Illustrative starting position</span>
               </div>
-              <input class="aligner-range" id="aligner-progress" type="range" min="0" max="100" value="100">
+              <input class="aligner-range" id="aligner-progress" type="range" min="0" max="100" value="0" aria-valuetext="Illustrative starting position" aria-describedby="aligner-education">
+              <p id="aligner-education" style="font-size:0.78rem;color:var(--muted);margin:6px 0 0;">Illustrative tooth movement only. Treatment, duration and results vary.</p>
             </div>
           </div>
+
           <div class="tech-modes">
-            <button class="tech-mode-btn is-active" type="button" data-tech-mode="cbct" aria-pressed="true"><strong>3D CBCT Cone-Beam Imaging</strong><span>Pinpoint 3D scans for implants, root canals &amp; extractions.</span></button>
-            <button class="tech-mode-btn" type="button" data-tech-mode="scanner" aria-pressed="false"><strong>3D Optical Intraoral Scanner</strong><span>Zero-putty modeling for SureSmile &amp; OrthoFX aligners.</span></button>
-            <button class="tech-mode-btn" type="button" data-tech-mode="glo" aria-pressed="false"><strong>GLO Light Whitening ($449)</strong><span>Sensitivity-friendly brightening in one visit.</span></button>
-            <button class="tech-mode-btn" type="button" data-tech-mode="sedation" aria-pressed="false"><strong>Nitrous &amp; Oral Sedation</strong><span>Gentle relaxation for children and anxious adults.</span></button>
+            <button class="tech-mode-btn is-active" type="button" data-tech-mode="cbct" aria-pressed="true">
+              <strong>3D CBCT Cone-Beam Imaging</strong>
+              <span>3D imaging when appropriate for implants, selected root canals and extractions.</span>
+            </button>
+            <button class="tech-mode-btn" type="button" data-tech-mode="scanner" aria-pressed="false">
+              <strong>3D Optical Intraoral Scanner</strong>
+              <span>Digital models of teeth and bite that can support aligner planning.</span>
+            </button>
+            <button class="tech-mode-btn" type="button" data-tech-mode="glo" aria-pressed="false">
+              <strong>GLO Light Whitening ($449)</strong>
+              <span>Professional whitening for eligible patients. Sensitivity and results vary.</span>
+            </button>
+            <button class="tech-mode-btn" type="button" data-tech-mode="sedation" aria-pressed="false">
+              <strong>Nitrous &amp; Oral Sedation</strong>
+              <span>Comfort options for eligible patients after individual evaluation.</span>
+            </button>
           </div>
         </div>
       </div>
@@ -206,14 +273,15 @@
     <!-- Before & After -->
     <section class="band band-white" id="smile-gallery">
       <div class="container" data-ba-gallery>
+        <div class="global-heading"><span class="caption-dot">Documented Cases</span><div><h2>Real Smiles, <span class="serif-italic">Thoughtfully</span> Restored</h2><p>Compare examples from Dr. Jin’s practice. Individual results and treatment needs vary.</p></div></div>
         <div class="ba-case-tabs">
-          <button class="ba-case-btn is-active" type="button" data-ba-case="case1">Case 01 · Crowns &amp; Veneers (#7–#10)</button>
-          <button class="ba-case-btn" type="button" data-ba-case="case2">Case 02 · Youth 3D Maryland Bridge</button>
+          <button class="ba-case-btn is-active" type="button" data-ba-case="case1" aria-pressed="true">Case 01 · Crowns &amp; Veneers (#7–#10)</button>
+          <button class="ba-case-btn" type="button" data-ba-case="case2" aria-pressed="false">Case 02 · Youth 3D Maryland Bridge</button>
         </div>
         <div class="ba-layout">
           <div class="ba-stage" data-ba-stage>
-            <img class="ba-img ba-img--after" data-ba-after-img src="media/case1-after.jpg" alt="After conservative restoration by Dr. Mike Jin">
-            <img class="ba-img ba-img--before" data-ba-before-img src="media/case1-before.jpg" alt="Before conservative restoration by Dr. Mike Jin">
+            <img class="ba-img ba-img--after" data-ba-after-img src="media/case1-after.jpg" alt="After conservative restoration by Dr. Mike Jin" width="2560" height="1035" loading="lazy" decoding="async">
+            <img class="ba-img ba-img--before" data-ba-before-img src="media/case1-before.jpg" alt="Before conservative restoration by Dr. Mike Jin" width="2475" height="1181" loading="lazy" decoding="async">
             <div class="ba-divider"><div class="ba-handle" aria-hidden="true">↔</div></div>
             <span class="ba-label ba-label--before">Before</span>
             <span class="ba-label ba-label--after">After</span>
@@ -221,9 +289,10 @@
           </div>
           <div class="nova-card-white">
             <h3 data-ba-title>Conservative Front-Tooth Restoration</h3>
-            <p data-ba-caption style="color:var(--muted);"></p>
+            <p data-ba-caption style="color:var(--muted);">This case combines crowns and veneers to improve the appearance of four front teeth.</p>
+            <p style="font-size:0.85rem;color:var(--muted);">Individual results vary. <a href="https://www.oakhillfamilydmd.com/before-after-gallery/" target="_blank" rel="noopener" style="text-decoration:underline;">View the practice gallery</a>.</p>
             <button class="paren-pill paren-pill--outline" type="button" data-ba-bridge-btn style="display:none;">Inspect 3D-Printed Bridge</button>
-            <img data-ba-bridge-img src="media/case2-bridge.jpg" alt="Custom 3D-printed Maryland bridge" style="display:none;border-radius:10px;margin-top:12px;max-height:190px;object-fit:cover;">
+            <img data-ba-bridge-img src="media/case2-bridge.jpg" alt="Custom 3D-printed Maryland bridge" style="display:none;border-radius:10px;margin-top:12px;max-height:190px;object-fit:cover;" width="2076" height="2059" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -240,51 +309,69 @@
   </footer>
 
   <!-- Shared 3-Step Modal -->
-  <div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading-s">
+  <div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading-s" inert aria-hidden="true">
     <div class="booking-box">
       <button class="modal-close" type="button" data-modal-close aria-label="Close booking modal">×</button>
       <aside class="step-rail">
-        <div class="step-node is-active" data-step-node="1">Service</div>
-        <div class="step-node" data-step-node="2">Contact details</div>
-        <div class="step-node" data-step-node="3">Confirmation</div>
+        <div class="step-node is-active" data-step-node="1">Visit details</div>
+        <div class="step-node" data-step-node="2">Sample contact</div>
+        <div class="step-node" data-step-node="3">Preview receipt</div>
       </aside>
       <div>
-        <h2 id="modal-heading-s" style="color:var(--white);font-size:2.2rem;">Book an <span class="serif-italic">Appointment</span></h2>
-        <form data-modal-form>
+        <h2 id="modal-heading-s" style="color:var(--white);font-size:2.2rem;">Preview a <span class="serif-italic">visit request</span></h2>
+        <form data-modal-form method="dialog" autocomplete="off" aria-describedby="ms-preview-note">
+          <p id="ms-preview-note" data-booking-sample>This is a design preview using fixed sample contact details. No real appointment is scheduled or sent. To arrange a visit, <a href="https://www.oakhillfamilydmd.com/book-an-appointment/" target="_blank" rel="noopener">use the official practice booking page</a> or call <a href="tel:7702518767">770-251-8767</a>.</p>
           <div class="modal-step-pane is-active" data-step-pane="1">
-            <div class="treatment-pick-grid">
-              <label class="pick-chip"><input type="radio" name="visitType" value="Family Cleaning & Exam" checked><span>Family Cleaning</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain"><span>Emergency</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="$49 3D Implant Consult"><span>$49 Implant</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="$449 GLO Whitening"><span>$449 GLO</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces"><span>Clear Aligners</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling"><span>Crowns &amp; Fillings</span></label>
-            </div>
+            <p data-step-heading tabindex="-1" style="margin:8px 0;color:var(--cream);font-weight:600;">1. Choose your sample visit</p>
+            <fieldset style="border:0;padding:0;margin:0;min-width:0;">
+              <legend class="sr-only">Type of visit</legend>
+              <div class="treatment-pick-grid"><label class="pick-chip"><input type="radio" name="visitType" value="Family Cleaning &amp; Exam" checked><span>Family cleaning &amp; exam</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Children&#x27;s Visit"><span>Children’s visit</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain"><span>Urgent dental concern</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="$49 Implant Consult"><span>$49 implant consultation</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="$449 GLO Whitening"><span>$449 whitening</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces"><span>Clear aligners / braces</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling"><span>Crowns &amp; fillings</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Cosmetic / Veneers"><span>Cosmetic / veneers</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Sedation / Dental Anxiety"><span>Comfort &amp; sedation options</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership"><span>Oak Hill Smiles membership</span></label></div>
+            </fieldset>
+            <div data-booking-urgent hidden role="status">
+      <strong>Dental pain or an urgent concern?</strong> Call <a href="tel:7702518767">770-251-8767</a> during office hours to ask about availability. This concept does not send a request or schedule care. For a life-threatening emergency, call 911.
+    </div>
             <div class="light-form-grid" style="margin-bottom:16px;">
-              <div class="modal-field"><label for="ms-day">Day</label><select id="ms-day" name="preferredDay"><option>Monday (9 AM – 6 PM)</option><option>Tuesday (8 AM – 5 PM)</option><option>Wednesday (8 AM – 5 PM)</option><option>Thursday (7 AM – 3 PM)</option></select></div>
-              <div class="modal-field"><label for="ms-lang">Language</label><select id="ms-lang" name="language"><option value="English">English</option><option value="Korean (한국어)">Korean (한국어)</option></select></div>
+              <div class="modal-field"><label for="ms-day">Preferred day</label><select id="ms-day" name="preferredDay"><option value="Monday (9 AM – 6 PM)">Monday (9 AM – 6 PM)</option><option value="Tuesday (8 AM – 5 PM)">Tuesday (8 AM – 5 PM)</option><option value="Wednesday (8 AM – 5 PM)">Wednesday (8 AM – 5 PM)</option><option value="Thursday (7 AM – 3 PM)">Thursday (7 AM – 3 PM)</option></select></div>
+              <div class="modal-field"><label for="ms-time">Preferred time</label><select id="ms-time" name="preferredTime"><option value="Any available time">Any available time</option><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option></select></div>
+              <div class="modal-field"><label for="ms-lang">Language / 언어</label><select id="ms-lang" name="language"><option value="English">English</option><option value="Korean (한국어)" lang="ko">Korean (한국어)</option></select></div>
             </div>
-            <button class="paren-pill paren-pill--light" type="button" data-step-next>( Next )</button>
+            <button class="paren-pill paren-pill--light" type="button" data-step-next>( Next: sample contact )</button>
           </div>
-          <div class="modal-step-pane" data-step-pane="2">
-            <div class="modal-inputs-3">
-              <div class="modal-field"><label for="ms-name">Name *</label><input id="ms-name" name="fullName" type="text" required></div>
-              <div class="modal-field"><label for="ms-phone">Phone *</label><input id="ms-phone" name="phone" type="tel" required></div>
-              <div class="modal-field"><label for="ms-email">Email</label><input id="ms-email" name="email" type="email"></div>
+          <div class="modal-step-pane" data-step-pane="2" hidden inert>
+            <p data-step-heading tabindex="-1" style="margin:8px 0;color:var(--cream);font-weight:600;">2. Review the fixed sample contact</p>
+            <p style="color:var(--muted-on-teal);font-size:.9rem;">No personal information is needed for this demonstration.</p>
+            <div class="modal-inputs-3"><div class="modal-field"><label for="ms-name">Sample name</label><input id="ms-name" name="fullName" type="text" value="Sample Patient" readonly autocomplete="off" data-demo-contact></div>
+<div class="modal-field"><label for="ms-phone">Sample phone</label><input id="ms-phone" name="phone" type="tel" value="770-555-0100" readonly autocomplete="off" data-demo-contact></div>
+<div class="modal-field"><label for="ms-email">Sample email</label><input id="ms-email" name="email" type="email" value="patient@example.com" readonly autocomplete="off" data-demo-contact></div></div>
+            <div data-sample-guard hidden role="alert">
+      <strong>Restore the sample contact details</strong><p>This preview only accepts the provided example contact. Do not enter personal information.</p>
+      <button class="paren-pill" type="button" data-restore-sample style="color:var(--cream);border-color:var(--cream);">Restore sample details</button>
+    </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <button class="paren-pill" type="button" data-step-back style="border-color:var(--cream);color:var(--cream);">( Back )</button>
+              <button class="paren-pill paren-pill--light" type="submit" disabled>( Preview request )</button>
             </div>
-            <div class="modal-field" style="margin-bottom:16px;"><label for="ms-notes">Notes</label><textarea id="ms-notes" name="notes" rows="2"></textarea></div>
-            <div style="display:flex;gap:10px;"><button class="paren-pill" type="button" data-step-back style="border-color:var(--cream);">( Back )</button><button class="paren-pill paren-pill--light" type="submit">( Submit Request )</button></div>
           </div>
-          <div class="modal-step-pane" data-step-pane="3"><div data-modal-confirm></div></div>
+          <div class="modal-step-pane" data-step-pane="3" hidden inert>
+            <div data-modal-confirm hidden></div>
+          </div>
         </form>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="tech3d.js"></script>
+
+
+  <script src="scan-studio.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

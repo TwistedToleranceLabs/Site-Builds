@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>New Patients, Forms &amp; Insurance | Oak Hill Family Dentistry</title>
-  <meta name="description" content="Download English or Korean patient forms, search 40+ PPO, Medicare Advantage & VA insurance plans, and calculate Oak Hill Smiles uninsured family coverage.">
+  <meta name="description" content="Find English and Korean patient forms, review listed dental insurance plans, and estimate Oak Hill Smiles membership fees.">
   <meta property="og:title" content="New Patients, Forms & Insurance | Oak Hill Family Dentistry">
   <meta property="og:description" content="Everything for your first visit at 65 Oak Hill Blvd in Newnan, GA.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="media/office-interior.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+
+
+  <link rel="preload" href="fonts/oak-v2-ca72d2bcea8f4daa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -36,42 +38,58 @@
         <span>Oak Hill Family Dentistry</span>
       </a>
       <nav class="nav-center" aria-label="Primary navigation">
-        <a class="nav-item" href="index.html">Home</a>
-        <a class="nav-item" href="services.html">Services</a>
-        <a class="nav-item" href="team.html">Team &amp; Office</a>
-        <a class="nav-item" href="new-patients.html">New Patients</a>
-        <a class="nav-item" href="book.html">Book Visit</a>
+        <a class="nav-item roll-link" href="index.html"><span class="roll-text"><span>Home</span></span></a>
+        <a class="nav-item roll-link" href="services.html"><span class="roll-text"><span>Services</span></span></a>
+        <a class="nav-item roll-link" href="team.html"><span class="roll-text"><span>Team &amp; Office</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html" aria-current="page"><span class="roll-text"><span>First Visit</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html#insurance"><span class="roll-text"><span>Insurance</span></span></a>
+        <a class="nav-item roll-link" href="new-patients.html#korean-care" lang="ko" aria-label="한국어 안내"><span class="roll-text"><span>한국어</span></span></a>
       </nav>
       <div class="header-right">
-        <button class="paren-btn" type="button" data-open-booking style="color:var(--white);">( Book an Appointment )</button>
-        <button class="menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <button class="paren-btn header-visit-action" type="button" data-open-booking aria-controls="booking-modal">Request visit</button>
+        <button class="menu-btn" type="button" data-mobile-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
       </div>
     </div>
+    <p class="preview-notice">
+      <strong>DESIGN PREVIEW</strong>
+      <span>New website concept. For real appointments, visit <a href="https://www.oakhillfamilydmd.com/">the practice website</a> or <a href="tel:7702518767">call the office</a>.</span>
+    </p>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" inert aria-hidden="true">
     <div class="mobile-drawer-top">
       <span class="brand-wordmark">Oak Hill Family Dentistry</span>
       <button class="menu-btn" type="button" data-mobile-close aria-label="Close navigation menu" style="display:inline-flex;">×</button>
     </div>
     <nav class="mobile-drawer-nav" aria-label="Mobile links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="team.html">Team &amp; Office</a>
-      <a href="new-patients.html">New Patients</a>
-      <a href="book.html">Booking</a>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="team.html">Team &amp; Office</a>
+        <a href="new-patients.html" aria-current="page">First Visit</a>
+        <a href="new-patients.html#insurance">Insurance &amp; Payment</a>
+        <a href="new-patients.html#korean-care" lang="ko" aria-label="한국어 안내">한국어 안내</a>
+        <a href="index.html#kids-adventure">Kids &amp; Comfort</a>
+        <a href="book.html">Hours &amp; Booking</a>
     </nav>
-    <div class="mobile-drawer-foot"><button class="paren-btn" type="button" data-open-booking style="color:var(--cream);">( Book an Appointment )</button></div>
+    <div class="mobile-drawer-foot">
+      <button class="paren-btn" type="button" data-open-booking aria-controls="booking-modal">Request visit</button>
+      <a class="drawer-call" href="tel:7702518767">Call 770-251-8767</a>
+    </div>
   </div>
 
   <main id="main">
     <section class="s-hero">
       <div class="container">
-        <span class="caption-dot" style="color:var(--muted-on-teal);margin-bottom:14px;">New Patients · English &amp; 한국어</span>
+        <span class="caption-dot" style="color:var(--muted-on-teal);margin-bottom:14px;">New Patients · English &amp; <span lang="ko">한국어</span></span>
         <h1 style="font-size:clamp(2.6rem,5.5vw,4.8rem);color:var(--white);">Ready for your <span class="serif-italic">first visit</span></h1>
-        <p style="margin:16px auto 26px;max-width:56ch;color:var(--muted-on-teal);">Download forms at home, verify PPO / Medicare Advantage / VA coverage, or calculate Oak Hill Smiles annual membership savings.</p>
-        <button class="paren-pill paren-pill--light" type="button" data-open-booking>( Book an Appointment )</button>
-      </div>
+        <p style="margin:16px auto 26px;max-width:56ch;color:var(--muted-on-teal);">Prepare for your visit with English or Korean forms, listed insurance options and estimated annual membership fees. Our team can help confirm the details before treatment.</p>
+        <button class="paren-pill paren-pill--light" type="button" data-open-booking aria-controls="booking-modal">( Book an Appointment )</button>
+              <nav class="first-visit-links" aria-label="First visit resources">
+          <a href="#forms">Patient forms</a>
+          <a href="#insurance">Insurance &amp; payment</a>
+          <a href="#korean-care" lang="ko" aria-label="한국어 안내">한국어 안내</a>
+        </nav>
+</div>
     </section>
 
     <section class="band band-white" id="forms">
@@ -80,22 +98,23 @@
           <article class="nova-card-white">
             <span class="caption-dot">English Form</span>
             <h2 style="font-size:1.65rem;margin-top:10px;">New Patient Form</h2>
-            <p style="color:var(--muted);">Complete at home prior to arriving at 65 Oak Hill Blvd.</p>
+            <p style="color:var(--muted);">Download your form to complete before your visit. Bring it to the office; do not submit personal information to this preview.</p>
             <a class="paren-pill" href="https://www.oakhillfamilydmd.com/wp-content/uploads/2025/01/New-Patient-Form-English.pdf" target="_blank" rel="noopener">Download English PDF</a>
           </article>
-          <article class="nova-card-white">
-            <span class="caption-dot">한국어 양식</span>
-            <h2 style="font-size:1.65rem;margin-top:10px;">신규 환자 등록 양식</h2>
-            <p style="color:var(--muted);">Korean-language intake form for Dr. Jin's Korean-speaking patients.</p>
-            <a class="paren-pill" href="https://www.oakhillfamilydmd.com/wp-content/uploads/2025/01/New-Patient-Form-Korean.pdf" target="_blank" rel="noopener">한국어 PDF 다운로드</a>
+          <article class="nova-card-white" id="korean-care">
+            <span class="caption-dot" lang="ko">한국어 양식</span>
+            <h2 style="font-size:1.65rem;margin-top:10px;" lang="ko">신규 환자 등록 양식</h2>
+            <p lang="ko" style="color:var(--muted);">한국어 신규 환자 양식입니다. 방문 전 작성하여 지참해 주세요.</p>
+            <a class="paren-pill" href="https://www.oakhillfamilydmd.com/wp-content/uploads/2025/01/New-Patient-Form-Korean.pdf" target="_blank" rel="noopener" lang="ko">한국어 PDF 다운로드</a>
           </article>
           <article class="nova-card-white">
             <span class="caption-dot">Returning Patients</span>
             <h2 style="font-size:1.65rem;margin-top:10px;">Annual Health Update</h2>
-            <p style="color:var(--muted);">Update medications and dental history once each year.</p>
+            <p style="color:var(--muted);">Returning patients can bring the current health-history update to their visit.</p>
             <a class="paren-pill paren-pill--outline" href="https://www.oakhillfamilydmd.com/wp-content/uploads/2025/01/Medical-and-Dental-History-Annual-Update.pdf" target="_blank" rel="noopener">Annual Update PDF</a>
           </article>
         </div>
+        <p style="font-size:0.9rem;color:var(--muted);margin:16px 0 0;">These forms are maintained by Oak Hill. <a href="https://www.oakhillfamilydmd.com/patient-forms/" style="text-decoration:underline;" target="_blank" rel="noopener">Visit the official forms page</a> for the latest versions.</p>
       </div>
     </section>
 
@@ -105,26 +124,28 @@
           <article class="bento-card bento-span-2" id="membership-calc">
             <div>
               <span class="caption-dot">Oak Hill Smiles Membership</span>
-              <h3 style="margin-top:8px;">Annual Uninsured Family Plan</h3>
+              <h3 style="margin-top:8px;">Estimate Annual Membership Fees</h3>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
                 <div class="stepper-row"><span><strong>Adult (18+)</strong> · $399/yr</span><div class="stepper-controls"><button class="step-btn" type="button" data-plan="adult" data-step="-1" aria-label="Remove Adult">−</button><strong data-count="adult">2</strong><button class="step-btn" type="button" data-plan="adult" data-step="1" aria-label="Add Adult">+</button></div></div>
                 <div class="stepper-row"><span><strong>Child (&lt;17)</strong> · $299/yr</span><div class="stepper-controls"><button class="step-btn" type="button" data-plan="child" data-step="-1" aria-label="Remove Child">−</button><strong data-count="child">2</strong><button class="step-btn" type="button" data-plan="child" data-step="1" aria-label="Add Child">+</button></div></div>
                 <div class="stepper-row"><span><strong>Periodontal</strong> · $299/yr</span><div class="stepper-controls"><button class="step-btn" type="button" data-plan="perio" data-step="-1" aria-label="Remove Periodontal">−</button><strong data-count="perio">0</strong><button class="step-btn" type="button" data-plan="perio" data-step="1" aria-label="Add Periodontal">+</button></div></div>
               </div>
             </div>
-            <div class="calc-total-bar"><span>Annual Total: <strong data-calc-total>$1,396/yr</strong></span><span>Est. Savings*: <strong data-calc-savings>~$834/yr</strong></span></div>
+            <p style="font-size:0.84rem;color:var(--muted);margin:10px 0 0;">For patients without dental insurance; not insurance. Adult and child plans include listed preventive benefits. Periodontal benefits differ; ask the office about age 17, eligibility, exclusions and current terms.</p>
+            <div class="calc-total-bar" aria-live="polite"><span>Annual Total: <strong data-calc-total>$1,396/yr</strong></span><span><a href="https://www.oakhillfamilydmd.com/in-house-membership/" target="_blank" rel="noopener" style="text-decoration:underline;">Official plan details</a></span></div>
           </article>
 
           <article class="bento-card bento-span-2" id="insurance">
             <div>
-              <span class="caption-dot">Live Insurance Lookup</span>
+              <span class="caption-dot">Insurance Plan Directory</span>
               <h3 style="margin-top:8px;">PPO, Medicare Advantage &amp; VA</h3>
               <label class="sr-only" for="insurer-search">Search dental insurance</label>
-              <input class="search-input" id="insurer-search" type="search" placeholder="Search Aetna, Anthem, Cigna, MetLife, Medicare, VA..." style="margin-top:10px;">
-              <p id="insurer-status" style="margin:6px 0 8px;font-size:0.78rem;color:var(--muted);"></p>
-              <div class="insurer-chips" id="insurer-list" aria-live="polite"></div>
+              <input class="search-input" id="insurer-search" type="search" placeholder="Search Aetna, Cigna, Medicare Advantage, VA…" style="margin-top:10px;" aria-controls="insurer-list" aria-describedby="insurer-status">
+              <p id="insurer-status" style="margin:6px 0 8px;font-size:0.78rem;color:var(--muted);" role="status" aria-live="polite" aria-atomic="true"></p>
+              <div class="insurer-chips" id="insurer-list" role="region" tabindex="0" aria-label="Listed insurance plans"></div>
+              <p style="color:var(--muted);font-size:0.84rem;margin:10px 0 0;">Network listings are not coverage verification. Exact benefits, participation and costs vary; Original Medicare generally does not cover routine dental care. <a href="https://www.oakhillfamilydmd.com/insurance-financing/" target="_blank" rel="noopener" style="text-decoration:underline;">Official insurance information</a>.</p>
             </div>
-            <div style="font-size:0.84rem;color:var(--muted);">Financing: <strong>CareCredit</strong> · <strong>Cherry</strong> · <strong>Sunbit</strong> · Holiday closures: Dec 24 – Jan 4 &amp; major US holidays.</div>
+            <div style="font-size:0.84rem;color:var(--muted);">Financing options: <strong>CareCredit</strong> · <strong>Cherry</strong> · <strong>Sunbit</strong>, subject to provider approval. <a href="https://www.oakhillfamilydmd.com/payment-options/" style="text-decoration:underline;" target="_blank" rel="noopener">Payment options</a>.</div>
           </article>
         </div>
       </div>
@@ -140,46 +161,64 @@
     </div>
   </footer>
 
-  <div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading-np">
+  <div class="booking-modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading-np" inert aria-hidden="true">
     <div class="booking-box">
       <button class="modal-close" type="button" data-modal-close aria-label="Close booking modal">×</button>
-      <aside class="step-rail"><div class="step-node is-active" data-step-node="1">Service</div><div class="step-node" data-step-node="2">Contact details</div><div class="step-node" data-step-node="3">Confirmation</div></aside>
+      <aside class="step-rail"><div class="step-node is-active" data-step-node="1">Visit details</div><div class="step-node" data-step-node="2">Sample contact</div><div class="step-node" data-step-node="3">Preview receipt</div></aside>
       <div>
-        <h2 id="modal-heading-np" style="color:var(--white);font-size:2.2rem;">Book an <span class="serif-italic">Appointment</span></h2>
-        <form data-modal-form>
+        <h2 id="modal-heading-np" style="color:var(--white);font-size:2.2rem;">Preview a <span class="serif-italic">visit request</span></h2>
+        <form data-modal-form method="dialog" autocomplete="off" aria-describedby="mnp-preview-note">
+          <p id="mnp-preview-note" data-booking-sample>This is a design preview using fixed sample contact details. No real appointment is scheduled or sent. To arrange a visit, <a href="https://www.oakhillfamilydmd.com/book-an-appointment/" target="_blank" rel="noopener">use the official practice booking page</a> or call <a href="tel:7702518767">770-251-8767</a>.</p>
           <div class="modal-step-pane is-active" data-step-pane="1">
-            <div class="treatment-pick-grid">
-              <label class="pick-chip"><input type="radio" name="visitType" value="Family Cleaning & Exam" checked><span>Family Cleaning</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain"><span>Emergency</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="$49 3D Implant Consult"><span>$49 Implant</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="$449 GLO Whitening"><span>$449 GLO</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces"><span>Clear Aligners</span></label>
-              <label class="pick-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership"><span>Membership</span></label>
-            </div>
+            <p data-step-heading tabindex="-1" style="margin:8px 0;color:var(--cream);font-weight:600;">1. Choose your sample visit</p>
+            <fieldset style="border:0;padding:0;margin:0;min-width:0;">
+              <legend class="sr-only">Type of visit</legend>
+              <div class="treatment-pick-grid"><label class="pick-chip"><input type="radio" name="visitType" value="Family Cleaning &amp; Exam" checked><span>Family cleaning &amp; exam</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Children&#x27;s Visit"><span>Children’s visit</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Emergency / Tooth Pain"><span>Urgent dental concern</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="$49 Implant Consult"><span>$49 implant consultation</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="$449 GLO Whitening"><span>$449 whitening</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Clear Aligners / Braces"><span>Clear aligners / braces</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Restorative / Crown / Filling"><span>Crowns &amp; fillings</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Cosmetic / Veneers"><span>Cosmetic / veneers</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Sedation / Dental Anxiety"><span>Comfort &amp; sedation options</span></label>
+<label class="pick-chip"><input type="radio" name="visitType" value="Oak Hill Smiles Membership"><span>Oak Hill Smiles membership</span></label></div>
+            </fieldset>
+            <div data-booking-urgent hidden role="status">
+      <strong>Dental pain or an urgent concern?</strong> Call <a href="tel:7702518767">770-251-8767</a> during office hours to ask about availability. This concept does not send a request or schedule care. For a life-threatening emergency, call 911.
+    </div>
             <div class="light-form-grid" style="margin-bottom:16px;">
-              <div class="modal-field"><label for="mnp-day">Day</label><select id="mnp-day" name="preferredDay"><option>Monday (9 AM – 6 PM)</option><option>Tuesday (8 AM – 5 PM)</option><option>Wednesday (8 AM – 5 PM)</option><option>Thursday (7 AM – 3 PM)</option></select></div>
-              <div class="modal-field"><label for="mnp-lang">Language</label><select id="mnp-lang" name="language"><option value="English">English</option><option value="Korean (한국어)">Korean (한국어)</option></select></div>
+              <div class="modal-field"><label for="mnp-day">Preferred day</label><select id="mnp-day" name="preferredDay"><option value="Monday (9 AM – 6 PM)">Monday (9 AM – 6 PM)</option><option value="Tuesday (8 AM – 5 PM)">Tuesday (8 AM – 5 PM)</option><option value="Wednesday (8 AM – 5 PM)">Wednesday (8 AM – 5 PM)</option><option value="Thursday (7 AM – 3 PM)">Thursday (7 AM – 3 PM)</option></select></div>
+              <div class="modal-field"><label for="mnp-time">Preferred time</label><select id="mnp-time" name="preferredTime"><option value="Any available time">Any available time</option><option value="Morning">Morning</option><option value="Afternoon">Afternoon</option></select></div>
+              <div class="modal-field"><label for="mnp-lang">Language / 언어</label><select id="mnp-lang" name="language"><option value="English">English</option><option value="Korean (한국어)" lang="ko">Korean (한국어)</option></select></div>
             </div>
-            <button class="paren-pill paren-pill--light" type="button" data-step-next>( Next )</button>
+            <button class="paren-pill paren-pill--light" type="button" data-step-next>( Next: sample contact )</button>
           </div>
-          <div class="modal-step-pane" data-step-pane="2">
-            <div class="modal-inputs-3">
-              <div class="modal-field"><label for="mnp-name">Name *</label><input id="mnp-name" name="fullName" type="text" required></div>
-              <div class="modal-field"><label for="mnp-phone">Phone *</label><input id="mnp-phone" name="phone" type="tel" required></div>
-              <div class="modal-field"><label for="mnp-email">Email</label><input id="mnp-email" name="email" type="email"></div>
+          <div class="modal-step-pane" data-step-pane="2" hidden inert>
+            <p data-step-heading tabindex="-1" style="margin:8px 0;color:var(--cream);font-weight:600;">2. Review the fixed sample contact</p>
+            <p style="color:var(--muted-on-teal);font-size:.9rem;">No personal information is needed for this demonstration.</p>
+            <div class="modal-inputs-3"><div class="modal-field"><label for="mnp-name">Sample name</label><input id="mnp-name" name="fullName" type="text" value="Sample Patient" readonly autocomplete="off" data-demo-contact></div>
+<div class="modal-field"><label for="mnp-phone">Sample phone</label><input id="mnp-phone" name="phone" type="tel" value="770-555-0100" readonly autocomplete="off" data-demo-contact></div>
+<div class="modal-field"><label for="mnp-email">Sample email</label><input id="mnp-email" name="email" type="email" value="patient@example.com" readonly autocomplete="off" data-demo-contact></div></div>
+            <div data-sample-guard hidden role="alert">
+      <strong>Restore the sample contact details</strong><p>This preview only accepts the provided example contact. Do not enter personal information.</p>
+      <button class="paren-pill" type="button" data-restore-sample style="color:var(--cream);border-color:var(--cream);">Restore sample details</button>
+    </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <button class="paren-pill" type="button" data-step-back style="border-color:var(--cream);color:var(--cream);">( Back )</button>
+              <button class="paren-pill paren-pill--light" type="submit" disabled>( Preview request )</button>
             </div>
-            <div class="modal-field" style="margin-bottom:16px;"><label for="mnp-notes">Notes</label><textarea id="mnp-notes" name="notes" rows="2"></textarea></div>
-            <div style="display:flex;gap:10px;"><button class="paren-pill" type="button" data-step-back style="border-color:var(--cream);">( Back )</button><button class="paren-pill paren-pill--light" type="submit">( Submit Request )</button></div>
           </div>
-          <div class="modal-step-pane" data-step-pane="3"><div data-modal-confirm></div></div>
+          <div class="modal-step-pane" data-step-pane="3" hidden inert>
+            <div data-modal-confirm hidden></div>
+          </div>
         </form>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+
+
   <script src="app.js" defer></script>
 </body>
 </html>

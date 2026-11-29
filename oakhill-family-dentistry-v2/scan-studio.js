@@ -8,30 +8,30 @@
   const MODE_DATA = {
     cbct: {
       badge: "3D CBCT Diagnostics",
-      title: "360° Cone-Beam Bone & Nerve Mapping ($49 Implant Consult)",
+      title: "Three-dimensional imaging for treatment planning",
       sweepColor: "rgba(140, 163, 154, 0.55)",
-      caption: "Low-dose panoramic cone-beam slice plotting exact implant axis & sinus clearance.",
+      caption: "Illustrates how selected imaging can aid assessment of bone and nearby structures.",
       showAligner: false
     },
     scanner: {
       badge: "3D Optical Intraoral Scanner",
-      title: "Putty-Free Digital Impressions for SureSmile & OrthoFX",
+      title: "Digital impressions for personalized clear-aligner planning",
       sweepColor: "rgba(246, 244, 239, 0.55)",
-      caption: "Scrub Month 1 → Month 6 below to watch optical alignment lock into symmetry.",
+      caption: "Move the slider to explore an illustrative example of tooth movement. Treatment duration and results vary.",
       showAligner: true
     },
     glo: {
       badge: "GLO Light Whitening ($449)",
-      title: "Warming Guided-Light Whitening Built for Sensitive Enamel",
+      title: "Professional in-office whitening",
       sweepColor: "rgba(255, 228, 178, 0.62)",
-      caption: "Closed-mouth thermal optical delivery brightens shades evenly with minimal zing.",
+      caption: "Illustrates guided-light whitening. Candidacy, sensitivity and results vary.",
       showAligner: false
     },
     sedation: {
       badge: "Nitrous & Oral Sedation",
-      title: "Calm Breathing Rhythm for Nervous Children & Adults",
+      title: "Comfort options for eligible patients",
       sweepColor: "rgba(176, 210, 196, 0.52)",
-      caption: "Gentle monitored comfort pairing Tell-Show-Do pacing with nitrous or oral sedation.",
+      caption: "Nitrous oxide or oral conscious sedation may be considered after an individual evaluation.",
       showAligner: false
     }
   };
@@ -55,7 +55,8 @@
   function initScanStudio() {
     const stage = document.getElementById("arch-scan-stage");
     const svg = document.getElementById("arch-scan-svg");
-    if (!stage || !svg) return;
+    if (!stage || !svg || stage.dataset.initialized) return;
+    stage.dataset.initialized = "true";
 
     const badgeEl = document.getElementById("tech-hud-badge");
     const titleEl = document.getElementById("tech-hud-title");
@@ -72,7 +73,8 @@
     const gloGroup = svg.querySelector("[data-layer='glo']");
     const sedationGroup = svg.querySelector("[data-layer='sedation']");
 
-    // Build SVG tooth vectors once cleanly
+    if (!teethGroup) return;
+    // Build SVG tooth vectors once.
     const toothNodes = ARCH_TEETH.map((t) => {
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
@@ -106,19 +108,40 @@
         g.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
       });
 
-      const symmetry = Math.round(74 + k * 25);
-      if (metricEl) metricEl.textContent = `${symmetry}% Arch Symmetry`;
-
-      if (alignLabel) {
-        if (k < 0.22) alignLabel.textContent = "Month 1 · Initial Crowding Map";
-        else if (k < 0.55) alignLabel.textContent = "Month 3 · Gentle Arch Expansion";
-        else if (k < 0.85) alignLabel.textContent = "Month 5 · Fine Bite Refinement";
-        else alignLabel.textContent = "Month 6 · Balanced Smile Arch";
-      }
+      const description = k < 0.08 ? "Illustrative starting position" :
+        k < 0.92 ? "Illustrative movement in progress" : "Illustrative end position";
+      if (metricEl) metricEl.textContent = "Illustrative model";
+      if (alignLabel) alignLabel.textContent = description;
+      alignSlider?.setAttribute("aria-valuetext", description);
     }
 
+    // Avoid running decorative animations while offscreen or when a visitor
+    // has asked for reduced motion. Tooth movement only responds to input.
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const beam = stage.querySelector(".scan-beam");
+    const rings = stage.querySelectorAll(".sedation-ring");
+    let onScreen = false;
+    function updateMotion() {
+      const allow = onScreen && !motionPreference.matches && !document.hidden;
+      if (beam) beam.style.animationPlayState = allow ? "running" : "paused";
+      rings.forEach(ring => {
+        ring.style.animationPlayState = allow && stage.dataset.mode === "sedation" ? "running" : "paused";
+      });
+    }
+    updateMotion();
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        onScreen = entries.some(entry => entry.isIntersecting);
+        updateMotion();
+      }, { threshold: 0.05 });
+      observer.observe(stage);
+    }
+    motionPreference.addEventListener?.("change", updateMotion);
+    document.addEventListener("visibilitychange", updateMotion);
+
     function setMode(mode) {
-      const cfg = MODE_DATA[mode] || MODE_DATA.cbct;
+      if (!Object.prototype.hasOwnProperty.call(MODE_DATA, mode)) mode = "cbct";
+      const cfg = MODE_DATA[mode];
       stage.dataset.mode = mode;
       stage.style.setProperty("--scan-accent", cfg.sweepColor);
 
@@ -137,18 +160,18 @@
         btn.setAttribute("aria-pressed", String(active));
       });
       hotspots.forEach((spot) => {
-        spot.classList.toggle("is-active", spot.getAttribute("data-scan-hotspot") === mode);
+        const active = spot.getAttribute("data-scan-hotspot") === mode;
+        spot.classList.toggle("is-active", active);
+        spot.setAttribute("aria-pressed", String(active));
       });
+      updateMotion();
     }
 
     modeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const mode = btn.getAttribute("data-tech-mode") || "cbct";
         setMode(mode);
-        if (mode === "scanner" && alignSlider) {
-          alignSlider.value = "100";
-          renderTeeth(100);
-        }
+        // Retain the visitor's chosen illustrated position when modes change.
       });
     });
 
@@ -160,18 +183,22 @@
     });
 
     if (alignSlider) {
+      let nextFrame = null;
       alignSlider.addEventListener("input", () => {
-        const val = Number(alignSlider.value);
-        renderTeeth(val);
-        if (stage.dataset.mode !== "scanner") {
-          setMode("scanner");
+        if (stage.dataset.mode !== "scanner") setMode("scanner");
+        if (nextFrame === null) {
+          nextFrame = requestAnimationFrame(() => {
+            nextFrame = null;
+            renderTeeth(Number(alignSlider.value));
+          });
         }
       });
     }
 
-    renderTeeth(alignSlider ? Number(alignSlider.value) : 100);
+    renderTeeth(alignSlider ? Number(alignSlider.value) : 0);
     setMode("cbct");
   }
 
-  document.addEventListener("DOMContentLoaded", initScanStudio);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initScanStudio, { once: true });
+  else initScanStudio();
 })();
