@@ -40,3 +40,10 @@ The practice is the intended reviewer, not a real booking recipient. The restrai
 - No microphone capture, no live patient intake, no legacy API usage; all preview input is local. The current official site remains available as the actual care destination.
 - All three linked practice forms returned HTTP 200 with PDF content type. Official homepage/booking URLs were confirmed via indexed public practice pages; direct automated requests encountered 403, so browser access to those external pages may depend on the practice site's protections.
 - Regression runner committed under tests/client_presentation_audit.py. Release and live verification recorded below on completion.
+
+### Client presentation live verification
+
+- Release commit: f099e2a2ee55f1141fab995b79c9dbca1c2b1772; CloudFront invalidation I322JG8Z900DVWY7QPOXBH0KWM, completed.
+- 24 public files returned HTTP 200 and matched local bytes, including image dependencies; root matched the homepage.
+- Local and live: 20/20 responsive layout checks and 13/13 interactive tests each, including all six appointment forms, verified download of the 1200 × 850 PNG certificate, keyboard and modal behavior, and no observed appointment submission requests during the demo. No broken images or severe browser console errors in tested layouts.
+- Only V1 frontend assets were updated. Existing object expiration and the shared API were not altered.
