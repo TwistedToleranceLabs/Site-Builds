@@ -58,7 +58,7 @@ export function initTech3D(initialMode = "cbct") {
     return;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia("(max-width: 680px)").matches ? 1.35 : 1.75));
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
@@ -295,14 +295,21 @@ export function initTech3D(initialMode = "cbct") {
   applyAlignment(alignProgress);
   setMode(initialMode);
 
-  let t = 0, frame = 0, visible = true;
-  function animate() {
+  let t = 0, frame = 0, visible = true, last = 0;
+  const interval = matchMedia("(max-width: 680px)").matches ? 32 : 15;
+  function animate(now = performance.now()) {
     frame=0;
-    t += 0.016;
-    if (!isDragging && !reduced) {
-      targetRotY += 0.0032;
+    if (!reduced && last && now-last < interval) {
+      if (visible && !document.hidden) frame=requestAnimationFrame(animate);
+      return;
     }
-    rotY += (targetRotY - rotY) * 0.08;
+    const elapsed=last ? Math.min((now-last)/1000, .05) : .016;
+    last=now;
+    t += elapsed;
+    if (!isDragging && !reduced) {
+      targetRotY += elapsed * .2;
+    }
+    rotY += (targetRotY - rotY) * (1 - Math.pow(.92,elapsed/.016));
     stageGroup.rotation.y = rotY;
 
     if (!reduced) {

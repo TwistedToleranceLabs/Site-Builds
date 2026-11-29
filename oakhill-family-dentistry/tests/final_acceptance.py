@@ -83,7 +83,14 @@ def test_flow(browser,engine):
   page.goto(BASE+"services.html",wait_until="load")
   page.locator('[data-ba-case="case2"]').click()
   page.locator("[data-ba-bridge-btn]").click()
-  return page.locator("[data-ba-bridge-img]").is_visible()
+  assert page.locator("[data-ba-bridge-img]").is_visible()
+  page.locator("[data-ba-bridge-img]").scroll_into_view_if_needed()
+  page.wait_for_function("() => [...document.querySelectorAll('[data-ba-before-img],[data-ba-after-img],[data-ba-bridge-img]')].every(i=>i.complete&&i.naturalWidth>0)",timeout=10000)
+  assert "case2" in page.locator("[data-ba-before-img]").get_attribute("src")
+  assert "case2" in page.locator("[data-ba-after-img]").get_attribute("src")
+  page.locator('[data-ba-case="case1"]').click()
+  page.wait_for_function("() => [...document.querySelectorAll('[data-ba-before-img],[data-ba-after-img]')].every(i=>i.complete&&i.naturalWidth>0)",timeout=10000)
+  return not page.locator("[data-ba-bridge-img]").is_visible()
  record("case comparison",gallery)
  def tech():
   page.goto(BASE+"services.html",wait_until="load")
@@ -139,13 +146,13 @@ def run_browsers(p):
   try:
    browser=launch(p,name);print("ENGINE",name,browser.version,flush=True)
    results["engines"][name]={"version":browser.version,"status":"tested"}
-   for w,h in [(1440,900),(375,812)]:
+   for w,h in [(1440,900),(375,812)]+([(900,900),(320,700)] if name=="chrome" else []):
     ctx=browser.new_context(viewport={"width":w,"height":h},reduced_motion="reduce",has_touch=w<500)
     for file in PAGES:
      pg=ctx.new_page()
      try:
       row=check_page(pg,file,w,h);row["engine"]=name
-      if name=="chrome":
+      if name=="chrome" and w in (1440,375):
        state=axe_scan(pg,f"{file}@{w}");results["accessibility"].append(state)
        print("AXE",state["state"],[(x["id"],len(x["nodes"])) for x in state["violations"]],flush=True)
       if (file in ("index.html","book.html")):
@@ -179,13 +186,19 @@ def run_browsers(p):
     for block_cdn in (False,True):
      ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
      if block_cdn:ctx.route("https://cdn.jsdelivr.net/**",lambda route:route.abort())
-     pg=ctx.new_page();pg.goto(BASE+"index.html",wait_until="load")
+     pg=ctx.new_page();third_party=[];pg.on("request",lambda r:third_party.append(r.url) if "cdn.jsdelivr.net" in r.url else None);pg.goto(BASE+"index.html",wait_until="load")
      pg.locator("header [data-open-booking]:visible").first.click(timeout=8000)
      pg.locator("#booking-modal button[type=submit]").click()
      pg.locator("#booking-modal").get_by_text("Your request preview is ready").wait_for(timeout=8000)
      pg.keyboard.press("Escape")
      pg.wait_for_timeout(2500)
-     row={"engine":"chrome","test":"core booking with normal motion"+(" and animation CDN blocked" if block_cdn else ""),"pass":True,"gsap_loaded":pg.evaluate("!!window.gsap")}
+     pg.evaluate("window.scrollTo(0, 900)")
+     pg.wait_for_function("() => document.querySelector('.site-header').classList.contains('is-scrolled')")
+     pg.wait_for_function("() => document.querySelector('.quick-dock').classList.contains('is-visible')")
+     if pg.locator(".circle-interlude").count():
+      pg.locator(".circle-interlude").scroll_into_view_if_needed()
+      pg.wait_for_function("() => !!document.querySelector('.circle-expand-bg')?.style.transform",timeout=8000)
+     row={"engine":"chrome","test":"native motion, no animation-network dependency, booking"+(" and animation CDN blocked" if block_cdn else ""),"pass":not third_party and not pg.evaluate("!!window.gsap || !!window.Lenis"),"third_party_animation_requests":third_party}
      results["flows"].append(row);print("FLOW",json.dumps(row),flush=True);ctx.close()
    browser.close()
   except Exception as e:
@@ -195,7 +208,7 @@ def run_browsers(p):
 def run_perf(p):
  browser=launch(p,"chrome");rows=[]
  # 1.6 Mbps download, 0.75 Mbps upload, 150 ms latency; cold cache, mobile viewport; no CPU throttle.
- for file in ["index.html","index.html","index.html","services.html","team.html","new-patients.html","book.html"]:
+ for file in PAGES*3:
   ctx=browser.new_context(viewport={"width":375,"height":812},device_scale_factor=1,reduced_motion="reduce")
   ctx.add_init_script("""window.__qa={lcp:0,cls:0,longTasks:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__qa.lcp=e.startTime}).observe({type:"largest-contentful-paint",buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries()){if(!e.hadRecentInput)window.__qa.cls+=e.value}}).observe({type:"layout-shift",buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())window.__qa.longTasks+=e.duration}).observe({type:"longtask",buffered:true})}catch(e){}""")
   pg=ctx.new_page();cdp=ctx.new_cdp_session(pg);cdp.send("Network.enable");cdp.send("Network.setCacheDisabled",{"cacheDisabled":True})

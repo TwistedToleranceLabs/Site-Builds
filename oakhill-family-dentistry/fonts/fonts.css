@@ -161,3 +161,9 @@
   src: url(./oak-7726a5cd6f3c0e87.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Metric-matched local fallbacks keep text geometry stable during slow font delivery. */
+@font-face{font-family:"Oak Jost fallback";src:local("Arial"),local("Liberation Sans");font-weight:100 500;size-adjust:95.5%;ascent-override:112%;descent-override:39.8%;line-gap-override:0%;}
+@font-face{font-family:"Oak Jost fallback";src:local("Arial Bold"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:95.5%;ascent-override:112%;descent-override:39.8%;line-gap-override:0%;}
+@font-face{font-family:"Oak Display fallback";src:local("Georgia"),local("Times New Roman");font-weight:400 600;size-adjust:88.1%;ascent-override:104.4%;descent-override:32.9%;line-gap-override:0%;}
+@font-face{font-family:"Oak Display fallback";src:local("Georgia Italic"),local("Times New Roman Italic");font-style:italic;font-weight:400 600;size-adjust:78.5%;ascent-override:117.2%;descent-override:36.9%;line-gap-override:0%;}

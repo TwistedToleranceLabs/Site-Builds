@@ -12,169 +12,71 @@
     const header = document.querySelector(".site-header");
     const dock = document.querySelector(".quick-dock");
     const footer = document.querySelector(".site-footer");
-    if (header || dock) {
-      const onScroll = () => {
-        if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
-        if (dock) {
-          const footerVisible = footer
-            ? footer.getBoundingClientRect().top < window.innerHeight - 16
-            : false;
-          const visible = window.scrollY > 380 && !footerVisible;
-          dock.classList.toggle("is-visible", visible);
-          dock.inert = !visible;
-          dock.setAttribute("aria-hidden", String(!visible));
+    const circle = document.querySelector(".circle-expand-bg");
+    const interlude = document.querySelector(".circle-interlude");
+    const oakley = document.getElementById("oakley-buddy");
+    const kidsTrail = document.getElementById("kids-adventure");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let scheduled = false;
+    const clamp = (n) => Math.max(0, Math.min(1, n));
+    function update() {
+      scheduled = false;
+      const height = window.innerHeight;
+      const footerVisible = footer ? footer.getBoundingClientRect().top < height - 16 : false;
+      const interludeRect = !motion.matches && interlude?.getBoundingClientRect();
+      const kidsRect = !motion.matches && kidsTrail?.getBoundingClientRect();
+      const visible = window.scrollY > 380 && !footerVisible;
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+      if (dock && dock.classList.contains("is-visible") !== visible) {
+        dock.classList.toggle("is-visible", visible);
+        dock.inert = !visible;
+        dock.setAttribute("aria-hidden", String(!visible));
+      }
+      if (circle && interludeRect && interludeRect.bottom > 0 && interludeRect.top < height) {
+        const progress = clamp((height * .85 - interludeRect.top) / (interludeRect.height + height * .65));
+        circle.style.transform = "scale("+(.7 + 11.3 * progress)+")";
+      }
+      if (oakley && kidsRect && kidsRect.bottom > 0 && kidsRect.top < height) {
+        const progress = clamp((height * .85 - kidsRect.top) / (kidsRect.height + height * .6));
+        const travel = Math.max(0, kidsRect.width - 130);
+        oakley.style.transform = "translate("+travel * progress+"px, "+(-10 * progress)+"px) rotate("+8 * progress+"deg)";
+      }
+      if (motion.matches) {
+        if (circle) circle.style.removeProperty("transform");
+        if (oakley) oakley.style.removeProperty("transform");
+      }
+    }
+    function queue() {
+      if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+    }
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue, { passive: true });
+    motion.addEventListener?.("change", queue);
+    if (dock) { dock.inert = true; dock.setAttribute("aria-hidden", "true"); }
+    update();
+    if (motion.matches || typeof IntersectionObserver !== "function") return;
+    // Never hide content. Native transform animations run once, only on approach.
+    function reveals() {
+      if (motion.matches) return;
+      const observer = new IntersectionObserver((entries, self) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          self.unobserve(entry.target);
+          if (!motion.matches && entry.target.animate)
+            entry.target.animate([{transform:"translateY(12px)"},{transform:"translateY(0)"}],{duration:450,easing:"cubic-bezier(.22,1,.36,1)"});
         }
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+      }, {threshold:0.05});
+      document.querySelectorAll("[data-reveal]").forEach(el=>observer.observe(el));
     }
-
-    if (prefersReduced) return;
-    const start = () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      loadMotionEnhancements();
-    };
-    if (document.readyState === "complete") setTimeout(start, 700);
-    else window.addEventListener("load", () => setTimeout(start, 700), { once: true });
-  }
-
-  function optionalScript(src) {
-    return new Promise(resolve => {
-      const script = document.createElement("script");
-      script.src = src;
-      script.async = true;
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.head.append(script);
-      setTimeout(() => resolve(false), 8000);
-    });
-  }
-
-  async function loadMotionEnhancements() {
-    const gsap = await optionalScript("https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js");
-    if (!gsap) return;
-    const trigger = await optionalScript("https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js");
-    if (!trigger) return;
-    if (window.matchMedia("(pointer: fine) and (min-width: 1025px)").matches) {
-      await optionalScript("https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js");
+    function idle() {
+      if ("requestIdleCallback" in window) requestIdleCallback(reveals,{timeout:1200});
+      else setTimeout(reveals,100);
     }
-    enhanceMotion();
-    initCurtainNavigation();
+    if (document.readyState === "complete") idle();
+    else addEventListener("load",idle,{once:true});
   }
 
-  function enhanceMotion() {
-    let lenis = null;
-    if (window.Lenis) {
-      lenis = new window.Lenis({
-        duration: 1.05,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true
-      });
-      if (window.gsap && window.ScrollTrigger) {
-        lenis.on("scroll", window.ScrollTrigger.update);
-        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-        window.gsap.ticker.lagSmoothing(0);
-      } else {
-        function raf(time) {
-          lenis.raf(time);
-          requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
-      }
-    }
-
-    if (window.gsap && window.ScrollTrigger) {
-      const { gsap, ScrollTrigger } = window;
-      gsap.registerPlugin(ScrollTrigger);
-
-      // Kulik expanding champagne circle transition
-      const circleBg = document.querySelector(".circle-expand-bg");
-      if (circleBg) {
-        gsap.fromTo(
-          circleBg,
-          { scale: 0.7 },
-          {
-            scale: 12,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".circle-interlude",
-              start: "top 85%",
-              end: "bottom 20%",
-              scrub: 0.6
-            }
-          }
-        );
-      }
-
-      // Gentle entrance motion (never fades text to unreadable levels)
-      gsap.utils.toArray("[data-reveal]").forEach((el) => {
-        gsap.from(el, {
-          y: 18,
-          duration: 0.65,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 95%",
-            once: true
-          }
-        });
-      });
-
-      // Scroll-along Oakley the Smiling Tooth companion in Kids section
-      const oakley = document.getElementById("oakley-buddy");
-      const kidsTrail = document.getElementById("kids-adventure");
-      if (oakley && kidsTrail) {
-        gsap.to(oakley, {
-          x: () => Math.max(0, kidsTrail.clientWidth - 130),
-          y: -10,
-          rotation: 8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: kidsTrail,
-            start: "top 85%",
-            end: "bottom 25%",
-            scrub: 0.7
-          }
-        });
-      }
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     2. 3-Ribbon Champagne & Slate Page Transitions
-     ------------------------------------------------------------------------ */
-  function initCurtainNavigation() {
-    const curtain = document.getElementById("page-curtain");
-    if (!curtain || prefersReduced || !window.gsap) return;
-
-    const ribbons = curtain.querySelectorAll(".curtain-ribbon");
-    const mark = curtain.querySelector(".curtain-mark");
-
-    document.querySelectorAll("a[href]").forEach((link) => {
-      const href = link.getAttribute("href");
-      if (!href || href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) return;
-      if (link.target === "_blank" || href.startsWith("http")) return;
-
-      link.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        curtain.classList.add("is-active");
-        const tl = window.gsap.timeline({
-          onComplete: () => {
-            window.location.href = href;
-          }
-        });
-        tl.to(ribbons, {
-          y: "0%",
-          duration: 0.38,
-          stagger: 0.06,
-          ease: "power3.inOut"
-        }).to(mark, { opacity: 1, duration: 0.14 }, "-=0.12");
-      });
-    });
-  }
-
+  // Links navigate immediately; the decorative curtain no longer holds page navigation.
   /* ------------------------------------------------------------------------
      3. Mobile Navigation Drawer & Booking Modal Drawer
      ------------------------------------------------------------------------ */
@@ -451,17 +353,17 @@
      ------------------------------------------------------------------------ */
   const CLINICAL_CASES = {
     case1: {
-      before: "media/case1-before.jpg",
-      after: "media/case1-after.jpg",
+      before: "media/case1-before-1600.webp",
+      after: "media/case1-after-1600.webp",
       title: "Conservative Front-Tooth Restoration (Crowns & Veneers)",
       caption:
         "Dr. Mike Jin replaced an older protruding crown and balanced four malaligned upper front teeth using minimally prepared crowns on #8–#9 and ceramic veneers on #7 and #10.",
       hasBridgeToggle: false
     },
     case2: {
-      before: "media/case2-before.jpg",
-      after: "media/case2-after.jpg",
-      bridge: "media/case2-bridge.jpg",
+      before: "media/case2-before-1600.webp",
+      after: "media/case2-after-1600.webp",
+      bridge: "media/case2-bridge-1200.webp",
       title: "Youth Front-Tooth Replacement (3D-Printed Maryland Bridge)",
       caption:
         "To restore a front tooth lost in a skateboarding accident without grinding healthy adjacent teeth, Dr. Jin fabricated a custom 3D-printed Maryland bridge preserving space for a future implant.",

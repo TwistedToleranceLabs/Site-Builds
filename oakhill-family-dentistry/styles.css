@@ -36,8 +36,8 @@
   --radius-card: 3.2px;
   --radius-media: 8px;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Jost", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Cormorant Garamond", "Oak Display fallback", Georgia, serif;
+  --font-sans: "Jost", "Oak Jost fallback", -apple-system, BlinkMacSystemFont, sans-serif;
 
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
   --container: 1280px;
@@ -2472,3 +2472,17 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;}
 .tech-loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--slate);color:var(--champagne);font-size:.86rem;pointer-events:none;}
 @media(max-width:1024px){.patient-path-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.patient-path-grid a:nth-child(2){border-right:0;}.patient-path-grid a:nth-child(-n+2){border-bottom:1px solid var(--line);}.patient-path-grid a:nth-child(3){padding-left:0;}.client-next-step .container{align-items:flex-start;flex-direction:column;}}
 @media(max-width:680px){.patient-path-grid{grid-template-columns:1fr;}.patient-path-grid a:nth-child(-n+3){border-bottom:1px solid var(--line);}.patient-path-grid a:nth-child(2){border-right:0;}.concierge-lang-btn,.concierge-chip,.ba-case-btn,.sample-reset,.booking-form .form-chip span{min-height:44px;}.concierge-chip{padding-inline:12px;}.sample-reset{display:flex;align-items:center;}.client-next-step .hero-actions-row{width:100%;}.client-next-step .hero-actions-row .btn{width:100%;}.preview-note a{line-height:1.6;}}
+
+/* Performance follow-up: stable responsive actions and no persistent compositing. */
+.curtain-ribbon,.oakley-buddy{will-change:auto;}
+@media(max-width:680px){
+ .hero-kulik .hero-actions-row>.btn{flex:1 1 100%;min-height:46px;}
+ .header-actions>.btn[data-open-booking]{inline-size:102px;text-align:center;}
+ .preview-note-label{inline-size:104px;}
+}
+@media(max-width:360px){.preview-note-label{inline-size:auto;}.header-actions>.btn[data-open-booking]{inline-size:auto;}}
+
+/* Keep two-line eyebrow space for the narrow address headers, regardless of font loading. */
+@media(max-width:430px){
+ .hero-kulik .story-split .eyebrow,body[data-v1-page="book"] .hero-kulik .eyebrow{min-block-size:3.3em;}
+}
