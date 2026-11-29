@@ -49,3 +49,11 @@ This is a client-review concept, not a production clinical portal. Oak Hill must
 ## Final pre-deployment checks
 
 55 layouts, 68 functional journeys, 20 automated WCAG-tagged axe states, and 53 bilingual intent tests: all passed. Local cold-mobile performance: all five pages meet LCP <= 2.5 s and CLS <= 0.10. Details: tests/release-evidence.json. Validation on the public preview follows the V3-only deployment.
+
+## Public preview release freeze
+
+- Deployed source: d31bbf6008d883baf92712a65a32fc627226f9e6 (V3 only).
+- 76 public objects verified by SHA-256; original preview lifecycle retained.
+- Final live gate: 55/55 layouts; 68/68 functional checks; 20/20 accessibility states; 5/5 page-performance gates.
+- Cold-mobile homepage median: 1.50 s load, 0.912 s LCP, 0.00234 CLS, 203,254 encoded resource bytes (original 11.242 s, 0.179 CLS, 2,011,157 resource bytes).
+- Full measured page results in tests/release-evidence.json. No real appointment requests transmitted.
