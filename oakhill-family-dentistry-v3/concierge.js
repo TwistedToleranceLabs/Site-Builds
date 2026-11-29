@@ -162,7 +162,18 @@
     input.setAttribute("autocapitalize", "off");
     input.setAttribute("spellcheck", "false");
     input.maxLength = 240;
-    fab.classList.remove("is-hidden");
+    const footerEl = document.querySelector(".footer");
+    function updateFabForFooter() {
+      const overlap = !isOpen && footerEl && footerEl.getBoundingClientRect().top < window.innerHeight - 8;
+      fab.classList.toggle("is-hidden", Boolean(overlap));
+    }
+    if (footerEl) {
+      window.addEventListener("scroll", updateFabForFooter, { passive: true });
+      window.addEventListener("resize", updateFabForFooter, { passive: true });
+      updateFabForFooter();
+    } else {
+      fab.classList.remove("is-hidden");
+    }
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "false");
     panel.setAttribute("aria-hidden", "true");
@@ -281,6 +292,8 @@
         panel.inert = true;
       }
       fab.setAttribute("aria-expanded", String(open));
+      if (!open) updateFabForFooter();
+      else fab.classList.remove("is-hidden");
       externalOpeners.forEach((button) => button.setAttribute("aria-expanded", String(open)));
       if (open) {
         if (!log.children.length) appendReply("greeting", lang, false);

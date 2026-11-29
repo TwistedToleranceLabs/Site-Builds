@@ -1,6 +1,6 @@
 /* ==========================================================================
    Oak Hill Family Dentistry — Concept v3 (Nova Flow × Ivy Kids Warmth)
-   Editorial Display: Fraunces | Clean Geometric UI: Plus Jakarta Sans
+   Editorial Display: Newsreader | Clean Geometric UI: Plus Jakarta Sans
    Zero WebGL | Zero Monospace | Oak Hill Teal + Warm Storybook Craft
    ========================================================================== */
 
@@ -34,7 +34,7 @@
   --blush: #fbe2da;
   --coral: #b85645;
 
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   --radius-sheet: 28px;
@@ -98,7 +98,7 @@ h4 {
   letter-spacing: -0.025em;
   line-height: 1.14;
   color: var(--ink);
-  font-variation-settings: "opsz" 48, "SOFT" 65;
+  font-optical-sizing: auto;
 }
 
 .serif-italic {
@@ -2316,3 +2316,69 @@ button:disabled { cursor: not-allowed; }
   .booking-page-hero h1 { font-size:clamp(1.62rem,7.5vw,2rem); white-space:nowrap; }
   .booking-page-hero p { min-height:5.1em; line-height:1.7; max-width:none; }
 }
+
+/* Final creative-direction polish: above-the-fold framing, grid symmetry & mobile ergonomics. */
+html { scroll-padding-top: 108px; }
+.crest-brand { padding: 6px 0; }
+.crest-badge { width: 46px; height: 46px; }
+.crest-badge img { width: 32px; height: 32px; }
+.header-utility { padding: 2px 0; }
+.header-main-row { padding: 2px 0; }
+.nav-links { gap: clamp(10px, 1.15vw, 17px); }
+.nav-links a { font-size: 0.9rem; }
+.booking-preview-notice { padding: 5px 14px; }
+.booking-preview-notice strong::after { content: "·"; margin-left: 8px; font-weight: 400; }
+
+.hero-band { padding: clamp(18px, 2.2vw, 30px) 0 clamp(34px, 4vw, 52px); }
+.hero-copy h1 { margin-top: 8px; font-size: clamp(2.3rem, 4.3vw, 3.9rem); }
+.hero-lead { margin: 10px auto 16px; font-size: clamp(1.05rem, 1.5vw, 1.24rem); }
+.hero-trust-strip { margin-top: 12px; }
+.hero-carousel-wrap { margin-top: clamp(16px, 2.1vw, 24px); }
+.hero-carousel-frame { aspect-ratio: 16 / 7.8; }
+.hero-slide img { object-position: center 22%; }
+
+.stages-grid { align-items: start; }
+.tier-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tour-card img { height: auto; }
+.tour-portrait-hygienist { object-position: 35% 16%; }
+.tour-portrait-pediatric { object-position: 26% 18%; }
+.tour-portrait-concierge { object-position: 54% 26%; }
+.footer { padding-bottom: 40px; }
+
+@media (max-width: 1080px) {
+  .tier-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .booking-preview-notice strong::after { content: none; }
+  .hero-band { padding-block: 24px 30px; }
+  .hero-carousel-wrap {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-rows: auto auto;
+    gap: 10px 8px;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .hero-carousel-frame {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-carousel-wrap > .sky-circle-btn {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    grid-row: 2;
+    width: 44px;
+    height: 44px;
+  }
+  .hero-carousel-wrap > .sky-circle-btn:hover { transform: scale(1.04); }
+  .hero-carousel-wrap > [data-hero-prev] { grid-column: 1; justify-self: start; }
+  .hero-carousel-wrap > [data-hero-next] { grid-column: 3; justify-self: end; }
+  .tier-row { grid-template-columns: 1fr; }
+  .section-paper, .section-oatmeal, .section-teal, .section-teal-dark, .sheet-overlap { padding-block: 44px; }
+  .section-head-center { margin-bottom: 24px; }
+}
+

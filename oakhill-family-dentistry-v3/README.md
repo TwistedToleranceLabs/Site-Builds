@@ -1,6 +1,6 @@
 # Oak Hill Family Dentistry — V3 concept patient experience
 
-A distinct warm, editorial family-dentistry design for Oak Hill, Newnan, Georgia. The Fraunces / Plus Jakarta Sans typography, cream and deep-teal palette, Oak Leaf Tooth and Sparkle Brush mascots, custom SVG illustrations, photo-led storytelling, warm lighter accents and tactile rounded cards are retained. No WebGL or external animation framework.
+A distinct warm, editorial family-dentistry design for Oak Hill, Newnan, Georgia. The Newsreader (Production Type, SIL OFL) / Plus Jakarta Sans typography, cream and deep-teal palette, Oak Leaf Tooth and Sparkle Brush mascots, custom SVG illustrations, photo-led storytelling, warm lighter accents and tactile rounded cards are retained. No WebGL or external animation framework.
 
 ## Preview and scope
 
