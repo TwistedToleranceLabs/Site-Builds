@@ -21,7 +21,7 @@ const matrix=()=> {
   check('07 Safety-conscious buyer: electrical visual scope',()=>zone('electrical')&&text('#zone-title')==='Electrical Systems'&&text('#zone-value').includes('electrician'));
   check('08 Attic-minded buyer: inspect atlas ventilation',()=>zone('attic')&&text('#zone-title')==='Attic & Ventilation');
   check('09 Accessibility-minded buyer: tab keyboard navigation',()=>{aud('buyer');q('[data-aud="buyer"]').focus();q('[data-aud="buyer"]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));return q('[data-aud="owner"]').getAttribute('aria-selected')==='true'&&document.activeElement===q('[data-aud="owner"]')});
-  check('10 Buyer preparing for inspection: guide opens',()=>{click('[data-action="guide"]');let ok=q('#dialog').open&&!!q('#downloadGuide')&&q('#dialogBody ol').children.length===5;close();return ok});
+  check('10 Buyer preparing for inspection: guide opens',()=>{click('[data-action="guide"]');let ok=q('#dialog').open&&!!q('#downloadGuide')&&q('#dialogBody ol').children.length===5;close();return ok&&q('#downloadHomebuyerTips')?.getAttribute('href')==='homebuyer-tips.pdf'&&q('#downloadHomebuyerTips')?.download==='HERO-Tips-for-Homebuyers.pdf'});
   check('11 Seller: pre-listing journey',()=>aud('owner')&&text('#aud-title').includes('Care for What Matters'));
   check('12 Seller: preselected inspection quote',()=>{aud('owner');click('#aud-cta');let ok=q('#inspection-type').value==='Seller Inspection'&&text('#bookingSummary').includes('Quote based on property size');close();return ok});
   check('13 Existing homeowner: roof scope',()=>zone('roof')&&text('#zone-title')==='Roof & Drainage');
@@ -78,10 +78,13 @@ const matrix=()=> {
   await js("document.querySelector('[data-action=guide]').click();document.querySelector('#downloadGuide').click();true");
   const guide=path.join(output,'HERO-inspection-day-checklist.txt');for(let i=0;i<30&&!fs.existsSync(guide);i++)await sleep(100);
   const guideDownloaded=fs.existsSync(guide)&&fs.readFileSync(guide,'utf8').includes('Confirm transaction deadline');
-  const report={kind:'Modeled buyer-journey verification; not human conversion research',target:hosted?'hosted':'local',results,guideDownloaded,errors};
+  await js("document.querySelector('#dialog').close();document.querySelector('#downloadHomebuyerTips').click();true");
+  const pdf=path.join(output,'HERO-Tips-for-Homebuyers.pdf');for(let i=0;i<80&&!fs.existsSync(pdf);i++)await sleep(100);
+  const pdfDownloaded=fs.existsSync(pdf)&&require('node:crypto').createHash('sha256').update(fs.readFileSync(pdf)).digest('hex')==='e01dbe7168cbb8a2c5638d18b013d9b525392653ac395268336e436b70729969';
+  const report={kind:'Modeled buyer-journey verification; not human conversion research',target:hosted?'hosted':'local',results,guideDownloaded,pdfDownloaded,errors};
   fs.writeFileSync(path.join(output,'review-matrix-report.json'),JSON.stringify(report,null,2));
-  const passed=results.every(r=>r.passed===40&&r.overflow<=1&&r.images&&r.release==='flagship-v1.1'&&r.noindex.includes('noindex')&&!r.duplicateIds.length&&!r.brokenAnchors.length&&!r.unlabelledButtons)&&guideDownloaded&&!errors.length;
-  console.log(JSON.stringify({passed,checks:results.reduce((n,r)=>n+r.passed,0),expected:280,guideDownloaded,errors,output,failures:results.flatMap(r=>r.failed.map(x=>({width:r.width,...x})))}));
+  const passed=results.every(r=>r.passed===40&&r.overflow<=1&&r.images&&r.release==='flagship-v1.1'&&r.noindex.includes('noindex')&&!r.duplicateIds.length&&!r.brokenAnchors.length&&!r.unlabelledButtons)&&guideDownloaded&&pdfDownloaded&&!errors.length;
+  console.log(JSON.stringify({passed,checks:results.reduce((n,r)=>n+r.passed,0),expected:280,guideDownloaded,pdfDownloaded,errors,output,failures:results.flatMap(r=>r.failed.map(x=>({width:r.width,...x})))}));
   ws.close();if(!passed)process.exitCode=1;
  }finally{browser.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1});
