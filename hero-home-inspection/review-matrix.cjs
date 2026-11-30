@@ -28,7 +28,7 @@ const matrix=()=> {
   check('14 Foundation concern: accessible scope and specialist follow-up',()=>zone('foundation')&&text('#zone-title')==='Foundation & Structure'&&text('#zone-value').includes('specialist'));
   check('15 Water concern: visible plumbing and follow-up',()=>zone('plumbing')&&text('#zone-title')==='Plumbing & Water');
   check('16 HVAC owner: zone controls synchronize',()=>zone('hvac')&&text('#zone-title')==='Heating & Cooling');
-  check('17 Specialty testing shopper: archived prices',()=>filter('specialty')===2&&text('#servicesGrid').includes('$200')&&text('#servicesGrid').includes('$350'));
+  check('17 Specialty testing shopper: archived prices',()=>filter('specialty')===2&&text('#servicesGrid').includes('$200')&&text('#servicesGrid').includes('$350')&&text('.pricing-note')==='Fees shown reflect the standard HERO Service Menu: Radon $200 and Mold $350. Size-based services require a quote; Third-party fees are separate.');
   check('18 Mold-testing homeowner: selected service and archived amount',()=>{filter('specialty');let ok=selectService('Mold Inspection')&&text('#bookingSummary').includes('$350')&&text('#bookingSummary').includes('archived');close();return ok});
   check('19 Radon homeowner: quote preview',()=>{filter('specialty');let ok=selectService('Radon Gas Testing')&&text('#bookingSummary').includes('$200')&&book();close();return ok});
   check('20 Pool/septic owner: independent provider distinction',()=>{filter('partner');return qa('.service-card').length===4&&text('#servicesGrid').includes('Third party')});
@@ -39,7 +39,7 @@ const matrix=()=> {
   check('25 Agent reading report: plumbing sample and next step',()=>finding('water')&&text('#findingTitle')==='Visible Plumbing Connection'&&text('#findingNext').includes('plumbing'));
   check('26 Report user: keyboard tab navigation',()=>{finding('roof');q('[data-finding="roof"]').focus();q('[data-finding="roof"]').dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));return q('[data-finding="water"]').getAttribute('aria-selected')==='true'});
   check('27 Returning client: report access does not collect sensitive information',()=>{click('.report-actions [data-action="report"]');const ok=q('#dialog').open&&text('#dialogBody').includes('Spectora')&&qa('#dialog input').length===0;close();return ok});
-  check('28 Due-diligence buyer: example distinguished from actual report',()=>text('.report-demo').includes('fictional findings')&&text('.finding-footer').includes('Educational concept'));
+  check('28 Due-diligence buyer: example distinguished from actual report',()=>text('.report-demo').includes('fictional findings')&&text('.finding-footer')==='Educational concept only');
   check('29 Agent: inspection pass/fail FAQ',()=>faq('Pass Or Fail'));
   check('30 Agent: report delivery FAQ',()=>faq('Receive My Report'));
   check('31 Commercial investor: dedicated journey',()=>aud('commercial')&&text('#aud-title').includes('Understand the Asset'));
@@ -50,7 +50,7 @@ const matrix=()=> {
   check('36 Quote-oriented buyer: discover all eleven services and results announcement',()=>filter('all')===11&&text('#serviceResults').includes('11 services'));
   check('37 Local prospect: actionable phone/email and confirmed footer hours',()=>q('.footer a[href="tel:+16789537460"]')&&q('.footer a[href="mailto:herohomeinspection@gmail.com"]')&&text('.footer').includes('Hours: Mon–Sat, 8 AM–7 PM'));
   check('38 Reputation shopper: Facebook connection',()=>q('.footer a[href="https://www.facebook.com/heroinspector/"]')?.rel.includes('noopener')&&text('.social-link').includes('Connect on Facebook'));
-  check('39 Brand-sensitive visitor: corrected slogan and report heading',()=>text('.hero-meta').includes('Above, Below & Beyond. -- Reimagined.')&&text('.report h2').includes('A Clearly Labeled Map.')&&text('.footer').includes('Above, Below, & Beyond.'));
+  check('39 Brand-sensitive visitor: corrected slogan and report heading',()=>text('.hero-meta').includes('Above, Below & Beyond. -- Reimagined.')&&text('.report h2').includes('A Clearly Labeled Map.')&&text('.footer').includes('Above, Below, & Beyond.')&&text('.nav-side [data-action=report]')==='Client Reports'&&text('.nav-side [data-action=schedule]')==='Schedule Inspection'&&text('.hero-actions [data-action=schedule]')==='Schedule An Inspection'&&text('.hero-actions a')==='Explore Service & Fees');
   check('40 Mobile / keyboard visitor: menu or desktop navigation and Escape',()=>{if(innerWidth<=940){click('.menu');let open=q('.menu').getAttribute('aria-expanded')==='true'&&visible('.nav-links');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return open&&q('.menu').getAttribute('aria-expanded')==='false'}return visible('.nav-links')&&qa('.nav-links a').length===5});
   // Reset for screenshot and return measured evidence.
   close();filter('all');aud('buyer');zone('roof');finding('roof');qa('.faq-list details').forEach(x=>x.open=false);window.scrollTo(0,0);
