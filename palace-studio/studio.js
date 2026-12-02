@@ -72,7 +72,7 @@ function render(){
   const x=Math.sin(angle)*(small?235:Math.min(window.innerWidth*.29,430));
   const y=-10+(1-depth)*-17;
   card.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${depth*80}px) rotateY(${-Math.sin(angle)*27}deg) scale(${scale})`;
-  card.style.zIndex=String(Math.round((depth+1)*100));card.style.opacity=String(.27+.73*(depth+1)/2);
+  card.style.zIndex=String(Math.round((depth+1)*100));card.style.opacity='1';card.style.filter=`brightness(${.48+.52*(depth+1)/2})`;
  });
  if(!ctx)return;
  ctx.clearRect(0,0,canvasW,canvasH);
