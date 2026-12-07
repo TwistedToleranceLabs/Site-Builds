@@ -10,3 +10,4 @@ Testing grounds for Palace & Facet client sites.
 | Oak Hill Family Dentistry (Concept v3 — Nova × Ivy Kids) | [`oakhill-family-dentistry-v3/`](./oakhill-family-dentistry-v3/) |
 | Big Dawg Tree Service | [`big-dawg-tree-service/`](./big-dawg-tree-service/) |
 | Allison Sharpe Photography | [`allison-sharpe-photography/`](./allison-sharpe-photography/) |
+| DH Technology & Security | [`dh-technology-security/`](./dh-technology-security/) |

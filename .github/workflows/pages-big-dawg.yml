@@ -3,7 +3,7 @@ name: Deploy previews to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["big-dawg-tree-service/**", "allison-sharpe-photography/**", ".github/workflows/pages-big-dawg.yml"]
+    paths: ["big-dawg-tree-service/**", "allison-sharpe-photography/**", "dh-technology-security/**", ".github/workflows/pages-big-dawg.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,9 +25,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble site (Big Dawg stays at the root)
         run: |
-          mkdir -p _site/allison-sharpe
+          mkdir -p _site/allison-sharpe _site/dh-technology
           cp -r big-dawg-tree-service/. _site/
           cp -r allison-sharpe-photography/. _site/allison-sharpe/
+          cp -r dh-technology-security/. _site/dh-technology/
       - uses: actions/configure-pages@v5
         with:
           enablement: true
