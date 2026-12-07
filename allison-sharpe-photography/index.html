@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allison Sharpe Photography</title>
+<meta name="description" content="Natural, personality-driven senior portraits in Newnan, Senoia, Peachtree City and Fayetteville, Georgia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="doodles.css">
+<style>
+/* Plan: porch-ivory ground, magnolia-leaf ink, peony rose + sage + a thread of gold.
+   Her own logo (script + hand-drawn camera) leads; every photo sits in an arched "porch window"; hand-drawn doodles from the camera sketch add play. */
+:root{
+  --ivory:#FBF8F3; --linen:#F2ECE2; --blush:#EBD3CC; --rose:#B4655F; --sage:#A8B5A0; --sage-d:#5C6E56;
+  --leaf:#26332B; --ink:#26302A; --mute:#5C675F; --gold:#B8975A; --line:rgba(38,48,42,.14); --logo:#3E3C37;
+  --display:'Fraunces',Georgia,'Times New Roman',serif; --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:300;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.pic{position:relative;overflow:hidden;background:var(--linen)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.arch{border-radius:999px 999px 14px 14px}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-d);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="sprite.js"></script>
+
+<!-- Header -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;gap:20px}
+.logo{display:block;color:var(--logo);text-decoration:none;width:190px;flex:none}
+.logo svg{width:100%;height:auto;aspect-ratio:500/150}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{text-decoration:none;font-size:.875rem;letter-spacing:.04em;color:var(--ink);position:relative;padding:4px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--rose);transition:right .3s}
+.nav a:not(.btn):hover::after{right:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--leaf);color:#FBF8F3!important;text-decoration:none;font-weight:500;font-size:.875rem;letter-spacing:.06em;padding:13px 26px;border-radius:99px;border:1px solid var(--leaf);transition:background .25s,transform .25s;cursor:pointer;font-family:var(--body)}
+.btn:hover{background:#364a3d;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--leaf)!important}
+.btn.ghost:hover{background:rgba(38,51,43,.07)}
+.btn.sm{padding:9px 20px}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:inherit;font-size:.8125rem;letter-spacing:.08em;cursor:pointer;color:var(--ink)}
+@media (max-width:900px){
+  .logo{width:160px}
+  .top .wrap{height:72px}
+  .menu{display:block}
+  .nav{position:absolute;top:72px;left:0;right:0;background:var(--ivory);flex-direction:column;align-items:flex-start;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;width:100%;font-size:1rem}
+  .nav .btn{margin-top:8px;width:auto}
+}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Allison Sharpe Photography, home"><svg viewBox="0 0 500 150" role="img" aria-label="Allison Sharpe Photography"><use href="#b-logo"/></svg></a>
+    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#work">Portfolio</a>
+      <a href="#experience">The Experience</a>
+      <a href="#prepare">What to Wear</a>
+      <a href="#about">About</a>
+      <a href="#faq">Questions</a>
+      <a class="btn sm" href="#inquire" data-burst>Check my dates</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<style>
+.hero{padding:clamp(36px,5vw,72px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-d);font-weight:500}
+.pill i{width:30px;height:1px;background:var(--gold);display:block}
+.hero h1{font-size:clamp(2.7rem,6.2vw,5.4rem);margin:22px 0 28px}
+.hero h1 em{font-style:italic;color:var(--rose);font-weight:300}
+.hero .lead{font-size:1.1875rem;max-width:30em;color:var(--mute)}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.sign{display:flex;align-items:center;gap:18px;margin-top:38px;color:var(--logo)}
+.sign .brand{width:128px;height:auto;aspect-ratio:172/62}
+.sign small{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);line-height:1.5}
+.hero-art{position:relative;aspect-ratio:4/5;width:100%;max-width:520px;justify-self:end}
+.a-main{position:absolute;inset:0 0 0 14%;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.a-small{position:absolute;width:40%;aspect-ratio:3/4;left:0;bottom:-5%;border:9px solid var(--ivory);animation:rise 1.4s .25s cubic-bezier(.2,.7,.2,1) both}
+.a-small img{object-position:50% 20%}
+.badge{position:absolute;right:-3%;top:5%;width:132px;height:132px;animation:rise 1.4s .5s both}
+.badge svg.ring{width:100%;height:100%;animation:spin 40s linear infinite}
+.badge text{font-family:var(--body);font-size:9.6px;letter-spacing:.1em;text-transform:uppercase;fill:var(--leaf)}
+.badge .core{position:absolute;inset:19px;display:grid;place-items:center;background:rgba(251,248,243,.94);border-radius:50%;color:var(--rose);font-size:2.4rem}
+.hero .fl{position:absolute;color:var(--gold)}
+.hero .f1{left:-4%;top:6%;font-size:3rem}
+.hero .f2{left:44%;top:-6%;font-size:1.7rem;color:var(--rose)}
+.hero .f3{right:-2%;bottom:14%;font-size:2.8rem;color:var(--rose)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{justify-self:center;max-width:420px;margin-top:20px}
+  .badge{right:0;width:104px;height:104px}
+  .badge .core{inset:15px;font-size:1.8rem}
+}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill"><i></i>Now booking the Classes of 2027 &amp; 2028</div>
+      <h1>Senior photos <em class="uline">that actually feel<svg class="doodle draw" style="--delay:.6s;--dur:1.6s" aria-hidden="true"><use href="#d-uline"/></svg></em> like your senior.</h1>
+      <p class="lead">Natural, personality-driven sessions for the moms who want pictures that feel real, not posed. Relaxed, a little bit of fun, and nothing awkward or forced.</p>
+      <div class="cta">
+        <a class="btn" href="#inquire" data-burst>Check my dates <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="#work">See the portfolio</a>
+      </div>
+      <div class="sign"><svg class="brand" viewBox="0 0 172 62" role="img" aria-label="Allison"><use href="#b-allison"/></svg><small>Senior photographer<br>&amp; mama, Senoia GA</small></div>
+    </div>
+    <div class="hero-art">
+      <div class="pic arch a-main"><img src="images/p1.jpg" width="900" height="1353" alt="Smiling senior girl in a floral puff-sleeve dress leaning on a ledge, senior session in Fayetteville, GA" fetchpriority="high"></div>
+      <div class="pic arch a-small"><img src="images/p8.jpg" width="900" height="1353" alt="Senior girl in a green dress looking over her shoulder in a field with a silo, Sharpsburg, GA" loading="lazy"></div>
+      <div class="badge" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 132 132"><defs><path id="ring" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#ring" textLength="298" lengthAdjust="spacing">Now booking · Class of 2027 &amp; 2028 · </textPath></text></svg>
+        <div class="core"><svg class="doodle draw wob" style="--delay:1s" aria-hidden="true"><use href="#d-xo"/></svg></div>
+      </div>
+      <svg class="doodle fl f1 twinkle fill wob" aria-hidden="true"><use href="#d-sparkles"/></svg>
+      <svg class="doodle fl f2 float fill" style="--t:6s" aria-hidden="true"><use href="#d-heart"/></svg>
+      <svg class="doodle fl f3 float fill wob" style="--t:8s;--r:8deg" aria-hidden="true"><use href="#d-peach"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<style>
+.tick{border-block:1px solid var(--line);padding:18px 0;background:var(--linen);font-family:var(--display);font-style:italic;font-weight:300;font-size:1.3rem;color:var(--leaf)}
+.tick .doodle{font-size:1.7rem;color:var(--gold);--sw:4}
+.tick .doodle.r{color:var(--rose)}
+</style>
+<div class="tick marquee" role="group" aria-label="Serving Newnan, Senoia, Peachtree City and Fayetteville, Georgia">
+  <div class="track">
+    <span>Newnan</span><svg class="doodle wob" aria-hidden="true"><use href="#d-sparkle"/></svg>
+    <span>Senoia</span><svg class="doodle r wob" aria-hidden="true"><use href="#d-heart"/></svg>
+    <span>Peachtree City</span><svg class="doodle wob" aria-hidden="true"><use href="#d-peach"/></svg>
+    <span>Fayetteville</span><svg class="doodle r wob" aria-hidden="true"><use href="#d-camera-line"/></svg>
+    <span>Now booking 2027 &amp; 2028</span><svg class="doodle wob" aria-hidden="true"><use href="#d-magnolia"/></svg>
+  </div>
+  <div class="track" aria-hidden="true">
+    <span>Newnan</span><svg class="doodle wob"><use href="#d-sparkle"/></svg>
+    <span>Senoia</span><svg class="doodle r wob"><use href="#d-heart"/></svg>
+    <span>Peachtree City</span><svg class="doodle wob"><use href="#d-peach"/></svg>
+    <span>Fayetteville</span><svg class="doodle r wob"><use href="#d-camera-line"/></svg>
+    <span>Now booking 2027 &amp; 2028</span><svg class="doodle wob"><use href="#d-magnolia"/></svg>
+  </div>
+  <div class="track" aria-hidden="true">
+    <span>Newnan</span><svg class="doodle wob"><use href="#d-sparkle"/></svg>
+    <span>Senoia</span><svg class="doodle r wob"><use href="#d-heart"/></svg>
+    <span>Peachtree City</span><svg class="doodle wob"><use href="#d-peach"/></svg>
+    <span>Fayetteville</span><svg class="doodle r wob"><use href="#d-camera-line"/></svg>
+    <span>Now booking 2027 &amp; 2028</span><svg class="doodle wob"><use href="#d-magnolia"/></svg>
+  </div>
+</div>
+
+<!-- Note to moms -->
+<style>
+.mom{padding:clamp(72px,10vw,140px) 0}
+.mom .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,96px);align-items:center}
+.mom .frame{aspect-ratio:4/5;max-width:420px;width:100%}
+.mom .frame img{object-position:50% 20%}
+.mom h2{font-size:clamp(2rem,4.2vw,3.5rem);margin:16px 0 26px}
+.mom h2 em{font-style:italic;color:var(--rose)}
+.mom p+p{margin-top:16px}
+.mom p{color:var(--mute);max-width:34em}
+.mom .sig{margin-top:26px;color:var(--logo);display:flex;align-items:center;gap:16px}
+.mom .sig .brand{width:150px;height:auto;aspect-ratio:172/62}
+.mom .sig .doodle{font-size:1.9rem;color:var(--rose)}
+@media (max-width:860px){.mom .wrap{grid-template-columns:1fr}.mom .frame{margin:0 auto}}
+</style>
+<section class="mom" id="why">
+  <div class="wrap">
+    <div class="pic arch frame"><img src="images/p6.jpg" width="760" height="1143" alt="Blonde senior girl in a white ruffle dress and cowboy boots in a golden field, Tyrone, GA" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">A note for the moms</div>
+      <h2>This season goes <em>so fast.</em></h2>
+      <p>I'm a mom too, and I have a senior of my own this year, which has changed how I see all of it. You are not just booking pictures. You are holding on to one more look at who your kid is right now.</p>
+      <p>So we skip the stiff poses and the forced smiles. I get to know your senior first, we pick places and outfits that feel like them, and I keep the session easy and fun. The photos you end up with are the ones you will still be hanging up long after graduation.</p>
+      <div class="sig"><svg class="brand" viewBox="0 0 172 62" role="img" aria-label="Allison"><use href="#b-allison"/></svg><svg class="doodle draw wob" aria-hidden="true"><use href="#d-heart"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<style>
+.work{background:var(--linen);padding:clamp(72px,9vw,124px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.9rem);margin-top:14px}
+.sec-head h2 em{font-style:italic;color:var(--rose)}
+.sec-head p{max-width:24em;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.g{margin:0}
+.g .pic{width:100%;border-radius:999px 999px 14px 14px}
+.g .pic.sq{border-radius:14px}
+.g .pic img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.g:hover .pic img{transform:scale(1.05)}
+.g figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:.8125rem;letter-spacing:.06em;color:var(--mute)}
+.g figcaption b{font-family:var(--display);font-style:italic;font-weight:300;font-size:1.25rem;letter-spacing:0;color:var(--leaf)}
+.g1{grid-column:1/5}.g2{grid-column:5/9;margin-top:56px}.g3{grid-column:9/13}
+.g4{grid-column:1/8;align-self:center}.g5{grid-column:8/13;margin-top:40px}
+.g1 .pic,.g2 .pic,.g3 .pic{aspect-ratio:3/4.1}
+.g4 .pic{aspect-ratio:3/2}.g5 .pic{aspect-ratio:4/5}
+.g4 img{object-position:50% 60%}
+.strip-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:clamp(56px,7vw,92px) 0 22px}
+.strip-h h3{font-size:clamp(1.5rem,2.6vw,2.1rem);font-style:italic}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ivory);cursor:pointer;font-size:1.1rem;color:var(--leaf);transition:background .2s}
+.arrows button:hover{background:#fff}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.strip .pic{flex:none;width:clamp(190px,22vw,250px);aspect-ratio:3/4.3;scroll-snap-align:start;min-width:0}
+.more{display:flex;justify-content:center;margin-top:clamp(36px,5vw,56px)}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr;gap:30px}
+  .g1,.g2,.g3,.g4,.g5{grid-column:auto;margin-top:0}
+  .g1,.g2,.g3,.g5{width:min(86%,380px);margin-inline:auto}
+}
+</style>
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Portfolio</div><h2>Real seniors, <em>real smiles.</em></h2></div>
+      <p>A few favorites from recent sessions around Newnan, Senoia, and Peachtree City.</p>
+    </div>
+    <div class="grid">
+      <figure class="g g1"><div class="pic"><img src="images/p2.jpg" width="760" height="1143" alt="Senior girl crouching in front of colorful carnival games at the fair, Newnan, GA" loading="lazy"></div><figcaption><b>The fair</b><span>Newnan, GA</span></figcaption></figure>
+      <figure class="g g2"><div class="pic"><img src="images/p4.jpg" width="760" height="1143" alt="Senior guy in a lavender quarter-zip walking a brick path, Senoia, GA" loading="lazy"></div><figcaption><b>Brick &amp; ivy</b><span>Senoia, GA</span></figcaption></figure>
+      <figure class="g g3"><div class="pic"><img src="images/p5.jpg" width="760" height="1143" alt="Senior girl sitting on a red brick wall, Newnan, GA" loading="lazy"></div><figcaption><b>Easy afternoon</b><span>Newnan, GA</span></figcaption></figure>
+      <figure class="g g4"><div class="pic sq"><img src="images/p12.jpg" width="760" height="506" alt="Senior girl in a blue dress walking on the lawn in front of a stone church, Newnan, GA" loading="lazy"></div><figcaption><b>Sunday best</b><span>Newnan, GA</span></figcaption></figure>
+      <figure class="g g5"><div class="pic"><img src="images/p10.jpg" width="760" height="1143" alt="Senior boy in a letterman jacket holding a football by white columns, Newnan, GA" loading="lazy"></div><figcaption><b>Game day</b><span>Newnan, GA</span></figcaption></figure>
+    </div>
+
+    <div class="strip-h">
+      <h3>More from this season</h3>
+      <div class="arrows"><button type="button" id="sPrev" aria-label="Scroll left">&larr;</button><button type="button" id="sNext" aria-label="Scroll right">&rarr;</button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="More senior portraits">
+      <div class="pic arch"><img src="images/p3.jpg" width="760" height="1143" alt="Senior girl in a denim dress and white boots walking through a field, Sharpsburg, GA" loading="lazy"></div>
+      <div class="pic arch"><img src="images/p7.jpg" width="760" height="1143" alt="Senior guy in a letterman jacket crouching on a green paver walkway, Senoia, GA" loading="lazy"></div>
+      <div class="pic arch"><img src="images/p9.jpg" width="760" height="1143" alt="Three senior girls laughing with drinks at the fair, Newnan, GA" loading="lazy"></div>
+      <div class="pic arch"><img src="images/p11.jpg" width="760" height="1143" alt="Senior girl in a denim top and white skirt with her hand in her hair, Sharpsburg, GA" loading="lazy"></div>
+      <div class="pic arch"><img src="images/p13.jpg" width="760" height="1143" alt="Blonde senior girl in a blue eyelet top in front of a greenery wall, Fayetteville, GA" loading="lazy"></div>
+      <div class="pic arch"><img src="images/p14.jpg" width="760" height="1143" alt="Senior guy smiling and sitting on stairs by an ivy wall, Senoia, GA" loading="lazy"></div>
+      <div class="pic arch"><img src="images/p15.jpg" width="760" height="1143" alt="Senior girl posing in front of carnival games at the fair, Newnan, GA" loading="lazy"></div>
+    </div>
+    <div class="more"><a class="btn ghost" href="https://www.instagram.com/allisonsharpephotography" target="_blank" rel="noopener">More on Instagram @allisonsharpephotography</a></div>
+  </div>
+</section>
+
+<!-- Snap -->
+<style>
+.snapsec{padding:clamp(72px,9vw,120px) 0;overflow:hidden}
+.snapsec .head{text-align:center;max-width:34em;margin:0 auto clamp(30px,4vw,52px)}
+.snapsec h2{font-size:clamp(2rem,4.4vw,3.6rem);margin:14px 0 14px}
+.snapsec h2 em{font-style:italic;color:var(--rose)}
+.snapsec .head p{color:var(--mute)}
+</style>
+<section class="snapsec" id="snap">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Take a peek</div><h2>Say <em>cheese.</em></h2><p>Tap the camera and watch a few favorites develop, one at a time.</p></div>
+    <div class="snap" id="snapRoot"></div>
+  </div>
+</section>
+
+<!-- Experience -->
+<style>
+.exp{padding:clamp(72px,9vw,124px) 0;background:var(--linen)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:34px 28px 10px 0;position:relative}
+.step+.step{padding-left:28px;border-left:1px solid var(--line)}
+.step .n{display:flex;align-items:center;justify-content:space-between;font-family:var(--display);font-style:italic;font-weight:300;font-size:3.2rem;line-height:1;color:var(--gold)}
+.step .n .doodle{font-size:3.6rem;color:var(--leaf)}
+.step h3{font-size:1.65rem;margin:18px 0 10px}
+.step p{color:var(--mute);font-size:1rem}
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){border-left:0;padding-left:0}
+  .step:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}
+  .step:nth-child(2){padding-left:28px}
+}
+@media (max-width:540px){
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step,.step:nth-child(2),.step:nth-child(3){padding-left:0;border-left:0}
+  .step+.step{border-top:1px solid var(--line);margin-top:20px}
+}
+</style>
+<section class="exp" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">The experience</div><h2>Easy for you, <em>comfortable for them.</em></h2></div>
+      <p>From the first hello to the day you see your gallery, here is how it goes.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01<svg class="doodle draw wob" aria-hidden="true"><use href="#d-smile"/></svg></div><h3>Say hello</h3><p>Send me a note about your senior and the season you have in mind. I'll check my dates and write back.</p></div>
+      <div class="step"><div class="n">02<svg class="doodle draw wob" style="--delay:.15s" aria-hidden="true"><use href="#d-pin"/></svg></div><h3>Plan together</h3><p>We talk through locations, outfits, and the little things that make your senior who they are.</p></div>
+      <div class="step"><div class="n">03<svg class="doodle draw wob" style="--delay:.3s" aria-hidden="true"><use href="#d-camera-line"/></svg></div><h3>The session</h3><p>A relaxed, laughing, walk-around kind of shoot. No stiff poses. Just good light and good company.</p></div>
+      <div class="step"><div class="n">04<svg class="doodle draw wob" style="--delay:.45s" aria-hidden="true"><use href="#d-polaroid"/></svg></div><h3>The reveal</h3><p>You get your finished gallery to share, print, and hang. The ones you'll still love years from now.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Prepare -->
+<style>
+.prep{background:linear-gradient(180deg,#F1DED8,#EBD3CC);padding:clamp(72px,9vw,124px) 0;position:relative}
+.prep .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,96px);align-items:start}
+.prep h2{font-size:clamp(2rem,4.2vw,3.5rem);margin:14px 0 20px}
+.prep h2 em{font-style:italic;color:var(--rose)}
+.prep .intro{color:#4D5750;max-width:28em}
+.tips{list-style:none;margin:0;padding:0}
+.tips li{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;padding:22px 0;border-top:1px solid rgba(38,48,42,.2);align-items:center}
+.tips li:last-child{border-bottom:1px solid rgba(38,48,42,.2)}
+.tips .k{grid-row:span 2;font-size:3.4rem;color:var(--leaf)}
+.tips h3{font-size:1.4rem}
+.tips p{color:#4D5750;font-size:1rem}
+.prep .big{position:absolute;right:4%;bottom:5%;font-size:6rem;color:rgba(38,51,43,.2);--sw:2.2}
+@media (max-width:860px){.prep .wrap{grid-template-columns:1fr}.prep .big{display:none}}
+</style>
+<section class="prep" id="prepare">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#4F6048">Before your session</div>
+      <h2>What to wear, <em>y'all.</em></h2>
+      <p class="intro">The number one question I get. A few simple ideas so your senior walks in feeling like the best version of themselves.</p>
+    </div>
+    <ol class="tips">
+      <li><svg class="doodle k draw wob" aria-hidden="true"><use href="#d-heart"/></svg><h3>Wear what feels like you</h3><p>If you would not wear it on a normal Saturday, skip it. Comfortable shows up in photos.</p></li>
+      <li><svg class="doodle k draw wob" style="--delay:.15s" aria-hidden="true"><use href="#d-filmstrip"/></svg><h3>Bring two or three looks</h3><p>One easy and casual, one a little dressed up. Solid colors and soft textures photograph beautifully outdoors.</p></li>
+      <li><svg class="doodle k draw wob" style="--delay:.3s" aria-hidden="true"><use href="#d-sun"/></svg><h3>Think about the light</h3><p>Late afternoon is golden and flattering. We'll pick the time of day and the spot together.</p></li>
+      <li><svg class="doodle k draw wob" style="--delay:.45s" aria-hidden="true"><use href="#d-football"/></svg><h3>Bring something that's theirs</h3><p>A letterman jacket, a football, boots, a guitar, a cap and gown. Details make the gallery feel like your senior.</p></li>
+    </ol>
+  </div>
+  <svg class="doodle big float wob" style="--t:9s" aria-hidden="true"><use href="#d-magnolia"/></svg>
+</section>
+
+<!-- About -->
+<style>
+.about{padding:clamp(72px,10vw,140px) 0}
+.about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,100px);align-items:center}
+.about h2{font-size:clamp(2.2rem,4.8vw,4.2rem);margin:14px 0 26px}
+.about h2 em{font-style:italic;color:var(--rose)}
+.about p{color:var(--mute);max-width:33em}
+.about p+p{margin-top:16px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.facts span{border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:.8125rem;letter-spacing:.04em;color:var(--leaf)}
+.verse{margin:34px 0 0;padding-left:20px;border-left:2px solid var(--gold);font-family:var(--display);font-style:italic;font-weight:300;font-size:1.2rem;color:var(--leaf);max-width:28em}
+.verse small{display:block;font-family:var(--body);font-style:normal;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.about .art{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;justify-self:end}
+.about .art .a1{position:absolute;inset:0}
+.about .art .a1 img{object-position:76% 50%}
+.about .art .a2{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;left:-12%;bottom:6%;border:9px solid var(--ivory);background:var(--blush);display:grid;place-items:center;color:var(--leaf);font-size:4.4rem}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.about .art{justify-self:center;order:-1}.about .art .a2{left:-4%}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Meet Allison</div>
+      <h2>Hi, I'm Allison. <em>Glad you're here.</em></h2>
+      <p>I grew up right here in Newnan and Peachtree City, and I always had a camera in my hand at family get-togethers. These days I'm a photographer in Senoia, and senior portraits are my favorite thing in the whole world to shoot, from high school seniors to college graduates.</p>
+      <p>At home it's me, my husband Jason, and our two kids, Carter and Avie Rose. They are my biggest inspiration, and being a mom of a teenager is exactly why I take this season so seriously. Every session is built around the person in front of my lens.</p>
+      <div class="facts"><span>Senoia, Georgia</span><span>Wife &amp; mama of two</span><span>Seniors, grads, families &amp; milestones</span></div>
+      <blockquote class="verse">“Commit thy works unto the LORD, and thy thoughts shall be established.”<small>Proverbs 16:3</small></blockquote>
+    </div>
+    <div class="art">
+      <div class="pic arch a1"><img src="images/allison.jpg" width="1100" height="732" alt="Allison sitting in a grassy field with her camera, Newnan, GA" loading="lazy"></div>
+      <div class="a2"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-magnolia"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sessions -->
+<style>
+.sess{background:var(--linen);padding:clamp(72px,9vw,124px) 0}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:.9fr 1.3fr auto auto;gap:12px 32px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s,background .35s}
+.row:hover{padding-left:16px;background:rgba(255,255,255,.5)}
+.row h3{font-size:clamp(1.7rem,3vw,2.4rem)}
+.row p{color:var(--mute)}
+.row .go{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);white-space:nowrap}
+.row .ic{font-size:3.4rem;color:var(--leaf)}
+.row.feat h3{font-style:italic}
+.tag{display:inline-block;font-family:var(--body);font-style:normal;font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;background:var(--blush);color:var(--leaf);padding:3px 10px;border-radius:99px;vertical-align:middle;margin-left:10px}
+@media (max-width:760px){.row{grid-template-columns:1fr auto;gap:6px 16px}.row p{grid-column:1/-1;order:3}.row:hover{padding-left:0}.row .go{display:none}}
+</style>
+<section class="sess" id="sessions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Sessions</div><h2>Ways we can <em>work together.</em></h2></div>
+      <p>Pricing is shared in a welcome guide, so you can look at everything in one place. Ask and I'll send it right over.</p>
+    </div>
+    <div class="rows">
+      <a class="row feat wiggle-p" href="#inquire"><h3>Senior sessions<span class="tag">Specialty</span></h3><p>Classes of 2027 and 2028. Natural, personality-driven portraits that look and feel like your senior.</p><span class="go">Inquire &rarr;</span><svg class="doodle ic wiggle wob" aria-hidden="true"><use href="#d-gradcap"/></svg></a>
+      <a class="row wiggle-p" href="#inquire"><h3>College graduates</h3><p>Cap and gown, campus, and the pride of finishing something big.</p><span class="go">Inquire &rarr;</span><svg class="doodle ic wiggle wob" aria-hidden="true"><use href="#d-diploma"/></svg></a>
+      <a class="row wiggle-p" href="#inquire"><h3>Family &amp; lifestyle<span class="tag">Limited</span></h3><p>A small number of relaxed family sessions are open each season.</p><span class="go">Inquire &rarr;</span><svg class="doodle ic wiggle wob" aria-hidden="true"><use href="#d-heart"/></svg></a>
+      <a class="row wiggle-p" href="#inquire"><h3>Maternity &amp; milestones</h3><p>The in-between chapters worth slowing down for.</p><span class="go">Inquire &rarr;</span><svg class="doodle ic wiggle wob" aria-hidden="true"><use href="#d-bow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+.faq{padding:clamp(72px,9vw,124px) 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,96px)}
+.faq h2{font-size:clamp(2rem,4.2vw,3.4rem);margin-top:14px}
+.faq h2 em{font-style:italic;color:var(--rose)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font-family:var(--display);font-weight:300;font-size:1.4rem;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--body);font-size:1.5rem;color:var(--rose);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 26px;max-width:36em}
+@media (max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div><div class="eyebrow">Questions</div><h2>Good to <em>know.</em></h2></div>
+    <div>
+      <details open><summary>Where do sessions happen?</summary><p>I serve Newnan, Senoia, Peachtree City, and Fayetteville, and we choose your spot together. Fields, brick walls, small-town corners, the county fair, or somewhere that means something to your senior.</p></details>
+      <details><summary>My senior hates having their picture taken. Will this be awful?</summary><p>That is exactly who I love working with. We keep it relaxed, we move around, and I give gentle direction so nobody has to wonder what to do with their hands. Most seniors tell me it was way more fun than they expected.</p></details>
+      <details><summary>When should we book?</summary><p>I'm booking the Classes of 2027 and 2028 now. Fall and spring light are especially pretty, so reach out early and I'll help you find the right time of year.</p></details>
+      <details><summary>Do you photograph college graduates and families too?</summary><p>Yes. Seniors are my specialty, and I also take college grads, a limited number of family and lifestyle sessions, and maternity and milestone sessions.</p></details>
+      <details><summary>How much are sessions?</summary><p>I send a welcome guide with everything in one place. Fill out the form below or text me and I'll get it to you.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Inquire -->
+<style>
+.inq{background:var(--leaf);color:#EFE9DD;padding:clamp(72px,9vw,128px) 0;position:relative;overflow:hidden}
+.inq::before{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(184,151,90,.28),transparent 65%)}
+.inq .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,96px);align-items:start}
+.inq h2{font-size:clamp(2.2rem,4.8vw,4.2rem);margin:14px 0 22px}
+.inq h2 em{font-style:italic;color:#E8B9B2}
+.inq .eyebrow{color:#C5D0BD}
+.inq .lead{color:#CFD6C9;max-width:26em}
+.inq .dd{position:absolute;color:rgba(239,233,221,.4)}
+.inq .d1{left:3%;bottom:6%;font-size:5.4rem;--sw:2.4}
+.inq .d2{left:44%;top:7%;font-size:3rem;color:rgba(232,185,178,.7)}
+.contact{margin-top:34px;display:grid;gap:14px;font-size:1rem}
+.contact div{display:flex;gap:14px;align-items:baseline}
+.contact b{font-weight:500;font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:#C5D0BD;min-width:76px}
+.contact a{text-decoration:none;border-bottom:1px solid rgba(239,233,221,.35)}
+.contact a:hover{border-color:#E8B9B2}
+.formcard{background:var(--ivory);color:var(--ink);border-radius:22px;padding:clamp(24px,3.4vw,44px)}
+.formcard h3{font-size:1.7rem;margin-bottom:6px}
+.formcard .sub{color:var(--mute);font-size:.9375rem;margin-bottom:22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.f input,.f select,.f textarea{font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid rgba(38,48,42,.22);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(180,101,95,.18)}
+.formcard .btn{margin-top:22px;width:100%;justify-content:center;padding:15px 26px;font-size:.9375rem}
+.out{display:none;margin-top:22px;border:1px dashed var(--gold);border-radius:14px;padding:18px;background:#fff}
+.out.show{display:block}
+.out p{font-size:.9375rem;color:var(--mute);margin-bottom:10px}
+.out pre{white-space:pre-wrap;font:inherit;font-size:.9375rem;margin:0 0 14px;color:var(--ink);background:var(--linen);border-radius:10px;padding:14px;max-height:220px;overflow:auto}
+.out .acts{display:flex;gap:10px;flex-wrap:wrap}
+.out .msg{font-size:.8125rem;color:var(--sage-d);align-self:center}
+@media (max-width:860px){.inq .wrap{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.inq .dd{display:none}}
+</style>
+<section class="inq" id="inquire">
+  <svg class="doodle dd d1 float wob" style="--t:9s" aria-hidden="true"><use href="#d-peach"/></svg>
+  <svg class="doodle dd d2 twinkle" aria-hidden="true"><use href="#d-sparkles"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Let's talk</div>
+      <h2>Let's make something <em>you'll treasure.</em></h2>
+      <p class="lead">Tell me a little about your senior and I'll check my dates. I answer every message myself.</p>
+      <div class="contact">
+        <div><b>Email</b><span>ansharpe@hotmail.com</span></div>
+        <div><b>Call / text</b><a href="tel:+16784270497">(678) 427-0497</a></div>
+        <div><b>Instagram</b><a href="https://www.instagram.com/allisonsharpephotography" target="_blank" rel="noopener">@allisonsharpephotography</a></div>
+        <div><b>Based in</b><span>Senoia, GA &middot; serving Newnan, Peachtree City &amp; Fayetteville</span></div>
+      </div>
+    </div>
+    <div class="formcard">
+      <h3>Check my dates</h3>
+      <p class="sub">A few quick details and I'll be in touch.</p>
+      <form id="form" novalidate>
+        <div class="fields">
+          <div class="f"><label for="pname">Your name</label><input id="pname" name="pname" autocomplete="name" required></div>
+          <div class="f"><label for="sname">Senior's first name</label><input id="sname" name="sname"></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="f"><label for="kind">Session</label>
+            <select id="kind" name="kind"><option>Senior, Class of 2027</option><option>Senior, Class of 2028</option><option>College graduate</option><option>Family or lifestyle</option><option>Maternity or milestone</option></select></div>
+          <div class="f"><label for="town">Where are you?</label>
+            <select id="town" name="town"><option>Newnan</option><option>Senoia</option><option>Peachtree City</option><option>Fayetteville</option><option>Somewhere nearby</option></select></div>
+          <div class="f full"><label for="note">Tell me about your senior</label><textarea id="note" name="note" placeholder="What are they into? Any dream locations? Anything that would make them nervous?"></textarea></div>
+        </div>
+        <button class="btn" type="submit" data-burst>Check my dates</button>
+        <div class="out" id="out" aria-live="polite">
+          <p id="outText"></p>
+          <div class="acts">
+            <a class="btn sm" href="#work">See the portfolio</a>
+            <a class="btn ghost sm" href="#top">Back to top</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<style>
+footer{padding:56px 0 40px;text-align:center}
+footer .logo{width:min(300px,70vw);margin:0 auto 22px}
+.fnav{display:flex;gap:10px 30px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;font-size:.875rem;letter-spacing:.04em}
+.fnav a{text-decoration:none;color:var(--mute)}
+.fnav a:hover{color:var(--rose)}
+footer small{display:block;color:var(--mute);font-size:.8125rem;line-height:1.7}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Allison Sharpe Photography, back to top"><svg viewBox="0 0 500 150" role="img" aria-label="Allison Sharpe Photography"><use href="#b-logo"/></svg></a>
+    <div class="fnav">
+      <a href="#work">Portfolio</a><a href="#experience">The Experience</a><a href="#about">About</a><a href="#faq">Questions</a><a href="#inquire">Inquire</a>
+      <a href="https://www.instagram.com/allisonsharpephotography" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/allisonsharpephotographyga/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <small>Senior photographer serving Newnan, Senoia, Peachtree City &amp; Fayetteville, Georgia<br>&copy; 2026 Allison Sharpe Photography</small>
+  </div>
+</footer>
+
+<script src="doodles.js"></script>
+<script>
+(function(){
+  var nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){
+    var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu';
+  });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){ nav.classList.remove('open'); mb.setAttribute('aria-expanded','false'); mb.textContent='Menu'; } });
+
+  var strip = document.getElementById('strip');
+  function by(dir){ strip.scrollBy({left: dir * Math.max(240, strip.clientWidth * .7), behavior:'smooth'}); }
+  document.getElementById('sPrev').addEventListener('click',function(){ by(-1); });
+  document.getElementById('sNext').addEventListener('click',function(){ by(1); });
+  strip.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ by(1); } if(e.key==='ArrowLeft'){ by(-1); } });
+
+  initSnap(document.getElementById('snapRoot'), [
+    {src:'images/p1.jpg',place:'Fayetteville, GA',alt:'Smiling senior girl in a floral dress, Fayetteville'},
+    {src:'images/p2.jpg',place:'Newnan, GA',alt:'Senior girl crouching at the fair, Newnan'},
+    {src:'images/p3.jpg',place:'Sharpsburg, GA',alt:'Senior girl walking through a field, Sharpsburg'},
+    {src:'images/p4.jpg',place:'Senoia, GA',alt:'Senior guy on a brick path, Senoia'},
+    {src:'images/p5.jpg',place:'Newnan, GA',alt:'Senior girl on a brick wall, Newnan'},
+    {src:'images/p6.jpg',place:'Tyrone, GA',alt:'Senior girl in a golden field, Tyrone'},
+    {src:'images/p7.jpg',place:'Senoia, GA',alt:'Senior guy in a letterman jacket, Senoia'},
+    {src:'images/p8.jpg',place:'Sharpsburg, GA',alt:'Senior girl in a green dress, Sharpsburg'},
+    {src:'images/p9.jpg',place:'Newnan, GA',alt:'Three senior girls at the fair, Newnan'},
+    {src:'images/p10.jpg',place:'Newnan, GA',alt:'Senior boy holding a football, Newnan'},
+    {src:'images/p11.jpg',place:'Sharpsburg, GA',alt:'Senior girl with her hand in her hair, Sharpsburg'},
+    {src:'images/p13.jpg',place:'Fayetteville, GA',alt:'Senior girl in a blue eyelet top, Fayetteville'},
+    {src:'images/p14.jpg',place:'Senoia, GA',alt:'Senior guy sitting on stairs, Senoia'},
+    {src:'images/p15.jpg',place:'Newnan, GA',alt:'Senior girl at the fair, Newnan'}
+  ]);
+
+  var form = document.getElementById('form'), out = document.getElementById('out'), outText = document.getElementById('outText');
+  function v(id){ return (document.getElementById(id).value||'').trim(); }
+  /* Demo only: nothing is sent anywhere. Swap in a real form service at launch. */
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=v('pname'), email=v('email');
+    out.classList.add('show');
+    if(!name || !email){ outText.textContent='Please add your name and email so Allison can reply.'; return; }
+    outText.textContent='Thank you, '+name.split(' ')[0]+'! (Demo: nothing was sent.) On the live site this goes straight to Allison, and she answers every message herself.';
+    out.scrollIntoView({behavior:AS.reduce?'auto':'smooth',block:'nearest'});
+  });
+})();
+</script>
+</body>
+</html>

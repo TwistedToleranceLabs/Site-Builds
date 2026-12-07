@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allison Sharpe Doodle and Motion Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="doodles.css">
+<style>
+/* Plan: same porch-ivory world as the site. A calm kit page: marks first, then the doodle set with live controls, then motion recipes. */
+:root{--ivory:#FBF8F3;--linen:#F2ECE2;--blush:#EBD3CC;--rose:#B4655F;--sage-d:#5C6E56;--leaf:#26332B;--ink:#26302A;--mute:#5C675F;--gold:#B8975A;--line:rgba(38,48,42,.14);--logo:#3E3C37;
+  --display:'Fraunces',Georgia,serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:300;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-d);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--leaf);color:#FBF8F3!important;text-decoration:none;font-weight:500;font-size:.875rem;letter-spacing:.06em;padding:12px 24px;border-radius:99px;border:1px solid var(--leaf);cursor:pointer;font-family:var(--body);transition:background .25s}
+.btn:hover{background:#364a3d}
+.btn.ghost{background:transparent;color:var(--leaf)!important}
+.mini{font:inherit;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--leaf)}
+.mini:hover{background:var(--linen)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{border-bottom:1px solid var(--line);background:var(--ivory)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.top .logo{width:170px;color:var(--logo)}
+.top .logo svg{width:100%;height:auto;display:block;aspect-ratio:500/150}
+.top span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.intro{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px);overflow:hidden}
+.intro .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,72px);align-items:center}
+.intro h1{font-size:clamp(2.6rem,6vw,5rem);margin:18px 0 22px}
+.intro h1 em{font-style:italic;color:var(--rose)}
+.intro p{color:var(--mute);max-width:32em}
+.intro .art{position:relative;color:var(--logo);justify-self:center;width:min(330px,80%)}
+.intro .art .brand{width:100%;height:auto;aspect-ratio:119/96}
+.intro .art .doodle{position:absolute}
+.sec{padding:clamp(48px,7vw,96px) 0}
+.sec.alt{background:var(--linen)}
+.sec h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:12px 0 14px}
+.sec h2 em{font-style:italic;color:var(--rose)}
+.sec .lede{color:var(--mute);max-width:36em;margin-bottom:34px}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mark{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.mark-art{height:120px;display:grid;place-items:center;color:var(--logo)}
+.mark-art svg{max-width:100%;max-height:100%;width:auto;height:100%;fill:currentColor}
+.mark-name{font-family:var(--display);font-size:1.3rem}
+.mark p{font-size:.875rem;color:var(--mute)}
+.tile-acts{margin-top:auto;padding-top:8px;display:flex;gap:8px}
+.tile-acts button{font:inherit;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--leaf)}
+.tile-acts button:hover{background:var(--linen)}
+.ctrl{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:22px;font-size:.875rem}
+.ctrl label{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.sw{display:flex;gap:8px}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--leaf)}
+.ctrl input[type=range]{accent-color:var(--leaf);width:120px}
+.set{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;color:var(--logo);--sw:3.4}
+.set.dark{background:var(--leaf);padding:14px;border-radius:20px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.set.dark .tile{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#EFE9DD}
+.tile-art{border:0;background:none;padding:6px;cursor:pointer;color:inherit;font-size:4.2rem;line-height:0}
+.tile-art:hover .doodle{animation:ds-wiggle .7s}
+.tile-name{font-size:.8125rem;letter-spacing:.06em}
+.tile-acts{justify-content:center}
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card header{display:flex;align-items:center;gap:12px}
+.card header .num{font-family:var(--display);font-style:italic;color:var(--gold);font-size:1.5rem}
+.card h3{font-size:1.6rem;flex:1}
+.card .use{color:var(--mute);font-size:.9375rem}
+.demo{background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:200px;display:grid;align-items:center;overflow:hidden;color:var(--logo)}
+.c-snap,.c-ticker,.c-cursor,.c-wiggle{grid-column:1/-1}
+.d-row{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;justify-content:center}
+.doodle.big{font-size:78px}
+.big-line{font-family:var(--display);font-weight:300;font-size:clamp(1.8rem,3.4vw,2.6rem);text-align:center}
+.tk{font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--leaf);--gap:40px}
+.tk .doodle{font-size:1.7rem;color:var(--gold);--sw:4}
+.stage{position:relative;height:210px;border-radius:12px;overflow:hidden}
+.stage.fl .doodle{position:absolute}
+.iris-stage{display:grid;place-items:center;background:var(--linen)}
+.iris-stage .iris{position:absolute;inset:0}
+.iris-stage .iris img{width:100%;height:100%;object-fit:cover;display:block;object-position:50% 30%}
+.iris-ap{position:absolute;left:50%;top:50%;font-size:130px;margin:-65px 0 0 -65px;color:#fff;--sw:2.4;opacity:0;pointer-events:none}
+.iris-ap.go{animation:apx 1.6s cubic-bezier(.6,.05,.2,1) forwards}
+@keyframes apx{0%{opacity:1;transform:scale(.4) rotate(0)}60%{opacity:1}100%{opacity:0;transform:scale(3.4) rotate(120deg)}}
+.cur{background:var(--linen);display:grid;place-items:center;height:240px}
+.cur.on{cursor:none}
+.hint{font-size:.875rem;color:var(--mute);letter-spacing:.06em}
+.tog{display:flex;gap:10px;align-items:center;font-size:.875rem;color:var(--mute);margin-top:10px}
+.wig a{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:var(--display);font-size:1.4rem;color:var(--leaf);padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.wig .doodle{font-size:1.8rem}
+.fan{margin:0 auto}
+.fan .pol{width:120px;margin-top:-80px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:6px 0}
+pre{background:var(--linen);border-radius:12px;padding:14px;font-size:.8125rem;line-height:1.55;overflow-x:auto;margin:10px 0;color:#3a423c;white-space:pre}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.uses div{border-top:1px solid var(--line);padding-top:16px}
+.uses h3{font-size:1.4rem;margin-bottom:8px}
+.uses p{color:var(--mute);font-size:.9375rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--leaf);color:#fff;padding:10px 20px;border-radius:99px;font-size:.875rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:1000}
+.toast.show{opacity:1}
+@media (max-width:980px){.marks{grid-template-columns:1fr 1fr}.set{grid-template-columns:repeat(4,1fr)}.card-grid{grid-template-columns:1fr}.uses{grid-template-columns:1fr}.intro .wrap{grid-template-columns:1fr}}
+@media (max-width:560px){.marks{grid-template-columns:1fr}.set{grid-template-columns:repeat(2,1fr)}.tile-art{font-size:3.4rem}}
+</style>
+</head>
+<body>
+<script src="sprite.js"></script>
+
+<header class="top"><div class="wrap"><div class="logo"><svg viewBox="0 0 500 150" role="img" aria-label="Allison Sharpe Photography"><use href="#b-logo"/></svg></div><span>Doodle &amp; motion kit</span></div></header>
+
+<section class="intro" id="kit">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Brand extras</div>
+      <h1>Little things that make people <em>stay a while.</em></h1>
+      <p>Everything here grows out of the hand-drawn camera in Allison's logo. A set of sketchy doodles in the same line style, plus small motion ideas that keep a mom scrolling, tapping and curious. Use them on the website, in Instagram Stories, on a welcome guide, or in a Canva template.</p>
+    </div>
+    <div class="art">
+      <svg class="brand" viewBox="0 0 119 96" role="img" aria-label="Hand-drawn camera"><use href="#b-camera"/></svg>
+      <svg class="doodle fill float" style="left:-12%;top:2%;font-size:54px;color:var(--rose);--t:6s" aria-hidden="true"><use href="#d-heart"/></svg>
+      <svg class="doodle twinkle" style="right:-8%;top:-6%;font-size:60px;color:var(--gold)" aria-hidden="true"><use href="#d-sparkles"/></svg>
+      <svg class="doodle float" style="right:-6%;bottom:-16%;font-size:64px;color:var(--rose);--t:8s;--r:8deg" aria-hidden="true"><use href="#d-peach"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="marks">
+  <div class="wrap">
+    <div class="eyebrow">Her marks</div>
+    <h2>The logo, <em>kept exactly as drawn.</em></h2>
+    <p class="lede">Traced from her current logo so it stays sharp at any size, from a favicon to a banner. Same lettering, same camera, same spacing.</p>
+    <div class="marks"><div class="mark"><div class="mark-art"><svg viewBox="0 0 500 150" role="img" aria-label="Full logo"><use href="#b-logo"/></svg></div><div class="mark-name">Full logo</div><p>Script, camera and PHOTOGRAPHY, traced to a crisp vector</p><div class="tile-acts"><button type="button" data-copy="assets/svg/logo.svg">Copy SVG</button></div></div>
+<div class="mark"><div class="mark-art"><svg viewBox="0 0 119 96" role="img" aria-label="Camera sketch"><use href="#b-camera"/></svg></div><div class="mark-name">Camera sketch</div><p>The hand-drawn camera on its own</p><div class="tile-acts"><button type="button" data-copy="assets/svg/camera-sketch.svg">Copy SVG</button></div></div>
+<div class="mark"><div class="mark-art"><svg viewBox="0 0 172 62" role="img" aria-label="&quot;Allison&quot;"><use href="#b-allison"/></svg></div><div class="mark-name">&quot;Allison&quot;</div><p>Her lettering, usable as a signature</p><div class="tile-acts"><button type="button" data-copy="assets/svg/allison-script.svg">Copy SVG</button></div></div>
+<div class="mark"><div class="mark-art"><svg viewBox="0 0 170 76" role="img" aria-label="&quot;Sharpe&quot;"><use href="#b-sharpe"/></svg></div><div class="mark-name">&quot;Sharpe&quot;</div><p>The second half of the name</p><div class="tile-acts"><button type="button" data-copy="assets/svg/sharpe-script.svg">Copy SVG</button></div></div>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="doodles">
+  <div class="wrap">
+    <div class="eyebrow">The doodle set</div>
+    <h2>Twenty-four little <em>drawings.</em></h2>
+    <p class="lede">Georgia peach, magnolia, sweet tea, a football, a grad cap, polaroids. Tap any one to watch it draw itself. Change the color and line weight below, then copy the SVG straight into Canva or your website builder.</p>
+    <div class="ctrl" id="ctrl">
+      <div class="sw" role="group" aria-label="Doodle color">
+        <button type="button" aria-pressed="true" data-c="#3E3C37" style="background:#3E3C37" aria-label="Logo charcoal"></button>
+        <button type="button" aria-pressed="false" data-c="#26332B" style="background:#26332B" aria-label="Magnolia leaf green"></button>
+        <button type="button" aria-pressed="false" data-c="#B4655F" style="background:#B4655F" aria-label="Peony rose"></button>
+        <button type="button" aria-pressed="false" data-c="#6F8368" style="background:#6F8368" aria-label="Sage"></button>
+        <button type="button" aria-pressed="false" data-c="#B8975A" style="background:#B8975A" aria-label="Gold"></button>
+        <button type="button" aria-pressed="false" data-c="#EFE9DD" data-dark="1" style="background:#EFE9DD" aria-label="Ivory on dark"></button>
+      </div>
+      <label>Line weight <input id="sw" type="range" min="1.6" max="6" step="0.2" value="3.4"></label>
+      <label><input id="fillT" type="checkbox"> Blush fill</label>
+      <label><input id="wobT" type="checkbox" checked> Hand-drawn wobble</label>
+      <button class="mini" type="button" id="replayAll">Replay all</button>
+    </div>
+    <div class="set" id="set"><div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Camera (line)"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-camera-line"/></svg></button>
+  <div class="tile-name">Camera (line)</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/camera-line.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Heart"><svg class="doodle draw fill wob" aria-hidden="true"><use href="#d-heart"/></svg></button>
+  <div class="tile-name">Heart</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/heart.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Sparkle"><svg class="doodle draw fill wob" aria-hidden="true"><use href="#d-sparkle"/></svg></button>
+  <div class="tile-name">Sparkle</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/sparkle.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Sparkles"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-sparkles"/></svg></button>
+  <div class="tile-name">Sparkles</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/sparkles.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Star"><svg class="doodle draw fill wob" aria-hidden="true"><use href="#d-star"/></svg></button>
+  <div class="tile-name">Star</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/star.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Golden hour"><svg class="doodle draw fill wob" aria-hidden="true"><use href="#d-sun"/></svg></button>
+  <div class="tile-name">Golden hour</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/sun.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Flash"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-flash"/></svg></button>
+  <div class="tile-name">Flash</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/flash.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Aperture"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-aperture"/></svg></button>
+  <div class="tile-name">Aperture</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/aperture.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Polaroid"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-polaroid"/></svg></button>
+  <div class="tile-name">Polaroid</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/polaroid.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Film strip"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-filmstrip"/></svg></button>
+  <div class="tile-name">Film strip</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/filmstrip.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Grad cap"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-gradcap"/></svg></button>
+  <div class="tile-name">Grad cap</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/gradcap.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Diploma"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-diploma"/></svg></button>
+  <div class="tile-name">Diploma</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/diploma.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Football"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-football"/></svg></button>
+  <div class="tile-name">Football</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/football.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Magnolia"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-magnolia"/></svg></button>
+  <div class="tile-name">Magnolia</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/magnolia.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Georgia peach"><svg class="doodle draw fill wob" aria-hidden="true"><use href="#d-peach"/></svg></button>
+  <div class="tile-name">Georgia peach</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/peach.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Sweet tea"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-tea"/></svg></button>
+  <div class="tile-name">Sweet tea</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/tea.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Ribbon bow"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-bow"/></svg></button>
+  <div class="tile-name">Ribbon bow</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/bow.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Arch window"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-arch"/></svg></button>
+  <div class="tile-name">Arch window</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/arch.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Location pin"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-pin"/></svg></button>
+  <div class="tile-name">Location pin</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/pin.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Say cheese"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-smile"/></svg></button>
+  <div class="tile-name">Say cheese</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/smile.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay xo"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-xo"/></svg></button>
+  <div class="tile-name">xo</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/xo.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Arrow"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-arrow"/></svg></button>
+  <div class="tile-name">Arrow</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/arrow.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Squiggle"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-squiggle"/></svg></button>
+  <div class="tile-name">Squiggle</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/squiggle.svg">Copy SVG</button></div>
+</div>
+<div class="tile">
+  <button class="tile-art" type="button" data-replay aria-label="Replay Lens bokeh"><svg class="doodle draw wob" aria-hidden="true"><use href="#d-bokeh"/></svg></button>
+  <div class="tile-name">Lens bokeh</div>
+  <div class="tile-acts"><button type="button" data-copy="assets/svg/bokeh.svg">Copy SVG</button></div>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="sec alt" id="motion">
+  <div class="wrap">
+    <div class="eyebrow">Motion recipes</div>
+    <h2>Small moments that <em>spark interest.</em></h2>
+    <p class="lede">Each one is a few lines of CSS or JavaScript, built to be quiet and quick. All of them respect "reduce motion" settings, so anyone who prefers a still page gets one.</p>
+    <div class="card-grid"><article class="card c-snap" id="r-snap">
+  <header><span class="num">01</span><h3>Tap the camera</h3></header>
+  <p class="use">Her sketched camera clicks, flashes, and a polaroid slides out and develops. Great as a &quot;peek at my work&quot; moment.</p>
+  <div class="demo"><div class="snap" id="libSnap"></div></div>
+  <details><summary>Code</summary><pre>&lt;div class=&quot;snap&quot; id=&quot;snapRoot&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+  initSnap(document.getElementById(&#x27;snapRoot&#x27;), [
+    {src:&#x27;images/p1.jpg&#x27;, place:&#x27;Fayetteville, GA&#x27;},
+    {src:&#x27;images/p2.jpg&#x27;, place:&#x27;Newnan, GA&#x27;}
+  ]);
+&lt;/script&gt;</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-sketch" id="r-sketch">
+  <header><span class="num">02</span><h3>Sketch-on</h3><button class="mini" type="button" data-rp="sketch">Replay</button></header>
+  <p class="use">Lines draw themselves as they scroll into view. Use on icons, dividers, a camera next to a headline.</p>
+  <div class="demo"><div class="d-row"><svg class="doodle draw wob big" data-r aria-hidden="true"><use href="#d-camera-line"/></svg><svg class="doodle draw fill wob big" data-r style="--delay:.2s" aria-hidden="true"><use href="#d-heart"/></svg><svg class="doodle draw wob big" data-r style="--delay:.4s" aria-hidden="true"><use href="#d-magnolia"/></svg><svg class="doodle draw wob big" data-r style="--delay:.6s" aria-hidden="true"><use href="#d-peach"/></svg></div></div>
+  <details><summary>Code</summary><pre>&lt;svg class=&quot;doodle draw wob&quot; style=&quot;font-size:80px&quot;&gt;&lt;use href=&quot;#d-camera-line&quot;/&gt;&lt;/svg&gt;
+
+/* doodles.css + doodles.js do the rest.
+   Tune with --dur (1.5s) and --delay (0s) */</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-burst" id="r-burst">
+  <header><span class="num">03</span><h3>Heart burst</h3></header>
+  <p class="use">A little shower of hearts, peaches and sparkles from any button. Makes &quot;Check my dates&quot; feel good to press.</p>
+  <div class="demo"><div class="d-row"><a class="btn" href="#kit" data-burst>Check my dates <span aria-hidden="true">&rarr;</span></a><button class="btn ghost" type="button" data-burst>Say cheese</button></div></div>
+  <details><summary>Code</summary><pre>&lt;a class=&quot;btn&quot; href=&quot;#inquire&quot; data-burst&gt;Check my dates&lt;/a&gt;
+
+/* or in JS: burst(x, y, {ids:[&#x27;heart&#x27;,&#x27;sparkle&#x27;], count:9}) */</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-ticker" id="r-ticker">
+  <header><span class="num">04</span><h3>Ticker</h3></header>
+  <p class="use">A slow marquee of towns and doodles. Pauses on hover; stays readable if motion is off.</p>
+  <div class="demo"><div class="marquee tk" style="--speed:30s"><div class="track"><span>Say cheese</span><svg class="doodle"><use href="#d-smile"/></svg><span>Golden hour</span><svg class="doodle"><use href="#d-sun"/></svg><span>Class of 2027</span><svg class="doodle"><use href="#d-gradcap"/></svg><span>Class of 2028</span><svg class="doodle"><use href="#d-sparkle"/></svg><span>Georgia peach</span><svg class="doodle"><use href="#d-peach"/></svg></div><div class="track" aria-hidden="true"><span>Say cheese</span><svg class="doodle"><use href="#d-smile"/></svg><span>Golden hour</span><svg class="doodle"><use href="#d-sun"/></svg><span>Class of 2027</span><svg class="doodle"><use href="#d-gradcap"/></svg><span>Class of 2028</span><svg class="doodle"><use href="#d-sparkle"/></svg><span>Georgia peach</span><svg class="doodle"><use href="#d-peach"/></svg></div><div class="track" aria-hidden="true"><span>Say cheese</span><svg class="doodle"><use href="#d-smile"/></svg><span>Golden hour</span><svg class="doodle"><use href="#d-sun"/></svg><span>Class of 2027</span><svg class="doodle"><use href="#d-gradcap"/></svg><span>Class of 2028</span><svg class="doodle"><use href="#d-sparkle"/></svg><span>Georgia peach</span><svg class="doodle"><use href="#d-peach"/></svg></div></div></div>
+  <details><summary>Code</summary><pre>&lt;div class=&quot;marquee&quot;&gt;
+  &lt;div class=&quot;track&quot;&gt;&lt;span&gt;Newnan&lt;/span&gt;&lt;svg class=&quot;doodle&quot;&gt;&lt;use href=&quot;#d-heart&quot;/&gt;&lt;/svg&gt; ... &lt;/div&gt;
+  &lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt; ...same content... &lt;/div&gt;
+  &lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt; ...same content... &lt;/div&gt;
+&lt;/div&gt;</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-float" id="r-float">
+  <header><span class="num">05</span><h3>Float &amp; twinkle</h3></header>
+  <p class="use">Soft drifting doodles for corners of a hero or a section. Keep to two or three per screen.</p>
+  <div class="demo"><div class="stage fl"><svg class="doodle float fill" style="left:10%;top:22%;font-size:54px;--t:6s" aria-hidden="true"><use href="#d-heart"/></svg><svg class="doodle twinkle fill" style="left:34%;top:56%;font-size:44px;color:var(--gold)" aria-hidden="true"><use href="#d-sparkles"/></svg><svg class="doodle float" style="left:58%;top:18%;font-size:62px;--t:8s;--r:8deg" aria-hidden="true"><use href="#d-peach"/></svg><svg class="doodle twinkle" style="left:78%;top:52%;font-size:40px;--t:4.4s;color:var(--rose)" aria-hidden="true"><use href="#d-star"/></svg><svg class="doodle float" style="left:46%;top:60%;font-size:50px;--t:9s" aria-hidden="true"><use href="#d-magnolia"/></svg></div></div>
+  <details><summary>Code</summary><pre>&lt;svg class=&quot;doodle float&quot;   style=&quot;--t:7s;--r:6deg&quot;&gt;&lt;use href=&quot;#d-heart&quot;/&gt;&lt;/svg&gt;
+&lt;svg class=&quot;doodle twinkle&quot; style=&quot;--t:3.2s&quot;&gt;&lt;use href=&quot;#d-sparkles&quot;/&gt;&lt;/svg&gt;</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-uline" id="r-uline">
+  <header><span class="num">06</span><h3>Squiggle underline</h3><button class="mini" type="button" data-rp="uline">Replay</button></header>
+  <p class="use">A hand-drawn underline that draws in beneath the most important phrase.</p>
+  <div class="demo"><div class="d-row"><p class="big-line">Real <em class="uline" data-r2>smiles<svg class="doodle draw" style="--dur:1.2s" aria-hidden="true"><use href="#d-uline"/></svg></em>, not posed.</p></div></div>
+  <details><summary>Code</summary><pre>&lt;em class=&quot;uline&quot;&gt;that actually feel
+  &lt;svg class=&quot;doodle draw&quot;&gt;&lt;use href=&quot;#d-uline&quot;/&gt;&lt;/svg&gt;
+&lt;/em&gt;</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-iris" id="r-iris">
+  <header><span class="num">07</span><h3>Aperture open</h3><button class="mini" type="button" data-rp="iris">Replay</button></header>
+  <p class="use">A lens iris that opens onto a photo. Good for a page intro or a gallery reveal.</p>
+  <div class="demo"><div class="stage iris-stage" id="irisStage"><div class="iris go" id="irisImg"><img src="images/p5.jpg" alt="" width="760" height="1143"></div><svg class="doodle iris-ap" id="irisAp" aria-hidden="true"><use href="#d-aperture"/></svg></div></div>
+  <details><summary>Code</summary><pre>&lt;div class=&quot;iris go&quot;&gt;&lt;img src=&quot;images/p5.jpg&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+
+/* replay: remove &quot;go&quot;, force reflow, add &quot;go&quot; again */</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-fan" id="r-fan">
+  <header><span class="num">08</span><h3>Polaroid fan</h3></header>
+  <p class="use">A little stack that fans out on hover. Works for a &quot;recent sessions&quot; teaser.</p>
+  <div class="demo"><div class="d-row"><div class="fan"><div class="pol"><img src="images/p2.jpg" alt=""></div><div class="pol"><img src="images/p4.jpg" alt=""></div><div class="pol"><img src="images/p5.jpg" alt=""></div></div></div></div>
+  <details><summary>Code</summary><pre>&lt;div class=&quot;fan&quot;&gt;
+  &lt;div class=&quot;pol&quot;&gt;&lt;img src=&quot;images/p2.jpg&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;pol&quot;&gt;&lt;img src=&quot;images/p4.jpg&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;pol&quot;&gt;&lt;img src=&quot;images/p5.jpg&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-wiggle" id="r-wiggle">
+  <header><span class="num">09</span><h3>Wiggle on hover</h3></header>
+  <p class="use">Icons give a small playful shake when someone hovers a row or button.</p>
+  <div class="demo"><div class="d-row wig"><a class="wiggle-p" href="#kit"><svg class="doodle wiggle" aria-hidden="true"><use href="#d-gradcap"/></svg> Seniors</a><a class="wiggle-p" href="#kit"><svg class="doodle wiggle" aria-hidden="true"><use href="#d-heart"/></svg> Families</a><a class="wiggle-p" href="#kit"><svg class="doodle wiggle" aria-hidden="true"><use href="#d-bow"/></svg> Milestones</a><a class="wiggle-p" href="#kit"><svg class="doodle wiggle" aria-hidden="true"><use href="#d-football"/></svg> Game day</a></div></div>
+  <details><summary>Code</summary><pre>&lt;a class=&quot;wiggle-p&quot; href=&quot;#&quot;&gt;Senior sessions
+  &lt;svg class=&quot;doodle wiggle&quot;&gt;&lt;use href=&quot;#d-gradcap&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+<article class="card c-cursor" id="r-cursor">
+  <header><span class="num">10</span><h3>Camera cursor</h3></header>
+  <p class="use">Her camera follows the pointer and clicks. Fun on desktop; leave it off for touch screens and for anyone who prefers a normal cursor.</p>
+  <div class="demo"><div class="stage cur" id="curStage"><span class="hint">Move your pointer here, then click</span></div><label class="tog"><input type="checkbox" id="curOn"> Camera cursor on</label></div>
+  <details><summary>Code</summary><pre>&lt;svg class=&quot;doodle cam-cursor&quot;&gt;&lt;use href=&quot;#d-camera-line&quot;/&gt;&lt;/svg&gt;
+/* follow pointermove with transform: translate(x, y) and call
+   burst(x, y, {ids:[&#x27;sparkle&#x27;], count:4}) on click */</pre><button class="mini" type="button" data-copytext>Copy code</button></details>
+</article>
+</div>
+  </div>
+</section>
+
+<section class="sec" id="use">
+  <div class="wrap">
+    <div class="eyebrow">Where to use them</div>
+    <h2>Ideas for <em>putting them to work.</em></h2>
+    <p class="lede" style="margin-bottom:28px">Start with two or three, not all of them. A little goes a long way.</p>
+    <div class="uses">
+      <div><h3>On the website</h3><p>Sketch-on icons for the four steps, the ticker under the hero, the tap-the-camera section, and the heart burst on every "Check my dates" button.</p></div>
+      <div><h3>On Instagram</h3><p>Use the SVGs as stickers on Stories, a camera doodle on highlight covers, and the ticker idea as a looping Reel banner for "Now booking 2027 &amp; 2028".</p></div>
+      <div><h3>In her welcome guide</h3><p>Peach, magnolia and the camera sketch make good section markers in the PDF she sends after an inquiry, so everything feels like one brand.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="doodles.js"></script>
+<script>
+(function(){
+  var toast = document.getElementById('toast'), tt;
+  function say(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
+  function copy(text, ok){
+    try{ navigator.clipboard.writeText(text).then(function(){ say(ok); },function(){ say('Copy blocked. Select the text and copy it.'); }); }
+    catch(e){ say('Copy blocked. Select the text and copy it.'); }
+  }
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-copy]');
+    if(c){ fetch(c.getAttribute('data-copy')).then(function(r){ return r.text(); }).then(function(t){ copy(t, 'SVG copied'); }).catch(function(){ say('Could not load that file.'); }); }
+    var ct = e.target.closest('[data-copytext]');
+    if(ct){ copy(ct.parentNode.querySelector('pre').textContent, 'Code copied'); }
+    var rp = e.target.closest('[data-replay]');
+    if(rp){ replayDraw(rp.querySelector('.doodle')); }
+  });
+
+  /* doodle set controls */
+  var set = document.getElementById('set'), doods = set.querySelectorAll('.doodle');
+  document.querySelectorAll('.sw button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.sw button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      set.style.color = b.dataset.c; set.classList.toggle('dark', !!b.dataset.dark);
+    });
+  });
+  document.getElementById('sw').addEventListener('input', function(e){ set.style.setProperty('--sw', e.target.value); });
+  document.getElementById('fillT').addEventListener('change', function(e){
+    doods.forEach(function(d){ d.classList.toggle('fill', e.target.checked); });
+  });
+  document.getElementById('wobT').addEventListener('change', function(e){
+    doods.forEach(function(d){ d.classList.toggle('wob', e.target.checked); });
+  });
+  document.getElementById('replayAll').addEventListener('click', function(){
+    doods.forEach(function(d,i){ d.style.setProperty('--delay', (i*0.04)+'s'); replayDraw(d); });
+  });
+
+  /* recipes */
+  document.querySelectorAll('[data-rp]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.rp;
+      if(k==='sketch'){ document.querySelectorAll('#r-sketch .draw').forEach(replayDraw); }
+      if(k==='uline'){ replayDraw(document.querySelector('#r-uline .draw')); }
+      if(k==='iris'){
+        var im = document.getElementById('irisImg'), ap = document.getElementById('irisAp');
+        im.classList.remove('go'); ap.classList.remove('go'); void im.offsetWidth; im.classList.add('go'); ap.classList.add('go');
+      }
+    });
+  });
+
+  initSnap(document.getElementById('libSnap'), [
+    {src:'images/p1.jpg',place:'Fayetteville, GA'},{src:'images/p2.jpg',place:'Newnan, GA'},{src:'images/p3.jpg',place:'Sharpsburg, GA'},
+    {src:'images/p4.jpg',place:'Senoia, GA'},{src:'images/p5.jpg',place:'Newnan, GA'},{src:'images/p6.jpg',place:'Tyrone, GA'},
+    {src:'images/p8.jpg',place:'Sharpsburg, GA'},{src:'images/p10.jpg',place:'Newnan, GA'}
+  ]);
+
+  /* camera cursor */
+  var stage = document.getElementById('curStage'), on = document.getElementById('curOn'), cur = null;
+  function mk(){
+    if(cur) return cur;
+    cur = AS.useSvg('d-camera-line','doodle cam-cursor'); cur.style.opacity = 0; document.body.appendChild(cur); return cur;
+  }
+  on.addEventListener('change', function(){
+    stage.classList.toggle('on', on.checked);
+    if(on.checked){ mk(); } else if(cur){ cur.style.opacity = 0; }
+  });
+  stage.addEventListener('pointermove', function(e){ if(!on.checked) return; mk(); cur.style.opacity = 1; cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px'; });
+  stage.addEventListener('pointerleave', function(){ if(cur) cur.style.opacity = 0; });
+  stage.addEventListener('click', function(e){
+    if(!on.checked) return;
+    cur.classList.remove('click'); void cur.getBoundingClientRect(); cur.classList.add('click');
+    burst(e.clientX, e.clientY, {ids:['sparkle','star'], count:5});
+  });
+})();
+</script>
+</body>
+</html>
