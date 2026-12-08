@@ -11,3 +11,4 @@ Testing grounds for Palace & Facet client sites.
 | Big Dawg Tree Service | [`big-dawg-tree-service/`](./big-dawg-tree-service/) |
 | Allison Sharpe Photography | [`allison-sharpe-photography/`](./allison-sharpe-photography/) |
 | DH Technology & Security | [`dh-technology-security/`](./dh-technology-security/) |
+| OSS Tactical | [`oss-tactical/`](./oss-tactical/) |
