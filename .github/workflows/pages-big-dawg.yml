@@ -3,7 +3,7 @@ name: Deploy previews to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["big-dawg-tree-service/**", "allison-sharpe-photography/**", "dh-technology-security/**", "oss-tactical/**", ".github/workflows/pages-big-dawg.yml"]
+    paths: ["big-dawg-tree-service/**", "allison-sharpe-photography/**", "dh-technology-security/**", "oss-tactical/**", "design-previews/**", ".github/workflows/pages-big-dawg.yml"]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,7 @@ jobs:
           cp -r allison-sharpe-photography/. _site/allison-sharpe/
           cp -r dh-technology-security/. _site/dh-technology/
           cp -r oss-tactical/. _site/oss-tactical/
+          cp -r design-previews/. _site/
       - uses: actions/configure-pages@v5
         with:
           enablement: true

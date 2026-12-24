@@ -13,6 +13,10 @@ Testing grounds for Palace & Facet client sites.
 | DH Technology & Security | [`dh-technology-security/`](./dh-technology-security/) |
 | OSS Tactical | [`oss-tactical/`](./oss-tactical/) |
 
+## Design previews
+
+[`design-previews/`](./design-previews/) holds redesign ideas made by Palace & Facet. These businesses are not clients and did not commission the work. Every page is labeled as a design preview, carries noindex, and has forms that send nothing. If an owner asks for a page to come down, delete its folder and push.
+
 ## Standard setup for new client launches
 
 The public preview and the live site have different jobs. Leave the tracking key out of previews. Use the confirmed sign-in email to find or create one client in Palace & Facet Command Center. The Website tab shows the workspace's installation script and status.
