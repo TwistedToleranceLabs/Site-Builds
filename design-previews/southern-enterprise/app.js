@@ -1,65 +1,97 @@
-(() => {
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const sec = $('#scale'), n = x => Math.round(x).toLocaleString('en-US');
-  const words = { park: a => { const c = Math.max(1, Math.round(a / 162)); return c + (c === 1 ? ' parking space' : ' parking spaces'); }, tennis: a => { const t = Math.round(a / 280.8) / 10; return t < .1 ? 'a corner of a tennis court' : t + (t === 1 ? ' tennis court' : ' tennis courts'); } };
-
-  /* measure in */
-  $$('[data-set]').forEach(b => b.addEventListener('click', () => {
-    const m = b.dataset.set; sec.dataset.m = m;
-    sec.classList.remove('sw'); void sec.offsetWidth; sec.classList.add('sw');
-    $$('[data-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $$('.ct').forEach(c => { c.textContent = c.dataset[m]; });
-    show();
-  }));
-
-  /* your slab */
-  const lot = $('#lot'), mine = $('#mine'), grip = $('#grip'), len = $('#len'), wid = $('#wid');
-  let L = 80, B = 40;
-  const ft = () => $('.slab').getBoundingClientRect().width / 118.32;
-  const room = () => { const f = ft(), r = lot.getBoundingClientRect(), o = innerWidth > 560 ? 20 : 8; return [Math.floor(r.width / f - o), Math.floor(r.height / f - o)]; };
-  const fleet = $('#fleet'); fleet.querySelectorAll('use').forEach(u => u.remove());
-  const trucks = yd => {
-    const t = Math.max(1, Math.ceil(yd / 10)), k = Math.min(18, t), have = fleet.querySelectorAll('use');
-    $('#loads').textContent = `That’s around ${t} mixer ${t === 1 ? 'load' : 'loads'} at 10 yards each.`;
-    for (let i = have.length - 1; i >= k; i--) have[i].remove();
-    for (let i = have.length; i < k; i++) { const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#mx'); u.setAttribute('x', i * 73.5); u.setAttribute('class', 'in-t'); fleet.append(u); }
-  };
-  const show = () => {
-    const [mx, my] = room(), a = L * B, fits = L <= mx && B <= my;
-    const k = fits ? 1 : Math.min(mx / L, my / B);
-    mine.style.setProperty('--l', L * k); mine.style.setProperty('--b', B * k);
-    $('#sf').textContent = n(a) + ' SF';
-    trucks(Math.round(a / 81));
-    const s = $('#says'); s.textContent = '';
-    const b = document.createElement('b'); b.textContent = n(a) + ' SF'; s.append(b, ` is about ${words[sec.dataset.m](a)}. At four inches thick you’d need around ${n(a / 81)} cubic yards, before waste.` + (fits ? '' : ' It’s too big for this screen, so we shrank the drawing.'));
-  };
-  const set = (l, b, typed) => { L = Math.max(8, Math.min(400, Math.round(l) || 8)); B = Math.max(8, Math.min(400, Math.round(b) || 8)); if (!typed) { len.value = L; wid.value = B; } show(); };
-  [len, wid].forEach(i => { i.addEventListener('input', () => set(+len.value, +wid.value, true)); i.addEventListener('change', () => set(+len.value, +wid.value)); });
-  grip.addEventListener('pointerdown', e => {
-    e.preventDefault(); grip.focus({ preventScroll: true }); grip.setPointerCapture(e.pointerId);
-    const r = mine.getBoundingClientRect(), f = ft(), dx = e.clientX - r.right, dy = e.clientY - r.bottom;
-    const mv = m => { const [mx, my] = room(); set(Math.min(mx, (m.clientX - dx - r.left) / f), Math.min(my, (m.clientY - dy - r.top) / f)); };
-    const up = () => { grip.removeEventListener('pointermove', mv); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up); };
-    grip.addEventListener('pointermove', mv); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
-  });
-  grip.addEventListener('keydown', e => {
-    const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (!d) return;
-    e.preventDefault(); const k = e.shiftKey ? 10 : 2; set(L + d[0] * k, B + d[1] * k);
-  });
-  addEventListener('resize', show); show();
-  $('#ask').addEventListener('click', () => { $('#z').value = `${L} x ${B} ft, ${n(L * B)} SF`; });
-
-  const menu = $('.dock details'); menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
-  menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.firstElementChild.focus(); } });
-
-  /* form */
-  const form = $('form'), note = $('.note');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const need = [...form.elements].filter(i => i.required), bad = need.filter(i => !i.value.trim() || !i.checkValidity());
-    need.forEach(i => i.setAttribute('aria-invalid', bad.includes(i)));
-    note.classList.toggle('ok', !bad.length);
-    if (bad.length) { note.textContent = 'Still need: ' + bad.map(i => i.labels[0].textContent.toLowerCase()).join(', ') + '.'; bad[0].focus(); return; }
-    note.textContent = `Thanks, ${$('#n').value.trim().split(/\s+/)[0]}. This is a design preview, so nothing was sent. Call SEG at 404-434-0423.`; note.focus();
-  });
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)'),table=$('#table'),sets=$('#sets'),sum=$('.sum'),jobs=$$('#table .job:not(.sum)'),all=[...jobs,...$$('.set',sets)];
+const after=()=>[...$$('.job'),$('#sets h3'),...$$('main>.sheet:not(.first,#jobs)')];
+const ease='cubic-bezier(.2,.8,.2,1)';
+// Measure, change, measure again, then slide everything from where it was.
+function move(change,ms){
+  if(still.matches){change();return}
+  const els=after(),was=new Map(els.map(e=>[e,e.hidden||!e.getClientRects().length?null:e.getBoundingClientRect().top]));
+  els.forEach(e=>e.getAnimations().forEach(a=>a.id==='move'&&a.cancel()));
+  change();
+  const H=innerHeight;
+  for(const [e,t] of was){
+    if(!e.getClientRects().length)continue;
+    const n=e.getBoundingClientRect().top;
+    if(t===null){if(n<H)e.animate([{opacity:0},{opacity:1}],{duration:260,id:'move'});continue}
+    const d=t-n;
+    if(Math.abs(d)<1||(n>H&&t>H)||(n<-H&&t<-H))continue;
+    e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:ms,easing:ease,id:'move'});
+  }
+}
+// Open and close a line
+function set(job,open){job.classList.toggle('open',open);$('[aria-expanded]',job).setAttribute('aria-expanded',open)}
+function toggle(job){
+  const open=!job.classList.contains('open');
+  move(()=>set(job,open),480);
+}
+all.filter(j=>$('[aria-expanded]',j)).forEach(j=>{
+  set(j,false);
+  $('.line',j).addEventListener('click',()=>{if(!String(getSelection()))toggle(j)});
+});
+set($('.set',sets),true);
+// Sort
+let key='size',dir=-1,kind='all';
+const val={size:j=>+j.dataset.size,name:j=>j.dataset.name,place:j=>j.dataset.place};
+const cmp=(a,b)=>typeof a==='string'?a.localeCompare(b):a-b;
+function order(){
+  const s=[...jobs].sort((a,b)=>{
+    if(key==='size'){const A=+a.dataset.size,B=+b.dataset.size;if(!A||!B)return(!A)-(!B)}
+    return dir*cmp(val[key](a),val[key](b))||jobs.indexOf(a)-jobs.indexOf(b)});
+  s.forEach(j=>table.insertBefore(j,sum));
+}
+const label={size:['smallest first','largest first'],name:['by job, A to Z','by job, Z to A'],place:['by place, A to Z','by place, Z to A']};
+const say=t=>{$('#say').textContent=t};
+$$('[data-key]').forEach(h=>$('button',h).addEventListener('click',()=>{
+  const k=h.dataset.key;
+  dir=k===key?-dir:k==='size'?-1:1;key=k;
+  $$('[data-key]').forEach(x=>x===h?x.setAttribute('aria-sort',dir>0?'ascending':'descending'):x.removeAttribute('aria-sort'));
+  const f=document.activeElement;move(order,520);f&&f.focus({preventScroll:true});
+  say('Sorted '+label[k][dir>0?0:1]+'.');
+}));
+// Filter
+const fig=(n,u)=>`<span><span class="n">${n.toLocaleString('en-US')}</span><span class="u">${u}</span></span>`;
+$$('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  kind=b.dataset.f;
+  $$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  move(()=>{
+    jobs.forEach(j=>j.hidden=kind!=='all'&&j.dataset.kind!==kind);sets.hidden=kind==='commercial';
+    const on=jobs.filter(j=>!j.hidden),t=u=>on.reduce((n,j)=>n+(j.dataset.unit===u?+j.dataset.size:0),0),m=on.filter(j=>+j.dataset.size).length,c=on.length-m;
+    $('#cnt').textContent=[m&&m+' measured jobs',c&&c+' communities'].filter(Boolean).join(', ');
+    $('#tot').innerHTML=t('SF')?fig(t('SF'),'SF')+fig(t('LF'),'LF'):'';
+  },420);
+  say('Showing '+$('#cnt').textContent+'.');
+}));
+// The next line: size and yards
+const z=$('#z'),un=$('#un'),calc=$('#calc'),idle=calc.textContent;
+const num=()=>+z.value.replace(/\D/g,'');
+function work(){
+  const n=num();z.value=n?n.toLocaleString('en-US'):'';
+  z.classList.toggle('long',z.value.length>6);
+  if(!n){calc.textContent=idle;return}
+  const y=v=>`<b>${Math.max(1,Math.round(v)).toLocaleString('en-US')}</b>`;
+  calc.innerHTML=un.value==='SF'?`At four inches that’s about ${y(n/3/27)} cubic yards, at six inches ${y(n/2/27)}, before waste.`:`As an eight-inch wall eight feet high, that’s about ${y(n*8*2/3/27)} cubic yards, before footing and waste.`;
+}
+z.addEventListener('input',work);un.addEventListener('change',work);
+$$('[data-bid]').forEach(b=>b.addEventListener('click',()=>{
+  const [n,u]=b.dataset.bid.split(',');un.value=u;z.value=n;work();
+  $('[name=k][value=Commercial]').checked=true;
+  $('#bid').scrollIntoView({behavior:still.matches?'auto':'smooth'});$('#j').focus({preventScroll:true});
+}));
+// Request
+const form=$('form'),done=$('.done');
+const err=(i,t)=>{$('#'+i+'-e').textContent=t;$('#'+i).setAttribute('aria-invalid',!!t);return t};
+form.addEventListener('submit',e=>{
+  e.preventDefault();done.textContent='';
+  const p=$('#p').value.replace(/\D/g,''),m=$('#e').value.trim();
+  const a=err('n',$('#n').value.trim()?'':'We need a name to call back.');
+  const c=err('p',p.length>=10||/^\S+@\S+\.\S+$/.test(m)?'':'Leave a phone number or an email.');
+  if(a||c){$(a?'#n':'#p').focus();return}
+  done.innerHTML='This is a design preview, so nothing was sent. For a bid, call <a href="tel:+14044340423">404-434-0423</a>.';done.focus();
+});
+['n','p','e'].forEach(i=>$('#'+i).addEventListener('input',()=>err(i==='n'?'n':'p','')));
+// Which column we are under
+const nav=$$('.cols a[href^="#"]'),secs=nav.map(a=>$(a.hash));
+let q=0;const mark=()=>{q=0;let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});if(scrollY<40)c=-1;nav.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',()=>{q||(q=requestAnimationFrame(mark))},{passive:true});mark();
 })();
