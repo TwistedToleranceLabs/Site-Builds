@@ -105,13 +105,13 @@ const loops=['M9 27C3 14 26 4 54 5S98 12 96 24 66 43 40 42 3 35 6 20 34 2 62 4',
 $$('.inside .pick').forEach((s,i)=>{
   const b=D.createElement('button'),name=s.textContent;b.type='button';b.className='pick';b.setAttribute('aria-pressed','false');
   b.innerHTML=`${s.innerHTML}<svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${loops[i%3]}"/></svg>`;
-  s.replaceWith(b);b.addEventListener('click',()=>{picks.has(b)?picks.delete(b):picks.set(b,name);draw()});
+  s.replaceWith(b);b.addEventListener('click',()=>{picks.has(name)?picks.delete(name):picks.set(name,b);draw()});
 });
 function draw(){
-  $$('.inside button.pick').forEach(b=>b.setAttribute('aria-pressed',picks.has(b)));
+  $$('.inside button.pick').forEach(b=>b.setAttribute('aria-pressed',picks.has(b.textContent)));
   const n=picks.size;chip.hidden=!n;chip.textContent=n+' circled';$('.how').hidden=!!n;$('.sum').hidden=$('.wipe').hidden=!n;
   $('.slip h2').textContent=n?'Read us this':'What’ll it be?';
-  list.replaceChildren(...[...picks].map(([b,name])=>{const li=D.createElement('li'),x=D.createElement('button');li.append(name,x);x.type='button';x.textContent='×';x.setAttribute('aria-label','Take off '+name);x.onclick=()=>{picks.delete(b);draw();(list.querySelector('button')||chip).focus?.({preventScroll:true})};return li}));
+  list.replaceChildren(...[...picks].map(([name])=>{const li=D.createElement('li'),x=D.createElement('button');li.append(name,x);x.type='button';x.textContent='×';x.setAttribute('aria-label','Take off '+name);x.onclick=()=>{picks.delete(name);draw();(list.querySelector('button')||chip).focus?.({preventScroll:true})};return li}));
 }
 $('.wipe').addEventListener('click',()=>{picks.clear();draw()});
 })();

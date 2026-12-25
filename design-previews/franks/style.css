@@ -251,3 +251,11 @@ html:not(.js) .parts{flex-wrap:wrap;margin:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glint{display:none}*{transition:none!important}}
 @media print{.edge,.cover,.fold,.change,.tip{display:none!important}.rest{opacity:1!important}body{background:none}}
 @media (min-width:1280px){#salads .cut,#burgers .cut{width:320px}.brk{break-before:column}}
+/* prices, hours and the longer menu */
+.note{font-variant-numeric:lining-nums tabular-nums}.pledge .price{font-weight:700;margin-top:2px}
+.hours{width:100%;margin:16px 0 12px;font-size:18px}.hours div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.hours dt{font-weight:600}.hours dd{margin:0;white-space:nowrap}
+.sub{margin-top:26px;font-size:42px}.lead+.dishes{margin-top:12px}.sub+.dishes{margin-top:8px}
+@media (min-width:1280px){.parts{gap:0}.parts i{width:6px}.fold{gap:12px;padding:0 26px}.parts a,.shut{font-size:18px;padding:10px 7px 9px}}
+@media (min-width:1280px) and (max-width:1390px){.home{font-size:28px}.parts a,.shut{font-size:16.5px;padding:10px 6px 9px}.fold .tel{font-size:21px}}
+@media (max-width:1279.9px){.js .parts{max-height:calc(100svh - 90px);overflow-y:auto}.js .parts a,.js .shut{padding:9px 12px}}
+@media (max-width:479.9px){.hours{font-size:16.5px}}
