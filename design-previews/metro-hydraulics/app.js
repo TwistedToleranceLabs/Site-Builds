@@ -1,78 +1,138 @@
 (() => {
   const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const stage = $('#stage'), ram = $('#ram'), oil = $('#cap-oil'), door = $('.door');
-  const STROKE = 465, HH = () => $('.head').offsetHeight;
-  const wide = matchMedia('(min-width:901px) and (min-height:600px) and (max-aspect-ratio:22/10)'), calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const arts = $$('.tabs article');
-  let ext = -1;
+  const track = $('.track'), pin = $('.pin'), run = $('.run'), mark = $('.mark');
+  const wide = matchMedia('(min-width:761px) and (min-height:540px) and (max-height:1500px) and (prefers-reduced-motion:no-preference)');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const links = $$('#stops a'), stops = links.map(a => document.getElementById(a.hash.slice(1)));
+  const pics = $$('.run img[loading=lazy]');
+  const RATE = 1.2;                       // sideways travel for each pixel scrolled
+  let bench = false, travel = 0, x = 0, at = [], lab = [], now = -1;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const left = el => el.getBoundingClientRect().left - run.getBoundingClientRect().left;
 
-  const setStroke = t => {
-    t = Math.max(0, Math.min(1, t)); if (t === ext) return; ext = t;
-    const x = STROKE * t;
-    ram.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
-    oil.setAttribute('width', x.toFixed(1));
-    door.style.transform = `translateX(${x / 1440 * innerWidth}px)`;
+  const setNow = i => {
+    if (i === now) return; now = i;
+    links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    $('.now span').textContent = links[i].textContent;
   };
-  const pick = part => {
-    arts.forEach(a => { const on = a.dataset.part === part; a.classList.toggle('on', on); a.querySelector('button').setAttribute('aria-pressed', on); });
-    $$('.part').forEach(p => p.classList.toggle('on', p.dataset.part === part));
-    $$('[data-l]').forEach(p => p.classList.toggle('on', p.dataset.l === part));
-  };
-  const travel = () => stage.offsetHeight - (innerHeight - HH());
-  const open = () => { if (root.classList.contains('run') && ext < .98) scrollTo({ top: stage.offsetTop - HH() + travel() * .86, behavior: 'smooth' }); };
 
   const draw = () => {
-    if (calm.matches) return setStroke(1);
-    const r = stage.getBoundingClientRect();
-    if (wide.matches) return setStroke((HH() - r.top) / (travel() * .84));
-    // upright drawing: the rod runs out while the parts list goes by
-    const c = $('.parts').getBoundingClientRect(), view = innerHeight - HH();
-    setStroke((view * .55 - (c.top - HH())) / Math.max(1, c.height - view * .45));
-    const mid = innerHeight * .45;
-    let best = arts[0]; arts.forEach(a => { if (a.getBoundingClientRect().top < mid) best = a; });
-    if (!best.classList.contains('on')) pick(best.dataset.part);
+    if (!bench) {
+      const y = innerHeight * .45; let i = 0, top = -1e9;
+      stops.forEach((s, k) => { const t = s.getBoundingClientRect().top; if (t < y && t > top + 4) { i = k; top = t; } });
+      setNow(i);
+      mark.style.setProperty('--p', clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight), 0, 1));
+      return;
+    }
+    x = clamp(scrollY * RATE, 0, travel);
+    run.style.transform = `translate3d(${-x.toFixed(2)}px,0,0)`;
+    // the nut sits right under a stop's name when the bench is at that stop, and slides between them in step with the travel
+    let i = 0; while (i < at.length - 2 && x >= at[i + 1]) i++;
+    const t = clamp((x - at[i]) / Math.max(1, at[i + 1] - at[i]), 0, 1), a = lab[i], b = lab[i + 1], thin = !a[1];
+    mark.style.transform = thin ? `translateX(${(innerWidth - 120) * x / travel}px) scaleX(1.2)` : `translateX(${a[0] + (b[0] - a[0]) * t}px) scaleX(${(a[1] + (b[1] - a[1]) * t) / 100})`;
+    setNow(t > .5 ? i + 1 : i);
+    const far = x + innerWidth * 2.6;
+    pics.forEach(p => { if (p.loading === 'lazy' && p._x < far) p.loading = 'eager'; });
   };
-  const mode = () => { root.classList.toggle('wide', wide.matches); root.classList.toggle('run', wide.matches && !calm.matches); ext = -1; draw(); };
 
-  pick('barrel'); mode();
-  let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; draw(); }); } }, { passive: true });
-  addEventListener('resize', mode); calm.addEventListener('change', mode);
-
-  arts.forEach(a => a.querySelector('button').addEventListener('click', () => { pick(a.dataset.part); }));
-  arts.forEach(a => a.querySelector('button').addEventListener('focus', open));
-  $$('.cyl [data-part],.cyl [data-l]').forEach(p => p.addEventListener('click', () => {
-    const id = p.dataset.part || p.dataset.l; pick(id);
-    if (wide.matches) open(); else arts.find(a => a.dataset.part === id).scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
-  }));
-
-  const rail = $('.rail'), go = $$('[data-go]');
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { rail.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '900px' }).observe(rail);
-  const ends = () => { go[0].disabled = rail.scrollLeft < 8; go[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8; };
-  go.forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: b.dataset.go * rail.clientWidth * .6, behavior: calm.matches ? 'auto' : 'smooth' })));
-  rail.addEventListener('scroll', ends, { passive: true }); ends();
-
-  /* push = bore area x pressure */
-  const bore = $('#boresize'), psi = $('#psi'), n = x => x.toLocaleString('en-US');
-  const push = () => {
-    const b = +bore.value, p = +psi.value, lb = Math.PI / 4 * b * b * p, t = lb / 2000, k = Math.max(1, Math.round(lb / 5000));
-    $('#tons').textContent = t < 100 ? t.toFixed(1) : Math.round(t); $('#pist').style.setProperty('--b', b);
-    $('#bv').textContent = b + ' in.'; $('#pv').textContent = n(p) + ' PSI';
-    bore.setAttribute('aria-valuetext', b + ' inches'); psi.setAttribute('aria-valuetext', n(p) + ' PSI');
-    $('#fsay').textContent = `${b === 8 || b === 11 || b === 8.5 || b === 11.5 ? "An" : "A"} ${b} inch bore at ${n(p)} PSI pushes about ${n(Math.round(lb / 100) * 100)} pounds, which is like picking up ${k > 1 ? k + ' trucks at 5,000 pounds apiece' : 'one small truck'}.`;
+  const measure = () => {
+    const was = bench && travel ? x / travel : null;
+    bench = wide.matches; root.classList.toggle('bench', bench);
+    if (!bench) { run.style.transform = ''; mark.style.transform = ''; track.style.removeProperty('--len'); draw(); return; }
+    travel = Math.max(1, run.scrollWidth - innerWidth);
+    track.style.setProperty('--len', travel / RATE + innerHeight + 'px');
+    at = stops.map((el, i) => i === stops.length - 1 ? travel : clamp(place(el), 0, travel)); pics.forEach(p => { p._x = left(p); });
+    const nav = $('.bar').getBoundingClientRect().left;
+    lab = links.map(l => { const r = l.getBoundingClientRect(); return [r.left - nav, r.width]; });
+    if (was !== null) scrollTo({ top: was * travel / RATE, behavior: 'instant' });
+    draw();
   };
-  [bore, psi].forEach(i => i.addEventListener('input', push)); push();
-  $('#use').addEventListener('click', () => { const m = $('#m'), line = `${bore.value} inch bore, ${n(+psi.value)} PSI. `; m.value = line + m.value.replace(/^[\d.]+ inch bore, [\d,]+ PSI\. /, ''); $('form').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); m.focus({ preventScroll: true }); });
 
-  const menu = $('.dock details'); menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
-  menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.firstElementChild.focus(); } });
+  const goX = (v, smooth = true) => scrollTo({ top: clamp(v, 0, travel) / RATE, behavior: smooth ? 'smooth' : 'instant' });
+  const place = el => { const l = left(el), w = el.getBoundingClientRect().width; return el.classList.contains('alone') || w < innerWidth && parseFloat(getComputedStyle(el).marginLeft) > 8 ? l - innerWidth * .08 : Math.max(0, l - 24); };
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const el = document.getElementById(a.hash.slice(1)); menu(false);
+    if (!bench || !el) return;
+    e.preventDefault(); history.replaceState(null, '', a.hash); goX(place(el));
+  });
+
+  // left and right arrow keys step from one thing on the bench to the next
+  const things = $$('.run .ph, .run .wall');
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') menu(false);
+    if (!bench || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); const at = things.map(left);
+    const to = d > 0 ? at.find(v => v > x + 4) : at.filter(v => v < x - 4).pop();
+    goX(to ?? (d > 0 ? travel : 0));
+  });
+
+  // tabbing to something off screen brings it into view
+  run.addEventListener('focusin', e => {
+    if (!bench) return; const r = e.target.getBoundingClientRect();
+    if (r.left < 24 || r.right > innerWidth - 24) goX(x + r.left - innerWidth * .3);
+  });
+
+  // sideways trackpad
+  pin.addEventListener('wheel', e => {
+    if (!bench || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); scrollBy({ top: e.deltaX / RATE, behavior: 'instant' });
+  }, { passive: false });
+
+  // pull it along by hand (mouse on a picture, or a sideways swipe)
+  let hold = null, glide = 0;
+  pin.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(glide);
+    if (!bench || e.button || /^(INPUT|TEXTAREA|BUTTON)$/.test(e.target.tagName)) return;
+    if (e.pointerType === 'mouse' && e.target.tagName !== 'IMG') return;
+    hold = { id: e.pointerId, x: e.clientX, v: 0, t: e.timeStamp, on: false };
+  });
+  addEventListener('pointermove', e => {
+    if (!hold || e.pointerId !== hold.id) return;
+    const dx = hold.x - e.clientX; if (!hold.on && Math.abs(dx) < 6) return;
+    if (!hold.on) { hold.on = true; pin.classList.add('pulling'); }
+    hold.v = .7 * dx / Math.max(1, e.timeStamp - hold.t) + .3 * hold.v; hold.x = e.clientX; hold.t = e.timeStamp;
+    scrollBy({ top: dx / RATE, behavior: 'instant' });
+  });
+  const let_go = e => {
+    if (!hold || e.pointerId !== hold.id) return;
+    let v = hold.on && e.timeStamp - hold.t < 80 ? hold.v * 16 : 0; hold = null; pin.classList.remove('pulling');
+    const roll = () => { if (Math.abs(v) < .5) return; scrollBy({ top: v / RATE, behavior: 'instant' }); v *= .95; glide = requestAnimationFrame(roll); }; roll();
+  };
+  addEventListener('pointerup', let_go); addEventListener('pointercancel', let_go);
+  addEventListener('wheel', () => cancelAnimationFrame(glide), { passive: true });
+
+  const btn = $('.now');
+  function menu(open) { btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', () => menu(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.way')) menu(false); });
+
+  // slide the nut in its slot
+  const slot = $('.slot'); let sliding = false;
+  const slide = px => {
+    if (!lab[0][1]) return goX(travel * clamp((px - 60) / (innerWidth - 120), 0, 1), false);
+    const mid = lab.map(l => l[0] + l[1] / 2); let i = 0; while (i < mid.length - 2 && px >= mid[i + 1]) i++;
+    goX(at[i] + (at[i + 1] - at[i]) * clamp((px - mid[i]) / (mid[i + 1] - mid[i]), 0, 1), false);
+  };
+  slot.addEventListener('pointerdown', e => { if (!bench || e.button) return; e.preventDefault(); sliding = true; slot.setPointerCapture(e.pointerId); slide(e.clientX); });
+  slot.addEventListener('pointermove', e => sliding && slide(e.clientX));
+  ['pointerup', 'pointercancel'].forEach(n => slot.addEventListener(n, () => { sliding = false; }));
+
+  let q = false; const tick = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; draw(); }); } };
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', measure); wide.addEventListener('change', measure);
+  measure();
+  document.fonts?.ready.then(measure);
+  if (bench && location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => goX(place(el), false)); }
 
   const form = $('form'), note = $('.note');
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const bad = [...form.elements].filter(i => i.required && !i.value.trim());
-    [...form.elements].forEach(i => i.required && i.setAttribute('aria-invalid', bad.includes(i)));
-    note.classList.toggle('ok', !bad.length);
-    if (bad.length) { note.textContent = 'Still need: ' + bad.map(i => i.labels[0].textContent.toLowerCase().replace(/\?$/, '')).join('; ') + '.'; return bad[0].focus(); }
-    note.textContent = `Got it, ${$('#n').value.trim().split(/\s+/)[0]}. This is a design preview, so nothing was sent. Call the shop at (770) 683-0666.`; note.focus();
+    const need = [...form.elements].filter(i => i.required), bad = need.filter(i => !i.value.trim());
+    need.forEach(i => i.setAttribute('aria-invalid', bad.includes(i)));
+    if (bad.length) { const w = bad.map(i => ({ n: 'your name', t: 'a phone number', m: 'what needs fixing' })[i.id]); note.textContent = `We still need ${w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w.at(-1) : w[0]}.`; bad[0].focus(); return; }
+    note.textContent = `Thanks, ${$('#n').value.trim().split(/\s+/)[0]}. This is a design preview, so nothing was sent. Call the shop at (770) 683-0666.`; note.focus();
   });
 })();
