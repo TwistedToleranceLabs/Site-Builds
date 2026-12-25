@@ -1,56 +1,48 @@
 (function(){
-document.documentElement.classList.add('js');
-var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var ol=document.querySelector('.stack ol');
-if(ol){
-  var li=[].slice.call(ol.children),who=document.querySelector('.who'),cur=null;
-  var show=function(l){
-    if(cur)cur.firstElementChild.classList.remove('on');cur=l;l.firstElementChild.classList.add('on');
-    who.querySelector('img').src=l.querySelector('img').src;who.querySelector('b').textContent=l.dataset.n;who.querySelector('span').textContent=l.dataset.y+' years';
+var d=document,$=function(s,r){return(r||d).querySelector(s)},$$=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
+d.documentElement.classList.add('js');
+/* printed once, stays printed */
+$$('.kiss').forEach(function(k){k.addEventListener('animationend',function(){d.documentElement.classList.add('printed')})});
+/* look it up as you type */
+var q=$('#q');
+if(q){
+  var said=$('.said'),az=$('.az'),li=$$('.az li:not(.ini),.dep li'),plain=function(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()};
+  var words=li.map(function(l){var b=$('input',l);return' '+plain(l.textContent+(b?' '+b.dataset.t+' '+b.dataset.d:''))});
+  var look=function(){
+    var t=plain(q.value).split(' ').filter(Boolean).map(function(w){return w.length>3?w.replace(/s$/,''):w}),n=0;
+    li.forEach(function(l,i){var ok=t.every(function(w){return words[i].indexOf(' '+w)>-1||(w.length>2&&words[i].indexOf(w)>-1)});l.hidden=!ok;if(ok)n++});
+    if(az)az.classList.toggle('found',!!t.length);
+    d.body.classList.toggle('looking',!!t.length);
+    $$('.dep').forEach(function(s){s.hidden=!$$('li',s).some(function(l){return!l.hidden})});
+    if(!t.length)said.textContent='';
+    else if(n)said.textContent=n===1?'1 line on the list':n+' lines on the list';
+    else said.innerHTML='That is not on this list. Call the counter at <a class="tel" href="tel:+17702532630">770-253-2630</a> and ask.';
   };
-  var rove=function(l,focus){li.forEach(function(x){x.firstElementChild.tabIndex=x===l?0:-1});if(focus)l.firstElementChild.focus()};
-  li.forEach(function(l){var b=l.firstElementChild;
-    b.addEventListener('click',function(){show(l);rove(l)});b.addEventListener('focus',function(){show(l)});b.addEventListener('mouseenter',function(){show(l)})});
-  ol.addEventListener('keydown',function(e){
-    var a=[].slice.call(ol.children),i=a.indexOf(e.target.closest('li')),k={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:a.length-1}[e.key];
-    if(k===undefined||!a[k])return;e.preventDefault();rove(a[k],true)});
-  rove(li[0]);show(li[0]);
-  var sorts=[].slice.call(document.querySelectorAll('.sort button'));
-  sorts.forEach(function(b){b.addEventListener('click',function(){
-    sorts.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-    var m=b.dataset.s,was=li.map(function(l){return l.offsetTop});
-    li.slice().sort(function(p,q){var d=p.dataset.y-q.dataset.y,n=p.dataset.n.localeCompare(q.dataset.n);return m==='name'?(n||-d):m==='long'?(-d||n):(d||n)}).forEach(function(l){ol.appendChild(l)});
-    rove(ol.firstElementChild);
-    if(!still)li.forEach(function(l,i){var d=was[i]-l.offsetTop;if(d&&l.animate)l.animate([{transform:'translateY('+d+'px)'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,0,.1,1)'})});
-  })});
+  q.addEventListener('input',look);
+  q.form.addEventListener('submit',function(e){e.preventDefault();look();q.blur()});
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';look()}});
+  if(q.value)look();
 }
-var t=document.getElementById('ticket');
-if(t){
-  var box=[].slice.call(document.querySelectorAll('.aisle [type=checkbox]')),lines=t.querySelector('.lines'),none=lines.innerHTML,
-      copy=t.querySelector('.copy'),clr=t.querySelector('.clear'),msg=t.querySelector('.msg'),count=document.querySelector('.float b');
-  var text=function(){var a='',o=[];box.forEach(function(b){if(!b.checked)return;if(b.dataset.a!==a){a=b.dataset.a;o.push((o.length?'\n':'')+a.toUpperCase())}
-    var q=b.parentNode.querySelector('.q').value.trim();o.push('- '+b.dataset.t+(q?': '+q:''))});return 'Materials list for Barnett & Cheeves, 770-253-2630\n\n'+o.join('\n')};
-  var draw=function(){
-    var on=box.filter(function(b){return b.checked}),a='',ul;lines.innerHTML='';count.textContent=on.length;copy.disabled=clr.disabled=!on.length;msg.textContent='';
-    if(!on.length){lines.innerHTML=none;return}
-    on.forEach(function(b){if(b.dataset.a!==a){a=b.dataset.a;var h=document.createElement('h3');h.textContent=a;lines.appendChild(h);ul=document.createElement('ul');lines.appendChild(ul)}
-      var l=document.createElement('li'),s=document.createElement('span'),q=document.createElement('b');s.textContent=b.dataset.t;q.textContent=b.parentNode.querySelector('.q').value;l.appendChild(s);l.appendChild(q);ul.appendChild(l)});
-  };
-  box.forEach(function(b){b.addEventListener('change',draw);b.parentNode.querySelector('.q').addEventListener('input',draw)});
-  copy.addEventListener('click',function(){
-    var s=text(),ok=function(){msg.textContent='Copied. Paste it in a text or read it to us at 770-253-2630.'};
-    var old=function(){var x=document.createElement('textarea');x.value=s;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,old);else old();
-  });
-  clr.addEventListener('click',function(){box.forEach(function(b){b.checked=false;b.parentNode.querySelector('.q').value=''});draw();box[0].focus()});
-  draw();
+/* the list for the counter */
+var bl=$('#blank');
+if(bl){
+  var ul=$('.lines',bl),none=$('.none',bl),msg=$('.msg',bl),tally=$('.tally'),box=$$('.dep input'),keep=[$('.copy',bl),$('.print',bl),$('.clear',bl)],n=0;
+  var count=function(){var c=ul.children.length;none.hidden=!!c;d.body.classList.toggle('listed',!!c);keep.forEach(function(b){b.disabled=!c});$('b',tally).textContent=c;msg.textContent=''};
+  var add=function(text,b){
+    var l=d.createElement('li'),s=d.createElement('span'),i=d.createElement('input'),x=d.createElement('button');n++;
+    s.textContent=text;i.setAttribute('aria-label','How much: '+text);i.placeholder='how much';i.autocomplete='off';x.type='button';x.textContent='×';x.setAttribute('aria-label','Take off: '+text);
+    x.addEventListener('click',function(){if(b)b.checked=false;l.remove();count()});
+    l.append(s,i,x);l._b=b;ul.append(l);count();return l};
+  box.forEach(function(b){b.addEventListener('change',function(){
+    if(b.checked)add(b.dataset.t,b);else{$$('li',ul).forEach(function(l){if(l._b===b)l.remove()});count()}});
+    if(b.checked)add(b.dataset.t,b)});
+  $('.more',bl).addEventListener('submit',function(e){e.preventDefault();var w=$('#w'),v=w.value.trim();if(v){add(v);w.value=''}w.focus()});
+  var text=function(){return'Materials list for Barnett & Cheeves, 770-253-2630\n\n'+$$('li',ul).map(function(l){var a=$('input',l).value.trim();return $('span',l).textContent+(a?': '+a:'')}).join('\n')};
+  keep[0].addEventListener('click',function(){
+    var s=text(),ok=function(){msg.textContent='Copied. Paste it in a text or read it to us.'},old=function(){var t=d.createElement('textarea');t.value=s;d.body.append(t);t.select();var did=false;try{did=d.execCommand('copy')}catch(e){}t.remove();if(did)ok();else msg.textContent='The browser would not copy it. Print it, or read it to us.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,old);else old()});
+  keep[1].addEventListener('click',function(){window.print()});
+  keep[2].addEventListener('click',function(){ul.textContent='';box.forEach(function(b){b.checked=false});count();box[0].focus()});
+  count();
 }
-var f=document.querySelector('form');
-if(f)f.addEventListener('submit',function(e){
-  e.preventDefault();var bad=null;
-  f.querySelectorAll('[required]').forEach(function(i){var x=!i.value.trim();i.setAttribute('aria-invalid',x);if(x&&!bad)bad=i});
-  var m=f.querySelector('.msg');
-  if(bad){m.className='msg';m.textContent='Please fill in: '+f.querySelector('label[for='+bad.id+']').textContent;bad.focus();return}
-  m.className='msg ok';m.textContent='This is a design preview, so nothing was sent. Call the counter at 770-253-2630.';
-});
 })();
