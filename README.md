@@ -17,6 +17,8 @@ Testing grounds for Palace & Facet client sites.
 
 [`design-previews/`](./design-previews/) holds redesign ideas made by Palace & Facet. These businesses are not clients and did not commission the work. Every page is labeled as a design preview, carries noindex, and has forms that send nothing. If an owner asks for a page to come down, delete its folder and push.
 
+To publish a preview at `https://<name>.preview.palacefacet.com`, see [`preview-links/`](./preview-links/). A preview published there has to be taken down there too.
+
 ## Standard setup for new client launches
 
 The public preview and the live site have different jobs. Leave the tracking key out of previews. Use the confirmed sign-in email to find or create one client in Palace & Facet Command Center. The Website tab shows the workspace's installation script and status.

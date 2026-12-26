@@ -20,7 +20,7 @@ To roll back, check out the earlier commit and deploy again. The bucket also kee
 | Piece | Name |
 | --- | --- |
 | Storage (private, versioned) | `palacefacet-branded-previews-316805060762-us-east-2` |
-| CloudFront distribution | DIST_ID (DIST_DOMAIN) |
+| CloudFront distribution | `EQC0MU7KWXQVC` (dfr1rnwozfzho.cloudfront.net) |
 | Address routing | CloudFront function `palacefacet-branded-preview-router`, from `router.js` |
 | Noindex and security headers | CloudFront response headers policy `palacefacet-branded-previews` |
 | Certificate (us-east-1) | `*.preview.palacefacet.com` |
