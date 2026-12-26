@@ -28,3 +28,4 @@ dialog.lb{border:0;padding:0;background:#0c0d0f;max-width:100vw;max-height:100dv
 .go .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,96px)}.go .tel{display:inline-block;font-weight:800;font-size:clamp(36px,4.400vw,64px);letter-spacing:-.04em;line-height:1;text-decoration:none;margin:24px 0}.go address{font-style:normal}
 .foot{background:#071522;color:#dbe7ee}
 @media(max-width:900px){.hero{height:calc(100svh - 110px)}.who .w,.wait .w,.pots .hd,.go .w,.wait li{grid-template-columns:1fr}.wait li{gap:4px}.clk .pm p{font-size:16px}.clk .am p{font-size:16px}}
+/*logo*/.top .logo{display:flex;align-items:center;gap:13px}.top .logo img{height:80px;width:auto;display:block}@media(max-width:900px){.top .logo img{height:62px}}

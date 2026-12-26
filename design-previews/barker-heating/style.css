@@ -31,3 +31,4 @@ h1,h2{font-stretch:112%}.top .logo{font:800 26px/1 var(--disp);font-stretch:112%
 .go .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}.go .tel{display:block;font:800 clamp(38px,4.700vw,70px)/1 var(--disp);letter-spacing:-.05em;text-decoration:none;margin:24px 0}
 .foot{background:var(--ink);color:#fff}
 @media(max-width:900px){.hero{height:auto;min-height:0;padding:30px 0 0}.top .logo{font-size:20px}.hero .t{max-width:none;height:auto;gap:18px}.hero .w{height:auto}.th{position:relative;right:auto;top:auto;translate:0 0;width:92vw;margin:26px auto -26vw}.three .w,.why .w,.fair .hd,.go .w{grid-template-columns:1fr}.sv{grid-template-columns:1fr 1fr}.sv>div{min-height:300px;padding:22px 18px 30px}.sv h3{font-size:23px}}
+/*logo*/.top .logo{display:flex;align-items:center;gap:13px}.top .logo img{height:76px;width:auto;display:block}@media(max-width:900px){.top .logo img{height:58px}}

@@ -32,3 +32,4 @@ body{font-size:19px}.top .logo{font:800 34px/.9 var(--disp);letter-spacing:-.02e
 .faq{background:#fff}.faq .w{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,6vw,96px)}
 .go .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,96px)}.go .big{display:block;font:850 clamp(56px,6.700vw,104px)/.9 var(--disp);letter-spacing:-.045em;text-decoration:none;color:var(--brand);margin:20px 0;white-space:nowrap}
 @media(max-width:900px){.hero .w,.sep .w,.sep li,.fam .w,.wet .w,.faq .w,.go .w{grid-template-columns:minmax(0,1fr)}.hero>img{height:74vw}.wet img{aspect-ratio:1.1}}
+/*logo*/.top .logo{display:flex;align-items:center;gap:13px}.top .logo img{height:56px;width:auto;display:block}@media(max-width:900px){.top .logo img{height:44px}}
