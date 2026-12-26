@@ -4,7 +4,7 @@ body{background:var(--w);color:var(--k);font:400 20px/1.480 "Familjen Grotesk",s
 :focus-visible{outline:4px solid var(--b);outline-offset:4px;border-radius:6px}
 .preview{background:var(--k);color:#c9c6bd}
 .h{position:relative;min-height:calc(100svh - 36px);display:flex;flex-direction:column;overflow:hidden;overflow:clip;padding-top:20px}
-.h header{display:flex;justify-content:space-between;padding:0 3.500vw;font-weight:700;font-size:21px}
+.lg{height:60px;width:auto;mix-blend-mode:multiply;margin:-6px 0}.h header{align-items:center;display:flex;justify-content:space-between;padding:0 3.500vw;font-weight:700;font-size:21px}
 h1{font:400 clamp(38px,5.300vw,88px)/1 "Gasoek One",sans-serif;letter-spacing:-.035em;padding:14px 3.500vw 0}
 .sy{padding:8px 3.500vw 0;font-size:23px;font-weight:500;min-height:2.900em;max-width:32em}
 .h>svg{width:100%;margin-top:auto;display:block;max-height:64vh}
@@ -13,4 +13,4 @@ h1{font:400 clamp(38px,5.300vw,88px)/1 "Gasoek One",sans-serif;letter-spacing:-.
 .a{padding:8vw 3.500vw;display:grid;grid-template-columns:7fr 5fr;gap:6vw}.a h2,.v h2,.end h2{font:400 clamp(34px,5vw,84px)/1.020 "Gasoek One",sans-serif;letter-spacing:-.035em}.a p{font-size:23px;margin-bottom:1em}
 .v{background:var(--g);color:#fff;padding:7vw 3.500vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw}.v li{font-weight:700;font-size:clamp(25px,2.900vw,46px);line-height:1.100;letter-spacing:-.030em;padding:13px 0;border-bottom:2px solid #ffffff55}
 .end{background:var(--o);color:#fff;padding:7vw 3.500vw 5vw}.end h2{font-size:clamp(28px,3.500vw,58px)}.end .tel{display:block;font:400 clamp(44px,11.600vw,194px)/1.150 "Gasoek One",sans-serif;letter-spacing:-.050em}
-@media(max-width:820px){.h{min-height:0}.h>svg{margin-top:20px}.h header{padding:0 5vw;font-size:18px}h1{padding:14px 5vw 0;font-size:39px}.sy{padding:10px 5vw 0;font-size:20px;min-height:5.900em}.h>svg{width:100%;max-height:none}.a,.v{grid-template-columns:1fr;padding:58px 5vw}.end{padding:54px 5vw}}
+@media(max-width:820px){.h{min-height:0}.h>svg{margin-top:20px}.h header{padding:0 5vw;font-size:18px}.lg{height:50px}h1{padding:14px 5vw 0;font-size:39px}.sy{padding:10px 5vw 0;font-size:20px;min-height:5.900em}.h>svg{width:100%;max-height:none}.a,.v{grid-template-columns:1fr;padding:58px 5vw}.end{padding:54px 5vw}}

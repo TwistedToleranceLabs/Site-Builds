@@ -4,7 +4,8 @@ body{background:var(--p);color:var(--k);font:500 22px/1.400 "Saira Condensed",sy
 :focus-visible{outline:3px solid var(--r);outline-offset:4px}
 .preview{background:var(--k);color:#cfd0bd}
 .t{min-height:calc(100svh - 36px);background:repeating-linear-gradient(0deg,#0000 0 3px,#ffffff05 3px 4px),var(--o);padding:20px 3.500vw 34px;display:flex;flex-direction:column;gap:18px;overflow:hidden;overflow:clip}
-.t header{display:flex;justify-content:space-between;color:var(--p);font-weight:700;font-size:24px}
+.t header img{height:78px;width:auto}.t header span{margin-right:auto}
+.t header{background:var(--k);margin:-20px -3.500vw 0;padding:8px 3.500vw 14px;display:flex;align-items:center;gap:26px;color:var(--p);font-weight:700;font-size:24px}
 .f{flex:1;position:relative;background:var(--m);border-radius:4px 10px 10px 10px;padding:30px 34px;margin-top:34px;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.300fr);gap:34px;box-shadow:0 24px 50px #0006}
 .f::before{content:"Clark Brothers. Operation: your roof";position:absolute;left:0;top:-33px;height:34px;background:var(--m);border-radius:10px 26px 0 0;padding:8px 40px 0 20px;font:700 17px/1 "Courier Prime"}
 h1{font:400 clamp(44px,5.400vw,92px)/.940 "Saira Stencil One",sans-serif;letter-spacing:-.010em}
@@ -12,9 +13,9 @@ h1{font:400 clamp(44px,5.400vw,92px)/.940 "Saira Stencil One",sans-serif;letter-
 .hs{display:grid;gap:4px;font:700 19px/1.200 "Courier Prime",monospace}.hs button{display:grid;grid-template-columns:84px 1fr;padding:9px 12px;border-left:7px solid #0002}.hs [aria-pressed=true]{background:var(--p);border-color:var(--r)}
 .ph{background:#fff;padding:14px 14px 18px;transform:rotate(1.200deg);box-shadow:0 10px 24px #0005;align-self:center;position:relative}
 .ph::before{content:"";position:absolute;left:50%;top:-18px;width:34px;height:62px;border:5px solid #8d9296;border-radius:17px;margin-left:-60px}
-.ph svg{width:100%}.ph p{font:400 21px/1.380 "Courier Prime",monospace;margin-top:14px;min-height:5.600em}
-.v{transition:opacity .300s}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:1.700;object-fit:cover;background:#cdd3bd}.ph p{font:400 21px/1.380 "Courier Prime",monospace;margin-top:14px;min-height:5.600em}
+.cw{display:block;width:100%;height:min(62vw,94vh);object-fit:cover;object-position:50% 72%}
 .n{padding:7vw 3.500vw;display:grid;grid-template-columns:7fr 5fr;gap:6vw}.n h2{font:400 clamp(44px,7vw,118px)/.900 "Saira Stencil One",sans-serif;color:var(--o)}.n p{font-size:25px;margin-bottom:.900em}
 .q{background:var(--r);color:#fff;padding:6vw 3.500vw}.q blockquote{margin:0;font:700 clamp(34px,5vw,84px)/1 "Saira Condensed";letter-spacing:-.025em;max-width:17em}.q cite{display:block;font:400 19px "Courier Prime";margin-top:16px}
 .end{background:var(--d);color:var(--p);padding:6vw 3.500vw 5vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw}.end h2{grid-column:1/-1;font:400 clamp(32px,4.200vw,66px)/1 "Saira Stencil One"}.end .tel{display:block;font:400 clamp(40px,5.700vw,98px)/1.050 "Saira Stencil One";color:var(--m)}
-@media(max-width:820px){.t{padding:16px 4vw 24px}.t header{font-size:19px}.f{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:22px}h1{font-size:42px}.f::before{font-size:14px;padding-right:26px}.n{grid-template-columns:1fr;padding:56px 5vw}.q{padding:52px 5vw}.end{grid-template-columns:1fr;padding:52px 5vw}.end .tel{font-size:11.800vw}.hs{font-size:17px}}
+@media(max-width:820px){.t{padding:16px 4vw 24px}.t header{font-size:17px;gap:14px;margin:-16px -4vw 0;padding:6px 4vw 12px}.t header img{height:52px}.cw{height:74vw}.f{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:22px}h1{font-size:42px}.f::before{font-size:14px;padding-right:26px}.n{grid-template-columns:1fr;padding:56px 5vw}.q{padding:52px 5vw}.end{grid-template-columns:1fr;padding:52px 5vw}.end .tel{font-size:11.800vw}.hs{font-size:17px}}

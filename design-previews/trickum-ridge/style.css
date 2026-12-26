@@ -5,7 +5,8 @@ body{background:var(--w);color:var(--n);font:400 20px/1.500 Figtree,system-ui,sa
 .preview{background:var(--n);color:#c0cbe6}
 .x{position:relative;height:calc(100svh - 36px);min-height:640px;background:var(--l);overflow:hidden;overflow:clip;touch-action:pan-y;cursor:none}
 .x header{position:absolute;left:3.500vw;right:3.500vw;top:20px;display:flex;justify-content:space-between;font-weight:800;font-size:21px;z-index:3}
-.x h1{position:absolute;left:3.500vw;top:66px;font:400 clamp(46px,6.800vw,114px)/.920 "Lilita One",cursive;letter-spacing:-.020em;color:var(--v);z-index:0}
+.x header{align-items:center}.x header img{height:64px;width:auto}
+.x h1{position:absolute;left:3.500vw;top:98px;font:400 clamp(46px,6.800vw,114px)/.920 "Lilita One",cursive;letter-spacing:-.020em;color:var(--v);z-index:0}
 .x>svg{position:absolute;left:50%;bottom:0;width:min(1200px,150vw);transform:translateX(-50%)}
 .ry{clip-path:circle(var(--q,150px) at var(--x,60%) var(--y,60%))}
 .fr{position:absolute;left:var(--x,60%);top:var(--y,60%);width:calc(var(--q,150px)*2);height:calc(var(--q,150px)*2);transform:translate(-50%,-50%);border-radius:50%;border:12px solid var(--n);box-shadow:0 18px 44px #101c3866;pointer-events:none}
@@ -16,4 +17,4 @@ body{background:var(--w);color:var(--n);font:400 20px/1.500 Figtree,system-ui,sa
 .s dl{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}.s dt{font:400 30px/1.050 "Lilita One";color:var(--v)}.s dd{margin:6px 0 0}
 .h{background:var(--v);color:#fff;padding:6vw 3.500vw;display:flex;flex-wrap:wrap;gap:24px 6vw;font-size:22px}.h b{display:block;font:400 clamp(34px,4vw,62px)/1 "Lilita One"}
 .end{padding:7vw 3.500vw 5vw;background:var(--n);color:#fff}.end .tel{display:block;font:400 clamp(58px,14.600vw,240px)/1.050 "Lilita One",cursive;letter-spacing:-.040em;color:var(--x)}
-@media(max-width:820px){.x{height:calc(100svh - 54px)}.x header{font-size:16px;top:16px}.x h1{top:58px;font-size:49px}.x>svg{bottom:120px}.x .n{left:5vw;right:5vw;font-size:18px}.s{grid-template-columns:1fr;padding:60px 5vw}.s dl{grid-template-columns:1fr}.h,.end{padding:52px 5vw}}
+@media(max-width:820px){.x{height:calc(100svh - 54px)}.x header{font-size:16px;top:16px}.x header img{height:46px}.x h1{top:74px;font-size:49px}.x>svg{bottom:120px}.x .n{left:5vw;right:5vw;font-size:18px}.s{grid-template-columns:1fr;padding:60px 5vw}.s dl{grid-template-columns:1fr}.h,.end{padding:52px 5vw}}
