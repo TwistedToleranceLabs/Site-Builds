@@ -1,0 +1,19 @@
+const H=document.querySelector('.h'),c=document.querySelector('canvas'),x=c.getContext('2d'),R=document.querySelector('.rm'),s=document.querySelector('[role=status]'),T=document.querySelector('.tx'),h1=T.querySelector('h1'),hm=document.querySelector('.hm'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Q=[['img/a.webp','A clubhouse kitchen with a dark island and a teal tile wall'],['img/b.webp','A game room with pool table and shuffleboard under timber trusses'],['img/c.webp','A marble bathroom with a tub under a bay window']];
+const P=[['#8a8f4a','#79803e','#c9a24a','#a4532c'],['#d98a4a','#c97838','#f0d9a0','#7a3d1c'],['#e3a3ad','#d88f9b','#fff0f0','#5d8f86']];
+let W,V,D,z,G=[],F=[],k=0,hits=0,raf=0,done=0;
+function tile(q,X,Y,a){x.save();x.translate(X+z/2,Y+z/2);if(a)x.rotate(a);x.translate(-z/2,-z/2);const p=P[k];x.fillStyle='#5b5140';x.fillRect(0,0,z,z);x.fillStyle=(q.i+q.j)%2?p[0]:p[1];x.fillRect(2,2,z-4,z-4);x.fillStyle='#ffffff1c';x.fillRect(2,2,z-4,5);x.fillStyle='#0002';x.fillRect(2,z-8,z-4,6);
+if((q.i*3+q.j*5)%7<3){x.translate(z/2,z/2);x.fillStyle=p[2];for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.ellipse(0,-z*.2,z*.1,z*.16,0,0,7);x.fill()}x.fillStyle=p[3];x.beginPath();x.arc(0,0,z*.1,0,7);x.fill();x.translate(-z/2,-z/2)}
+if(q.c){x.strokeStyle='#1a140c';x.lineWidth=2.5;x.beginPath();x.moveTo(z*q.r,2);x.lineTo(z*.45,z*.5);x.lineTo(z*(1-q.r),z-2);x.moveTo(z*.45,z*.5);x.lineTo(z-2,z*q.r);x.stroke()}x.restore()}
+function draw(){x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,V);for(const q of G)if(!q.g)tile(q,q.i*z,q.j*z);for(const f of F)tile(f.q,f.x,f.y,f.a)}
+function step(){F.forEach(f=>{f.vy+=1.15;f.x+=f.vx;f.y+=f.vy;f.a+=f.w});F=F.filter(f=>f.y<V+z);draw();raf=F.length?requestAnimationFrame(step):0}
+function size(){W=H.clientWidth;V=H.clientHeight;D=Math.min(2,devicePixelRatio||1);c.width=W*D;c.height=V*D;z=Math.max(54,Math.min(92,W/15));G=[];F=[];hits=0;done=0;T.classList.remove('dn');for(let j=0;j*z<V;j++)for(let i=0;i*z<W;i++)G.push({i,j,g:0,c:0,r:.2+Math.random()*.5});draw()}
+const M=['There it goes.','Harder. It’s from 1974.','Something nice is back there.','Don’t stop now.','This is why people do it themselves. Once.'];
+function drop(q,e){if(q.g)return;q.g=1;if(!still)F.push({q,x:q.i*z,y:q.j*z,vx:(Math.random()-.5)*9,vy:-Math.random()*9-(e||0),a:0,w:(Math.random()-.5)*.24})}
+function hit(X,Y){if(done)return;const r=W<820?W*.23:W*.12;G.forEach(q=>{const d=Math.hypot((q.i+.5)*z-X,(q.j+.5)*z-Y);if(d<r*(.8+q.r*.5))drop(q);else if(d<r*1.8)q.c=1});hits++;s.textContent=M[Math.min(hits-1,4)];const L=G.filter(q=>!q.g).length/G.length;if(L<.42||hits>=9){done=1;G.forEach(q=>setTimeout(()=>{drop(q);if(!raf)raf=requestAnimationFrame(step)},still?0:q.j*28));h1.innerHTML=['Better.','Much better.','Oh, that’s nice.'][k];s.textContent=['That’s one of ours. A real one.','Also ours. Go rack them up.','Marble, floor to ceiling. Ours too.'][k];T.classList.add('dn')}if(!raf)raf=requestAnimationFrame(step)}
+const mv=(X,Y)=>hm.style.transform=`translate(${X-hm.offsetWidth*.18}px,${Y-hm.offsetHeight*.3}px)`;
+H.onpointermove=e=>{const b=H.getBoundingClientRect();mv(e.clientX-b.left,e.clientY-b.top)};
+c.onclick=e=>{const b=c.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;mv(X,Y);hm.classList.add('hit');setTimeout(()=>hit(X,Y),still?0:110);setTimeout(()=>hm.classList.remove('hit'),260)};
+c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();const L=G.filter(q=>!q.g),q=L[Math.random()*L.length|0];q&&hit(q.i*z,q.j*z)}};
+T.querySelector('button').onclick=()=>{k=(k+1)%3;R.src=Q[k][0];R.alt=Q[k][1];h1.textContent=['Hit the ugly wall.','Hit this one too.','Who picked pink?'][k];s.textContent='Go on.';size()};
+let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ow){ow=innerWidth;size()}});size();mv(W*.62,V*.4);[1,2].forEach(i=>{const m=new Image;m.src=Q[i][0]});
