@@ -10,6 +10,7 @@ body{background:var(--c);color:var(--k);font:400 21px/1.550 Fredoka,system-ui,sa
 .h .sy{position:relative;padding:12px 3.500vw 0;font-weight:500;font-size:25px;line-height:1.300;z-index:3;pointer-events:none;color:var(--y)}
 .ey circle{transition:opacity .300s}.bl{animation:bl 4.500s infinite}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.080)}}
 .a{padding:8vw 3.500vw;display:grid;grid-template-columns:7fr 5fr;gap:6vw}.a h2,.q p,.end h2{font:700 clamp(40px,5.900vw,100px)/.930 Fredoka;letter-spacing:-.050em}.a p{font-size:23px;margin-bottom:1em}
+.lg{display:block;width:min(340px,80%);height:auto;margin-top:40px}
 .q{background:var(--y);padding:7vw 3.500vw}.q small{display:block;font-size:24px;margin-top:18px;font-weight:500;max-width:28em}
 .end{background:var(--o);color:#fff;padding:7vw 3.500vw 5vw}.end h2{font-size:clamp(32px,4vw,66px)}.end .tel{display:block;font:700 clamp(56px,15vw,252px)/1 Fredoka;letter-spacing:-.070em;margin:12px 0}
 @media(max-width:820px){.h{height:calc(100svh - 54px)}.h header{font-size:17px;padding:16px 5vw}.h h1{padding:0 5vw;font-size:50px}.h .sy{padding:10px 5vw 0;font-size:20px}.a{grid-template-columns:1fr;padding:60px 5vw}.q,.end{padding:54px 5vw}}
