@@ -1,0 +1,24 @@
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}h1,h2,h3{line-height:1;text-wrap:balance}ul,ol{list-style:none;padding:0}svg{display:block}svg [tabindex]{outline:none}svg [tabindex]:focus-visible{outline:3px solid #fff}.tel{white-space:nowrap;text-decoration:none}.preview{font:400 14px/1.4 system-ui,sans-serif;padding:8px 20px;text-align:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+:root{--r:#e8261c;--k:#150b0a;--w:#fffaf5;--g:#0f7a4c}
+body{background:var(--w);color:var(--k);font:400 20px/1.500 "Atkinson Hyperlegible",system-ui,sans-serif}
+:focus-visible{outline:4px solid #ffd400;outline-offset:4px}
+.preview{background:var(--k);color:#d9c9c6}
+.clk{background:var(--r);color:#fff;height:calc(100svh - 36px);min-height:620px;display:flex;flex-direction:column;justify-content:space-between;padding:22px 3vw 26px;transition:background .5s;overflow:hidden;overflow:clip}
+.clk.ok{background:var(--g)}
+.clk header{display:flex;justify-content:space-between;font-weight:700;font-size:21px}
+.t{font:900 clamp(150px,41vw,min(660px,78svh))/.74 Anybody,sans-serif;font-stretch:75%;letter-spacing:-.050em;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.b{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.b h1{font:800 clamp(32px,4.200vw,66px)/1 Anybody,sans-serif;letter-spacing:-.030em;min-height:2em;display:flex;align-items:end}
+.b div{display:flex;gap:12px}
+.b button,.b .tel{border:3px solid #fff;padding:13px 22px;font-weight:700;border-radius:8px;white-space:nowrap}.b .tel{background:#fff;color:var(--k)}
+.how{padding:8vw 3vw;display:grid;grid-template-columns:repeat(12,1fr);gap:5vw 24px}
+.how h2{grid-column:1/9;font:800 clamp(40px,6vw,96px)/.95 Anybody,sans-serif;letter-spacing:-.040em}
+.how p{font-size:24px;line-height:1.400}
+.how p:nth-of-type(1){grid-column:1/7}.how p:nth-of-type(2){grid-column:7/13}
+.q{background:var(--k);color:var(--w);padding:7vw 3vw;display:grid;gap:5vw}
+.q blockquote{margin:0;font:700 clamp(30px,4.900vw,78px)/1.020 Anybody,sans-serif;font-stretch:75%;letter-spacing:-.020em;max-width:18em}
+.q blockquote:nth-child(2){margin-left:auto;color:#ff8a80}.q cite{display:block;font:400 18px/1.400 "Atkinson Hyperlegible";letter-spacing:0;margin-top:12px;color:#d9c9c6}
+.end{padding:7vw 3vw 5vw}.end h2{font:800 clamp(30px,3.600vw,54px)/1 Anybody,sans-serif;letter-spacing:-.030em}
+.end .tel{display:block;font:900 clamp(56px,15vw,240px)/1 Anybody,sans-serif;font-stretch:75%;letter-spacing:-.040em;color:var(--r);margin:14px 0}
+@media(max-width:820px){.clk{height:calc(100svh - 54px);padding:18px 5vw 22px}.clk header{font-size:17px}.t{font-size:48vw}.b{grid-template-columns:1fr}.b h1{font-size:36px;min-height:3em}.b button,.b .tel{padding:12px 14px;font-size:17px}.how,.q,.end{padding:64px 5vw}.how{display:block}.how p{margin-top:24px;font-size:20px}}
+.preview,header,main>*:not(:first-child),body>*:not(main):not(script){display:none!important}html,body{overflow:hidden!important;height:100%}main>*:first-child a.tel{display:none!important}main>*:first-child{height:100vh!important;min-height:0!important;max-height:none!important}.t{margin-top:22px!important}

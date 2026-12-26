@@ -1,0 +1,25 @@
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}h1,h2,h3{line-height:1;text-wrap:balance}ul,ol{list-style:none;padding:0}svg{display:block}svg [tabindex]{outline:none}svg [tabindex]:focus-visible{outline:3px solid #fff}.tel{white-space:nowrap;text-decoration:none}.preview{font:400 14px/1.4 system-ui,sans-serif;padding:8px 20px;text-align:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+:root{--p:#f7c9b8;--n:#23306b;--y:#ffd257;--w:#fff8f3;--c:#e4572e}
+body{background:var(--w);color:var(--n);font:400 20px/1.500 "Albert Sans",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--c);outline-offset:4px}
+.preview{background:var(--n);color:#cdd3ee}
+.rm{position:relative;height:calc(100svh - 36px);min-height:680px;overflow:hidden;overflow:clip;background:#3a3f6e;transition:background .400s;color:#fff}
+.rm.lit{background:var(--p);color:var(--n)}
+.rm>svg{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.glow{opacity:0;transition:opacity .400s}.lit .glow{opacity:1}.bulb{fill:#555b8e;transition:.300s}.lit .bulb{fill:#fff3c4}
+.ch{cursor:pointer}.ch g{transition:transform .180s}.ch.pull g{transform:translateY(24px)}
+.rm h1{pointer-events:none;position:absolute;left:3.500vw;right:3.500vw;bottom:128px;font:900 clamp(40px,7.300vw,122px)/.960 Unbounded,sans-serif;letter-spacing:-.065em;display:flex;flex-wrap:wrap;gap:0 .220em}
+.rm h1 span{display:inline-block;will-change:transform}
+.rm header{position:absolute;left:3.500vw;right:3.500vw;top:22px;display:flex;justify-content:space-between;font-weight:700;font-size:21px}
+.rm .s{position:absolute;left:3.500vw;right:3.500vw;bottom:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:21px;font-weight:500}
+.rm .s .tel{background:var(--y);color:var(--n);font-weight:700;padding:14px 24px;border-radius:40px;font-size:22px}
+.rv{padding:7.500vw 3.500vw;display:grid;grid-template-columns:repeat(12,1fr);gap:4vw 24px}
+.rv h2{grid-column:1/13;font:900 clamp(34px,5vw,84px)/1 Unbounded,sans-serif;letter-spacing:-.060em}
+.rv blockquote{margin:0;font-size:clamp(25px,2.600vw,40px);line-height:1.220;letter-spacing:-.020em;font-weight:500}
+.rv blockquote:nth-of-type(1){grid-column:1/8;font-size:clamp(32px,4.400vw,70px);line-height:1.040;letter-spacing:-.040em;color:var(--c)}.rv blockquote:nth-of-type(2){grid-column:8/13;align-self:end}.rv blockquote:nth-of-type(3){grid-column:3/9}
+.rv cite{display:block;font:400 17px/1.400 "Albert Sans";letter-spacing:0;margin-top:12px;color:var(--n)}
+.jb{background:var(--y);padding:7vw 3.500vw;font:700 clamp(27px,4.100vw,68px)/1.160 Unbounded,sans-serif;letter-spacing:-.055em}
+.jb span{color:var(--c)}
+.end{background:var(--n);color:#fff;padding:7vw 3.500vw 5vw}.end .tel{display:block;font:900 clamp(38px,10.300vw,172px)/1.100 Unbounded,sans-serif;letter-spacing:-.080em;color:var(--p)}.end h2{font:700 clamp(26px,3vw,46px)/1.100 Unbounded,sans-serif;letter-spacing:-.050em}
+@media(max-width:820px){.rm{height:calc(100svh - 54px)}.rm header{font-size:17px;top:16px}.rm>svg{height:72%}.rm h1{bottom:150px;font-size:11.200vw}.rm .s{flex-direction:column;align-items:flex-start;gap:12px;bottom:24px;font-size:18px}.rv{display:block;padding:60px 5vw}.rv blockquote{margin-top:34px}.jb,.end{padding:56px 5vw}}
+.preview,header,main>*:not(:first-child),body>*:not(main):not(script){display:none!important}html,body{overflow:hidden!important;height:100%}main>*:first-child a.tel{display:none!important}main>*:first-child{height:100vh!important;min-height:0!important;max-height:none!important}h1{display:none!important}
