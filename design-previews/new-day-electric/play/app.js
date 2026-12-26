@@ -1,0 +1,4 @@
+const s=document.querySelector('.s'),i=s.querySelector('input'),p=s.querySelector('[role=status]'),T=[[0,'Slide the dimmer up.'],[22,'Somebody’s dog is awake.'],[42,'Coffee. The good outlet’s on the left.'],[64,'There it is.'],[86,'Full brightness. No flicker, no buzz. That’s how a dimmer should work.']];
+function set(v){v/=100;s.style.setProperty('--v',v);s.style.setProperty('--a',Math.max(0,Math.min(1,(v-.12)*3)));s.style.setProperty('--b',Math.max(0,Math.min(1,(v-.6)*2.6)));const m=T.filter(t=>t[0]<=v*100).pop()[1];if(p.textContent!=m)p.textContent=m}
+i.oninput=()=>set(+i.value);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let v=12;const t=setInterval(()=>{if(+i.value!=Math.round(v))return clearInterval(t);v+=.4;if(v>48)return clearInterval(t);i.value=Math.round(v);set(v)},40)}else{i.value=70;set(70)}

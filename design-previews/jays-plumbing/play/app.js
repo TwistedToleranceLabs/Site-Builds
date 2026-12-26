@@ -1,0 +1,2 @@
+const y=document.querySelector('.y'),k=y.querySelector('.kn'),t=y.querySelector('.talk span'),A=['Oh. That’s how it’s going to be.','I had friends coming.','I’ll be next door. Their toilet runs.'],B=['Thank you. Was that so hard?','Yes. Good. A little more, if you can.'];let a=0,b=0;
+const f=()=>{const o=y.classList.toggle('off');t.textContent=o?A[a++%3]:B[b++%2]};k.onclick=f;k.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}};

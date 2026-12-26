@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}h1,h2,h3{line-height:1;text-wrap:balance}ul,ol{list-style:none;padding:0}svg{display:block}svg [tabindex]{outline:none}svg [tabindex]:focus-visible{outline:3px solid #fff}.tel{white-space:nowrap;text-decoration:none}.preview{font:400 14px/1.4 system-ui,sans-serif;padding:8px 20px;text-align:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+:root{--p:#f2efe6;--k:#191a1c;--o:#e2560b;--g:#8b897f}
+body{background:var(--p);color:var(--k);font:400 20px/1.500 "Inter Tight",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--o);outline-offset:4px}
+.preview{background:var(--k);color:#c9c7be}
+header{display:flex;justify-content:space-between;padding:22px 4vw;font-weight:600;font-size:21px;position:sticky;top:0;z-index:4;background:var(--p)}
+.draw{position:relative;overflow-x:clip;max-width:1280px;margin:0 auto}
+.draw svg{width:100%;overflow:visible}
+.ink{fill:none;stroke:var(--k);stroke-width:3.500;stroke-linejoin:round;stroke-linecap:round}
+.gh{fill:none;stroke:#d5d0c1;stroke-width:6}
+.wire{fill:none;stroke:var(--o);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.on{opacity:0;transition:opacity .300s}.on.y{opacity:1}
+.draw>div{position:absolute}
+h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;letter-spacing:-.010em;line-height:.920}
+h1{font-size:clamp(58px,8.600vw,124px)}
+.draw h2{font-size:clamp(34px,4.200vw,58px);margin-bottom:8px}
+.draw p{font-size:19px}
+.a{left:35%;top:1.500%;width:60%}.b{left:4%;top:29%;width:27%}.c{left:66%;top:40%;width:30%}.d{left:4%;top:61.500%;width:29%}.e{left:66%;top:76%;width:29%}
+.end{padding:0 4vw 5vw;text-align:center}
+.end h2{font-size:clamp(34px,4.600vw,68px)}
+.end .tel{display:block;font:800 clamp(60px,17.600vw,290px)/.880 "Big Shoulders Display",sans-serif;letter-spacing:-.020em;color:var(--o);margin:16px 0 28px}
+@media(max-width:820px){header{font-size:17px;padding:14px 5vw}.draw{padding:0 5vw}.draw{display:flex;flex-direction:column}.draw>svg{order:1;width:112%;margin:0 -6%}.draw>div{position:static;width:auto;order:2;margin:0 0 34px}.draw .a{order:0;margin:16px 0 20px}.draw .b{margin-top:34px}.ink{stroke-width:6}.gh{stroke-width:9}.wire{stroke-width:13}.end{padding:30px 5vw 60px}}
+.preview,header,main>*:not(:first-child),body>*:not(main):not(script){display:none!important}html,body{overflow:hidden!important;height:100%}main>*:first-child a.tel{display:none!important}main>*:first-child{height:100vh!important;min-height:0!important;max-height:none!important}h1{display:none!important}main>section.draw{display:block!important}html{overflow:auto!important;height:auto!important}body{overflow:visible!important;height:auto!important}main>*:first-child{height:auto!important}
