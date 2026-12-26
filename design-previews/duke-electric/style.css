@@ -1,0 +1,46 @@
+:root{--ink:#141a30;--sky:#1b2340;--amber:#ffc861;--paper:#f6f1e7;--clay:#c2502b}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 19px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px;border-radius:4px}
+.preview{font-size:14px;padding:8px 20px;text-align:center;background:var(--ink);color:#c6cbe0}
+.lake{position:relative;height:calc(100svh - 38px);min-height:660px;overflow:hidden;background:#27325c;color:#fff}
+.lake>svg{position:absolute;inset:0;width:100%;height:100%}
+.lake header{position:absolute;left:4vw;right:4vw;top:28px;display:flex;justify-content:space-between;gap:20px;font:600 21px/1.25 "Bricolage Grotesque",sans-serif;z-index:2}
+.lake header span{display:block;font:400 16px/1.4 "Atkinson Hyperlegible",sans-serif;color:#d5dbf0}
+.lake header a{text-decoration:none;white-space:nowrap}
+.lake h1{position:absolute;left:4vw;top:15.5%;font-size:clamp(50px,7.6vw,122px);max-width:7em;z-index:2}
+.panel{position:absolute;right:4vw;bottom:34px;z-index:3;background:linear-gradient(160deg,#a8aeb8,#858c98);border-radius:12px;padding:16px;width:330px;box-shadow:0 20px 50px #0b0f1f99,inset 0 1px 0 #fff8}
+.panel ul{list-style:none;padding:12px;margin:0;background:#1a1d24;border-radius:7px}
+.panel li+li{margin-top:7px}
+.panel button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr 74px;align-items:center;width:100%;background:#2b2f38;border-radius:5px;padding:7px 8px 7px 14px;font:400 17px/1.2 "Atkinson Hyperlegible",sans-serif}
+.panel button:focus-visible{outline:3px solid var(--amber)}
+.panel i{display:block;height:32px;border-radius:4px;background:#0c0e12;position:relative}
+.panel i::after{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:32px;border-radius:3px;background:linear-gradient(90deg,#5c6270,#434854);transition:transform .16s}
+.panel [aria-pressed=true] i::after{transform:translateX(34px);background:linear-gradient(90deg,#ffb52e,#ffd98a)}
+.panel p{font-size:16px;line-height:1.35;color:#12151c;padding:12px 4px 0;min-height:56px}
+.g{opacity:0;transition:opacity .5s}
+.g.on{opacity:1;animation:strike .55s steps(1)}
+@keyframes strike{0%{opacity:.9}12%{opacity:.1}26%{opacity:.8}38%{opacity:.25}52%{opacity:1}}
+.rip{animation:rip 5s ease-in-out infinite alternate}@keyframes rip{to{transform:translateX(16px)}}
+.dock{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;padding:9vw 4vw 7vw}
+h2{font-size:clamp(40px,5.4vw,86px)}
+.dock p{font-size:21px;margin-bottom:1em;max-width:32em}
+.work{padding:0 4vw 9vw}
+.work ul{list-style:none;padding:0;margin:0}
+.work li{border-top:2px solid var(--ink);padding:20px 0 24px;display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;align-items:baseline}
+.work b{font:600 clamp(26px,3vw,44px)/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.yrs{background:var(--clay);color:#fff;padding:8vw 4vw;overflow:hidden}
+.yrs h2{font-size:clamp(90px,24vw,390px);letter-spacing:-.065em;line-height:.76}
+.yrs p{font-size:clamp(22px,2.2vw,31px);line-height:1.35;max-width:27em;margin-top:5vw}
+.end{background:var(--ink);color:var(--paper);padding:8vw 4vw 5vw}
+.end .tel{display:block;font:700 clamp(50px,12.4vw,204px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.055em;color:var(--amber);text-decoration:none;white-space:nowrap;margin:26px 0 44px}
+.end div{display:flex;flex-wrap:wrap;gap:16px 60px;color:#c6cbe0}
+@media(max-width:760px){
+ .lake{height:auto;min-height:0;padding:88px 5vw 20px;display:flex;flex-direction:column;justify-content:space-between;gap:300px;background:#121830}.lake>svg{inset:auto auto 190px -230px;width:1300px;height:calc(100% - 190px)}.lake h1{position:relative;left:0;top:0;font-size:52px;margin-top:30px}.panel{position:relative;right:0;bottom:0;width:100%}
+ .lake header{font-size:18px;left:5vw;right:5vw}
+ .dock,.work li{grid-template-columns:1fr;gap:12px}.dock{padding:70px 5vw 60px;gap:26px}.work{padding:0 5vw 70px}.yrs,.end{padding:70px 5vw}
+}
+@media(prefers-reduced-motion:reduce){.g.on,.rip{animation:none}}
