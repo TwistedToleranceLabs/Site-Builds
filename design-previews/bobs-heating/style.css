@@ -1,0 +1,16 @@
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}h1,h2,h3{line-height:1;text-wrap:balance}ul,ol{list-style:none;padding:0}svg{display:block}svg [tabindex]{outline:none}svg [tabindex]:focus-visible{outline:3px solid #fff}.tel{white-space:nowrap;text-decoration:none}.preview{font:400 14px/1.4 system-ui,sans-serif;padding:8px 20px;text-align:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+:root{--y:#f4b942;--b:#3b2413;--c:#fff8e8;--r:#c94a26;--g:#2d5d50}
+body{background:var(--c);color:var(--b);font:400 20px/1.500 "IBM Plex Sans",system-ui,sans-serif}
+:focus-visible{outline:4px solid var(--r);outline-offset:3px}
+.preview{background:var(--b);color:#dcc9b2}
+.h{min-height:calc(100svh - 36px);background:var(--y);padding:20px 3.500vw 26px;display:grid;grid-template-columns:1.150fr minmax(360px,.850fr);gap:4vw;overflow:hidden;overflow:clip}
+.h .l{display:flex;flex-direction:column;justify-content:space-between;gap:22px}.h .n{font-weight:600;font-size:22px}
+h1{font:400 clamp(50px,7.700vw,132px)/.920 "Alfa Slab One",serif;letter-spacing:-.020em}
+.h .l .tel{font:400 clamp(34px,4vw,64px)/1 "Alfa Slab One";letter-spacing:-.020em}.h .l p{font-size:22px;max-width:24em;margin-bottom:10px}
+.ph{background:#e9dcc0;border-radius:26px;padding:24px;align-self:center;box-shadow:0 12px 0 #c8b68f,0 32px 44px #3b241344;width:min(100%,440px);justify-self:center}
+.sc{background:#26352b;color:#a8f0b0;font:400 28px/1.050 VT323,monospace;padding:16px 18px;height:142px;border-radius:9px;margin-bottom:20px;overflow:hidden}
+.pd{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.pd button{background:var(--c);border-radius:11px;font:400 29px/1 "Alfa Slab One";padding:13px 0 10px;text-align:center;box-shadow:0 5px 0 #c8b68f}.pd button:active{transform:translateY(5px);box-shadow:none}.pd small{display:block;font:600 13px/1.300 "IBM Plex Sans";color:var(--r)}
+.w{padding:8vw 3.500vw;display:grid;grid-template-columns:7fr 5fr;gap:6vw}.w h2,.x h2,.end h2{font:400 clamp(38px,5.500vw,92px)/.980 "Alfa Slab One";letter-spacing:-.020em}.w p{font-size:23px;margin-bottom:1em}
+.x{background:var(--g);color:#fff;padding:7vw 3.500vw}.x dl{margin:36px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 5vw;font-size:22px}.x dt{font:400 clamp(24px,2.600vw,40px)/1.100 "Alfa Slab One";color:var(--y)}.x dd{margin:0;align-self:end}
+.end{background:var(--r);color:#fff;padding:7vw 3.500vw 5vw}.end h2{font-size:clamp(32px,4vw,64px)}.end .tel{display:block;font:400 clamp(44px,11.500vw,192px)/1.120 "Alfa Slab One";letter-spacing:-.040em;margin:8px 0}
+@media(max-width:820px){.h{grid-template-columns:minmax(0,1fr);padding:16px 5vw 34px}.h .l{gap:14px}h1{font-size:54px}.ph{padding:18px}.pd button{font-size:25px;padding:10px 0 8px}.sc{font-size:25px;height:128px}.w{grid-template-columns:1fr;padding:60px 5vw}.x,.end{padding:56px 5vw}.x dl{grid-template-columns:1fr;gap:4px}.x dd{margin-bottom:18px}}

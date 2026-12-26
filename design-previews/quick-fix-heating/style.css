@@ -1,0 +1,15 @@
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}h1,h2,h3{line-height:1;text-wrap:balance}ul,ol{list-style:none;padding:0}svg{display:block}svg [tabindex]{outline:none}svg [tabindex]:focus-visible{outline:3px solid #fff}.tel{white-space:nowrap;text-decoration:none}.preview{font:400 14px/1.4 system-ui,sans-serif;padding:8px 20px;text-align:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+:root{--k:#3a1a10;--p:#ff6f9f;--c:#9fe3f2;--o:#ff9a3c;--w:#fffaf2}
+body{background:var(--w);color:var(--k);font:400 21px/1.480 Mulish,system-ui,sans-serif}
+:focus-visible{outline:4px solid var(--k);outline-offset:4px;border-radius:12px}
+.preview{background:var(--k);color:#ecd2c4}
+.h{position:relative;height:calc(100svh - 36px);min-height:650px;overflow:hidden;overflow:clip;background:var(--bg,#ffd76b);padding:20px 3.500vw}
+.h header{display:flex;justify-content:space-between;font-weight:900;font-size:21px}
+h1{font:400 clamp(50px,7.600vw,132px)/.900 "Titan One",cursive;letter-spacing:-.025em;margin-top:22px;max-width:6em;position:relative;z-index:2;pointer-events:none}
+.h>svg{position:absolute;right:7vw;bottom:0;height:88%;max-width:56vw}
+.cn{position:absolute;z-index:3;left:3.500vw;bottom:28px;max-width:min(480px,46vw)}.cn b{display:block;font:400 clamp(64px,8vw,130px)/.900 "Titan One"}.cn p{font-size:22px;font-weight:700;line-height:1.300;margin:10px 0 16px;min-height:2.600em}
+.cn button{background:var(--k);color:#fff;font:400 25px/1 "Titan One";padding:21px 28px;border-radius:99px;touch-action:none;user-select:none;-webkit-user-select:none}.cn button:active{transform:scale(.970)}
+.a{padding:8vw 3.500vw;display:grid;grid-template-columns:7fr 5fr;gap:6vw}.a h2,.v h2,.end h2{font:400 clamp(40px,5.900vw,98px)/.930 "Titan One",cursive;letter-spacing:-.020em}.a p{font-size:23px;margin-bottom:1em}
+.v{background:var(--c);padding:7vw 3.500vw}.v p{font-weight:900;font-size:clamp(26px,3.500vw,58px);line-height:1.080;letter-spacing:-.040em;margin-top:26px}
+.end{background:var(--p);padding:7vw 3.500vw 5vw}.end h2{font-size:clamp(32px,4vw,66px)}.end .tel{display:block;font:400 clamp(50px,13.200vw,222px)/1 "Titan One",cursive;letter-spacing:-.040em;margin:12px 0}
+@media(max-width:820px){.h{padding:16px 5vw;height:calc(100svh - 54px)}.h header{font-size:16px}h1{font-size:50px;margin-top:14px}.h>svg{height:auto;width:62%;max-width:none;right:-3%;bottom:0;max-height:66%}.cn{left:5vw;bottom:20px;max-width:58%}.cn b{font-size:58px}.cn p{font-size:18px;min-height:5.200em;max-width:9em}.cn button{font-size:21px;padding:18px 20px}.a{grid-template-columns:1fr;padding:60px 5vw}.v,.end{padding:56px 5vw}}

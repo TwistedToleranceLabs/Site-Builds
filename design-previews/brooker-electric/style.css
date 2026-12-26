@@ -1,0 +1,16 @@
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}h1,h2,h3{line-height:1;text-wrap:balance}ul,ol{list-style:none;padding:0}svg{display:block}svg [tabindex]{outline:none}svg [tabindex]:focus-visible{outline:3px solid #fff}.tel{white-space:nowrap;text-decoration:none}.preview{font:400 14px/1.4 system-ui,sans-serif;padding:8px 20px;text-align:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+:root{--w:#f2f0ea;--k:#1b1b1b;--o:#e84a1c;--g:#1f7a4d;--b:#2359c4;--y:#f0b400;--p:#a33a9c}
+body{background:var(--w);color:var(--k);font:400 20px/1.480 "Familjen Grotesk",system-ui,sans-serif}
+:focus-visible{outline:4px solid var(--b);outline-offset:4px;border-radius:6px}
+.preview{background:var(--k);color:#c9c6bd}
+.h{position:relative;min-height:calc(100svh - 36px);display:flex;flex-direction:column;overflow:hidden;overflow:clip;padding-top:20px}
+.h header{display:flex;justify-content:space-between;padding:0 3.500vw;font-weight:700;font-size:21px}
+h1{font:400 clamp(38px,5.300vw,88px)/1 "Gasoek One",sans-serif;letter-spacing:-.035em;padding:14px 3.500vw 0}
+.sy{padding:8px 3.500vw 0;font-size:23px;font-weight:500;min-height:2.900em;max-width:32em}
+.h>svg{width:100%;margin-top:auto;display:block;max-height:64vh}
+.pl{cursor:pointer}.cd{fill:none;stroke-width:11;stroke-linecap:round;transition:opacity .250s,stroke-width .250s}
+.lit .cd{opacity:.140}.lit .cd.on{opacity:1;stroke-width:15}.pl:focus-visible{outline-offset:8px}
+.a{padding:8vw 3.500vw;display:grid;grid-template-columns:7fr 5fr;gap:6vw}.a h2,.v h2,.end h2{font:400 clamp(34px,5vw,84px)/1.020 "Gasoek One",sans-serif;letter-spacing:-.035em}.a p{font-size:23px;margin-bottom:1em}
+.v{background:var(--g);color:#fff;padding:7vw 3.500vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw}.v li{font-weight:700;font-size:clamp(25px,2.900vw,46px);line-height:1.100;letter-spacing:-.030em;padding:13px 0;border-bottom:2px solid #ffffff55}
+.end{background:var(--o);color:#fff;padding:7vw 3.500vw 5vw}.end h2{font-size:clamp(28px,3.500vw,58px)}.end .tel{display:block;font:400 clamp(44px,11.600vw,194px)/1.150 "Gasoek One",sans-serif;letter-spacing:-.050em}
+@media(max-width:820px){.h{min-height:0}.h>svg{margin-top:20px}.h header{padding:0 5vw;font-size:18px}h1{padding:14px 5vw 0;font-size:39px}.sy{padding:10px 5vw 0;font-size:20px;min-height:5.900em}.h>svg{width:100%;max-height:none}.a,.v{grid-template-columns:1fr;padding:58px 5vw}.end{padding:54px 5vw}}
